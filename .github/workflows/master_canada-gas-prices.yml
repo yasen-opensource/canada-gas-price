@@ -32,26 +32,27 @@ jobs:
 
       - name: Prepare standalone package
         run: |
-          echo "=== Preparing standalone package ==="
+          echo "Current directory: $(pwd)"
+          echo "=== Listing .next ==="
+          ls -la .next
           
-          # 进入 standalone 目录
-          cd .next/standalone
+          # 创建部署目录
+          mkdir -p deploy
+          cp -r .next/standalone/* deploy/
           
-          # 复制 public 文件夹
-          cp -r ../../public . 2>/dev/null || echo "No public folder"
+          # 复制 public
+          if [ -d "public" ]; then
+            cp -r public deploy/
+          fi
           
-          # 复制静态资源（非常重要）
-          mkdir -p .next
-          cp -r ../static .next/ 2>/dev/null || echo "No static folder"
+          # 复制 static（关键！）
+          mkdir -p deploy/.next
+          if [ -d ".next/static" ]; then
+            cp -r .next/static deploy/.next/
+          fi
           
-          # 确认关键文件存在
-          echo "=== Contents of standalone ==="
-          ls -la
-          echo "=== Contents of .next ==="
-          ls -la .next || echo ".next folder missing!"
-          
-          # 回到原来的目录
-          cd ../..
+          echo "=== Contents of deploy folder ==="
+          ls -la deploy
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
