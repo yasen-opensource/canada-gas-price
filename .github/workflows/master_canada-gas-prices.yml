@@ -32,33 +32,21 @@ jobs:
 
       - name: Prepare standalone package
         run: |
-          echo "Current directory: $(pwd)"
-          echo "=== Listing .next ==="
-          ls -la .next
-          
-          # 创建部署目录
           mkdir -p deploy
           cp -r .next/standalone/* deploy/
-          
-          # 复制 public
-          if [ -d "public" ]; then
-            cp -r public deploy/
-          fi
-          
-          # 复制 static（关键！）
+          cp -r public deploy/ 2>/dev/null || true
           mkdir -p deploy/.next
-          if [ -d ".next/static" ]; then
-            cp -r .next/static deploy/.next/
-          fi
-          
-          echo "=== Contents of deploy folder ==="
+          cp -r .next/static deploy/.next/ 2>/dev/null || true
+          echo "=== deploy root ==="
           ls -la deploy
+          echo "=== deploy/.next ==="
+          ls -la deploy/.next
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
           name: node-app
-          path: .next/standalone
+          path: deploy
 
   deploy:
     runs-on: ubuntu-latest
