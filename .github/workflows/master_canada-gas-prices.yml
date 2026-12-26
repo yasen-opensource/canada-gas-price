@@ -32,12 +32,26 @@ jobs:
 
       - name: Prepare standalone package
         run: |
-          # 把 public 和静态资源复制进 standalone
-          cp -r public .next/standalone/ || true
-          cp -r .next/static .next/standalone/.next/ || true
+          echo "=== Preparing standalone package ==="
           
-          # 确保 server.js 存在
-          ls -la .next/standalone
+          # 进入 standalone 目录
+          cd .next/standalone
+          
+          # 复制 public 文件夹
+          cp -r ../../public . 2>/dev/null || echo "No public folder"
+          
+          # 复制静态资源（非常重要）
+          mkdir -p .next
+          cp -r ../static .next/ 2>/dev/null || echo "No static folder"
+          
+          # 确认关键文件存在
+          echo "=== Contents of standalone ==="
+          ls -la
+          echo "=== Contents of .next ==="
+          ls -la .next || echo ".next folder missing!"
+          
+          # 回到原来的目录
+          cd ../..
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
