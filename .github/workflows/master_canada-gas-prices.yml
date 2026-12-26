@@ -9,8 +9,6 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
 
     steps:
       - uses: actions/checkout@v4
@@ -18,65 +16,25 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20.x'   # 推荐用 20，比 24 更稳定
+          node-version: '20.x'
           cache: 'npm'
 
       - name: Install dependencies
         run: npm ci
 
-      - name: Build Next.js (standalone)
+      - name: Build
         run: npm run build
-        env:
-          # 构建时如果需要环境变量可以在这里加
-          USE_MOCK_GAS_API: false
-
-      - name: Prepare standalone package
-        run: |
-          echo "=== Preparing standalone ==="
-          
-          # 创建部署目录
-          rm -rf deploy
-          mkdir -p deploy
-          
-          # 复制整个 standalone 内容
-          cp -r .next/standalone/. deploy/
-          
-          # 复制 public
-          if [ -d public ]; then
-            cp -r public deploy/
-          fi
-          
-          # 确保 .next 目录存在并复制 static
-          mkdir -p deploy/.next
-          if [ -d .next/static ]; then
-            cp -r .next/static deploy/.next/
-          fi
-          
-          # 复制 BUILD_ID（非常重要！）
-          if [ -f .next/BUILD_ID ]; then
-            cp .next/BUILD_ID deploy/.next/
-            echo "BUILD_ID copied"
-          else
-            echo "WARNING: BUILD_ID not found!"
-          fi
-          
-          # 复制其他可能需要的文件
-          cp -r .next/server deploy/.next/ 2>/dev/null || true
-          
-          echo "=== deploy root ==="
-          ls -la deploy
-          
-          echo "=== deploy/.next ==="
-          ls -la deploy/.next
-          
-          echo "=== Checking BUILD_ID ==="
-          cat deploy/.next/BUILD_ID || echo "BUILD_ID missing!"
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
           name: node-app
-          path: deploy
+          path: .
+          # 排除不需要的文件，减小体积
+          exclude: |
+            node_modules
+            .git
+            .github
 
   deploy:
     runs-on: ubuntu-latest
