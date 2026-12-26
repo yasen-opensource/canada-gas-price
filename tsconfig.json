@@ -29,6 +29,6 @@
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts",
     "**/*.mts"
-  ],
+,     "src/app/api/stations/route.ts.bak", "src/app/api/prices/route.ts.bak"  ],
   "exclude": ["node_modules"]
 }
