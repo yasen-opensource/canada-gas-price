@@ -1,0 +1,29 @@
+{
+  "Home": {
+    "title": "Canada Gas Prices",
+    "searchPlaceholder": "Address or postal code...",
+    "useLocation": "Use my location",
+    "nearby": "Nearby stations",
+    "details": "Details",
+    "navigate": "Navigate",
+    "noStations": "No stations found in this area",
+    "loading": "Loading..."
+  },
+  "Station": {
+    "currentPrices": "Current Prices",
+    "priceTrends": "Price Trends",
+    "day": "Day",
+    "week": "Week",
+    "month": "Month",
+    "year": "Year",
+    "regular": "Regular",
+    "midgrade": "Mid-Grade",
+    "premium": "Premium",
+    "diesel": "Diesel",
+    "updated": "Updated",
+    "back": "Back to map"
+  },
+  "Common": {
+    "language": "Language"
+  }
+}

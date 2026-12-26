@@ -1,0 +1,29 @@
+{
+  "Home": {
+    "title": "加拿大油价",
+    "searchPlaceholder": "输入地址或邮编...",
+    "useLocation": "使用当前位置",
+    "nearby": "附近加油站",
+    "details": "详情",
+    "navigate": "导航",
+    "noStations": "此区域暂无加油站",
+    "loading": "加载中..."
+  },
+  "Station": {
+    "currentPrices": "当前油价",
+    "priceTrends": "价格趋势",
+    "day": "天",
+    "week": "周",
+    "month": "月",
+    "year": "年",
+    "regular": "普通",
+    "midgrade": "中级",
+    "premium": "高级",
+    "diesel": "柴油",
+    "updated": "更新于",
+    "back": "返回地图"
+  },
+  "Common": {
+    "language": "语言"
+  }
+}
