@@ -33,19 +33,24 @@ jobs:
           rm -rf deploy-pkg
           mkdir -p deploy-pkg
 
-          # 复制 standalone 产物（含精简后的依赖与 server.js）
-          cp -r .next/standalone/. deploy-pkg/
+          # 完整复制 standalone（含 node_modules 与 server.js）
+          cp -rL .next/standalone/. deploy-pkg/
 
-          # 复制静态资源与 public 目录
+          # 复制静态资源与 public
           mkdir -p deploy-pkg/.next
-          cp -r .next/static deploy-pkg/.next/static
+          cp -rL .next/static deploy-pkg/.next/static
           if [ -d public ]; then
-            cp -r public deploy-pkg/public
+            cp -rL public deploy-pkg/public
           fi
 
-          # 清理 Oryx / 临时残留
+          # 清理 Oryx 残留
           rm -f deploy-pkg/oryx-manifest.toml deploy-pkg/node_modules.tar.zst
           rm -rf deploy-pkg/_del_node_modules
+
+          # 硬性校验：缺 next 直接失败，防止坏包上线
+          ls -la deploy-pkg/server.js deploy-pkg/node_modules/next
+          test -f deploy-pkg/server.js
+          test -d deploy-pkg/node_modules/next
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
@@ -53,6 +58,7 @@ jobs:
           name: node-app
           path: deploy-pkg
           if-no-files-found: error
+          include-hidden-files: true
 
   deploy:
     runs-on: ubuntu-latest
