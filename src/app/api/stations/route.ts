@@ -129,22 +129,105 @@ const MOCK_STATIONS = [
   },
 ];
 
+function formatAddress(raw: any): string {
+  const addr = raw?.address ?? raw?.location?.address ?? raw?.street;
+  if (typeof addr === "string") return addr;
+  if (addr && typeof addr === "object") {
+    return [
+      addr.street ?? addr.line1 ?? addr.address1,
+      addr.city ?? addr.locality,
+      addr.region ?? addr.province ?? addr.state,
+      addr.postalCode ?? addr.postal_code,
+    ]
+      .filter(Boolean)
+      .join(", ");
+  }
+  return "";
+}
+
+function extractCoords(raw: any): { lat: number; lng: number } {
+  let lat = Number(
+    raw?.lat ??
+      raw?.latitude ??
+      raw?.location?.lat ??
+      raw?.location?.latitude ??
+      raw?.coordinates?.lat ??
+      raw?.coordinates?.latitude ??
+      NaN
+  );
+  let lng = Number(
+    raw?.lng ??
+      raw?.lon ??
+      raw?.longitude ??
+      raw?.location?.lng ??
+      raw?.location?.lon ??
+      raw?.location?.longitude ??
+      raw?.coordinates?.lng ??
+      raw?.coordinates?.lon ??
+      raw?.coordinates?.longitude ??
+      NaN
+  );
+
+  const coords = raw?.geometry?.coordinates ?? raw?.location?.coordinates;
+  if ((!Number.isFinite(lat) || !Number.isFinite(lng)) && Array.isArray(coords) && coords.length >= 2) {
+    lng = Number(coords[0]);
+    lat = Number(coords[1]);
+  }
+
+  return {
+    lat: Number.isFinite(lat) ? lat : 0,
+    lng: Number.isFinite(lng) ? lng : 0,
+  };
+}
+
+function extractPrice(val: any): number | undefined {
+  if (typeof val === "number" && Number.isFinite(val)) return val;
+  if (val && typeof val === "object") {
+    const n = Number(val.centsPerLitre ?? val.cents_per_litre ?? val.price ?? val.value ?? NaN);
+    return Number.isFinite(n) ? n : undefined;
+  }
+  return undefined;
+}
+
 function normalizeStation(raw: any, idx: number) {
-  const prices = raw?.prices ?? {};
+  const pricesObj = raw?.prices ?? raw?.fuelPrices ?? raw?.fuel_prices ?? {};
+  const { lat, lng } = extractCoords(raw);
+
+  const fromArray = (fuelName: string) => {
+    if (!Array.isArray(pricesObj)) return undefined;
+    const hit = pricesObj.find((p: any) =>
+      String(p?.fuelType ?? p?.fuel ?? p?.type ?? "").toLowerCase().includes(fuelName)
+    );
+    return extractPrice(hit);
+  };
+
+  const regular = Array.isArray(pricesObj)
+    ? fromArray("regular")
+    : extractPrice(pricesObj.regular ?? pricesObj.gas);
+  const midgrade = Array.isArray(pricesObj)
+    ? fromArray("mid")
+    : extractPrice(pricesObj.midgrade ?? pricesObj.mid);
+  const premium = Array.isArray(pricesObj)
+    ? fromArray("premium")
+    : extractPrice(pricesObj.premium);
+  const diesel = Array.isArray(pricesObj)
+    ? fromArray("diesel")
+    : extractPrice(pricesObj.diesel);
+
   return {
     id: String(raw?.id ?? raw?.station_id ?? `st-${idx}`),
     brand: String(raw?.brand ?? raw?.name ?? "Unknown"),
     name: raw?.name ? String(raw.name) : undefined,
-    address: String(raw?.address ?? raw?.street ?? ""),
-    lat: Number(raw?.lat ?? raw?.latitude ?? 0),
-    lng: Number(raw?.lng ?? raw?.longitude ?? 0),
+    address: formatAddress(raw),
+    lat,
+    lng,
     prices: {
-      regular: prices?.regular?.centsPerLitre ?? prices?.regular ?? undefined,
-      midgrade: prices?.midgrade?.centsPerLitre ?? prices?.midgrade ?? undefined,
-      premium: prices?.premium?.centsPerLitre ?? prices?.premium ?? undefined,
-      diesel: prices?.diesel?.centsPerLitre ?? prices?.diesel ?? undefined,
+      ...(regular !== undefined ? { regular } : {}),
+      ...(midgrade !== undefined ? { midgrade } : {}),
+      ...(premium !== undefined ? { premium } : {}),
+      ...(diesel !== undefined ? { diesel } : {}),
     },
-    postedAt: raw?.postedAt ?? raw?.updated_at ?? undefined,
+    postedAt: raw?.postedAt ?? raw?.updated_at ?? raw?.updatedAt ?? undefined,
     distance: typeof raw?.distance_km === "number" ? raw.distance_km : raw?.distance,
   };
 }
@@ -173,11 +256,31 @@ async function fetchRealStations(lat: number, lng: number, radius: number) {
   }
 
   const raw = await res.json();
-  const list = Array.isArray(raw) ? raw : Array.isArray(raw?.stations) ? raw.stations : [];
+  console.log("[API] Cardog raw keys:", Object.keys(raw || {}));
+
+  const list = Array.isArray(raw)
+    ? raw
+    : Array.isArray(raw?.stations)
+      ? raw.stations
+      : Array.isArray(raw?.data)
+        ? raw.data
+        : Array.isArray(raw?.results)
+          ? raw.results
+          : [];
+
+  if (list.length > 0) {
+    console.log("[API] Cardog sample station:", JSON.stringify(list[0]).slice(0, 1200));
+  }
+
   const stations = list
     .slice(0, MAX_STATIONS)
     .map(normalizeStation)
-    .filter((s: any) => Number.isFinite(s.lat) && Number.isFinite(s.lng));
+    .filter(
+      (s: any) =>
+        Number.isFinite(s.lat) &&
+        Number.isFinite(s.lng) &&
+        (s.lat !== 0 || s.lng !== 0)
+    );
 
   return {
     stations,
@@ -249,7 +352,10 @@ export async function GET(req: NextRequest) {
     console.error("Stations API error:", error);
     const isTimeout = error?.name === "TimeoutError" || error?.name === "AbortError";
     return NextResponse.json(
-      { error: isTimeout ? "Cardog API timeout" : error.message || "Failed to fetch stations", stations: [] },
+      {
+        error: isTimeout ? "Cardog API timeout" : error.message || "Failed to fetch stations",
+        stations: [],
+      },
       { status: isTimeout ? 504 : 500 }
     );
   }
