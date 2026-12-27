@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Canada Gas Price",
-  description: "Real-time Canadian gas station prices",
+  title: "Canada Gas Prices",
+  description: "Real-time Canadian gas station prices, by Yasen",
 };
 
 export default function RootLayout({
