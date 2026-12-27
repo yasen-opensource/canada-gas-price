@@ -1,6 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 
-const USE_MOCK = process.env.USE_MOCK_GAS_API === "true";
+const CACHE_TTL_MS = 5 * 60 * 1000;
+const MAX_STATIONS = 50;
+
+const stationCache = new Map<string, { expiresAt: number; payload: unknown }>();
+const inflightStations = new Map<string, Promise<unknown>>();
 
 // ==================== Mock 数据 ====================
 const MOCK_STATIONS = [
@@ -125,40 +129,81 @@ const MOCK_STATIONS = [
   },
 ];
 
-// ==================== 真实请求 ====================
-async function fetchRealStations(lat: string, lng: string, radius: string) {
-  const url = `https://api.cardog.app/v2/fuel/stations?lat=${lat}&lng=${lng}&radius_km=${radius}&limit=50`;
+function normalizeStation(raw: any, idx: number) {
+  const prices = raw?.prices ?? {};
+  return {
+    id: String(raw?.id ?? raw?.station_id ?? `st-${idx}`),
+    brand: String(raw?.brand ?? raw?.name ?? "Unknown"),
+    name: raw?.name ? String(raw.name) : undefined,
+    address: String(raw?.address ?? raw?.street ?? ""),
+    lat: Number(raw?.lat ?? raw?.latitude ?? 0),
+    lng: Number(raw?.lng ?? raw?.longitude ?? 0),
+    prices: {
+      regular: prices?.regular?.centsPerLitre ?? prices?.regular ?? undefined,
+      midgrade: prices?.midgrade?.centsPerLitre ?? prices?.midgrade ?? undefined,
+      premium: prices?.premium?.centsPerLitre ?? prices?.premium ?? undefined,
+      diesel: prices?.diesel?.centsPerLitre ?? prices?.diesel ?? undefined,
+    },
+    postedAt: raw?.postedAt ?? raw?.updated_at ?? undefined,
+    distance: typeof raw?.distance_km === "number" ? raw.distance_km : raw?.distance,
+  };
+}
 
-  const res = await fetch(url, {
+// ==================== 真实请求 ====================
+async function fetchRealStations(lat: number, lng: number, radius: number) {
+  const url = new URL("https://api.cardog.app/v2/fuel/stations");
+  url.searchParams.set("lat", String(lat));
+  url.searchParams.set("lng", String(lng));
+  url.searchParams.set("radius_km", String(radius));
+  url.searchParams.set("limit", String(MAX_STATIONS));
+
+  const res = await fetch(url.toString(), {
     headers: {
       "x-api-key": process.env.CARDOG_API_KEY!,
       "Cardog-Version": "2026-10-26",
     },
+    signal: AbortSignal.timeout(8000),
     next: { revalidate: 300 },
   });
 
   if (!res.ok) {
-    const text = await res.text();
-    console.error("Cardog error:", res.status, text);
+    const text = await res.text().catch(() => "");
+    console.error("Cardog error:", res.status, text.slice(0, 200));
     throw new Error(`Cardog API error: ${res.status}`);
   }
 
-  return res.json();
+  const raw = await res.json();
+  const list = Array.isArray(raw) ? raw : Array.isArray(raw?.stations) ? raw.stations : [];
+  const stations = list
+    .slice(0, MAX_STATIONS)
+    .map(normalizeStation)
+    .filter((s: any) => Number.isFinite(s.lat) && Number.isFinite(s.lng));
+
+  return {
+    stations,
+    asOf: new Date().toISOString().slice(0, 10),
+    count: stations.length,
+    mock: false,
+  };
 }
 
 // ==================== 路由处理 ====================
 export async function GET(req: NextRequest) {
+  const useMock = process.env.USE_MOCK_GAS_API === "true";
   const { searchParams } = new URL(req.url);
-  const lat = searchParams.get("lat") || "45.5017";
-  const lng = searchParams.get("lng") || "-73.5673";
-  const radius = searchParams.get("radius") || "10";
+
+  const lat = Number(searchParams.get("lat") || "45.5017");
+  const lng = Number(searchParams.get("lng") || "-73.5673");
+  const radius = Math.min(50, Math.max(1, Number(searchParams.get("radius") || "10") || 10));
+
+  if (!Number.isFinite(lat) || !Number.isFinite(lng)) {
+    return NextResponse.json({ error: "Invalid lat/lng" }, { status: 400 });
+  }
 
   try {
     // ---------- Mock 模式 ----------
-    if (USE_MOCK) {
+    if (useMock) {
       console.log("[API] Using MOCK stations data");
-
-      // 模拟一点延迟
       await new Promise((r) => setTimeout(r, 280));
 
       return NextResponse.json({
@@ -177,15 +222,35 @@ export async function GET(req: NextRequest) {
       );
     }
 
-    console.log("[API] Using REAL Cardog stations data");
-    const data = await fetchRealStations(lat, lng, radius);
+    const cacheKey = `${lat.toFixed(2)}:${lng.toFixed(2)}:${radius}`;
+    const now = Date.now();
+    const cached = stationCache.get(cacheKey);
+    if (cached && cached.expiresAt > now) {
+      return NextResponse.json(cached.payload, { headers: { "X-Cache": "HIT" } });
+    }
 
-    return NextResponse.json(data);
+    let task = inflightStations.get(cacheKey);
+    if (!task) {
+      console.log("[API] Using REAL Cardog stations data");
+      task = fetchRealStations(lat, lng, radius).then((payload) => {
+        stationCache.set(cacheKey, { expiresAt: Date.now() + CACHE_TTL_MS, payload });
+        return payload;
+      });
+      inflightStations.set(cacheKey, task);
+    }
+
+    try {
+      const payload = await task;
+      return NextResponse.json(payload, { headers: { "X-Cache": "MISS" } });
+    } finally {
+      inflightStations.delete(cacheKey);
+    }
   } catch (error: any) {
     console.error("Stations API error:", error);
+    const isTimeout = error?.name === "TimeoutError" || error?.name === "AbortError";
     return NextResponse.json(
-      { error: error.message || "Failed to fetch stations" },
-      { status: 500 }
+      { error: isTimeout ? "Cardog API timeout" : error.message || "Failed to fetch stations", stations: [] },
+      { status: isTimeout ? 504 : 500 }
     );
   }
 }
