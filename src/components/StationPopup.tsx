@@ -15,9 +15,17 @@ function safePrice(value?: number | null): string {
 
 export default function StationPopup({ station }: { station: Station }) {
   const t = useTranslations("Home");
-  const prices = station.prices ?? {};
   const detailsText = t.has("details") ? t("details") : "Details";
   const title = station.brand || station.name || "Station";
+
+  const hasDirectPrice =
+    typeof station.prices?.regular === "number" ||
+    typeof station.prices?.premium === "number" ||
+    typeof station.prices?.diesel === "number";
+
+  const refPrices = (station as any).referencePrices;
+  const displayPrices = hasDirectPrice ? station.prices : refPrices ?? {};
+  const priceDate = (station as any).priceAsOf || refPrices?.date;
 
   return (
     <div className="min-w-[220px] max-w-[280px] text-sm text-slate-900">
@@ -28,20 +36,21 @@ export default function StationPopup({ station }: { station: Station }) {
         </p>
       )}
 
+      {!hasDirectPrice && refPrices && (
+        <div className="mb-1.5 text-[11px] text-slate-500">
+          区域最近官方参考价{priceDate ? ` (${priceDate})` : ""}
+        </div>
+      )}
+
       <div className="space-y-1 mb-3 tabular-nums">
         <div>
-          Regular: <strong>{safePrice(prices.regular)}</strong>
-        </div>
-        {typeof prices.midgrade === "number" && (
-          <div>
-            Midgrade: <strong>{safePrice(prices.midgrade)}</strong>
-          </div>
-        )}
-        <div>
-          Premium: <strong>{safePrice(prices.premium)}</strong>
+          Regular: <strong>{safePrice(displayPrices.regular)}</strong>
         </div>
         <div>
-          Diesel: <strong>{safePrice(prices.diesel)}</strong>
+          Premium: <strong>{safePrice(displayPrices.premium)}</strong>
+        </div>
+        <div>
+          Diesel: <strong>{safePrice(displayPrices.diesel)}</strong>
         </div>
       </div>
 

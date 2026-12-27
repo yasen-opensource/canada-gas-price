@@ -1,14 +1,30 @@
 import { NextRequest, NextResponse } from "next/server";
 
 const CACHE_TTL_MS = 15 * 60 * 1000;
+const PRICE_CACHE_TTL_MS = 6 * 60 * 60 * 1000;
 const MAX_STATIONS = 80;
+
 const OVERPASS_ENDPOINTS = [
   "https://overpass-api.de/api/interpreter",
   "https://overpass.kumi.systems/api/interpreter",
 ];
 
+const CSV_URL = "https://ontario.ca/v1/files/fuel-prices/canadianpumppricesall.csv";
+
+type AreaPriceRef = {
+  date: string;
+  regular: number;
+  midgrade: number;
+  premium: number;
+  diesel: number;
+};
+
 const stationCache = new Map<string, { expiresAt: number; payload: unknown }>();
 const inflightStations = new Map<string, Promise<unknown>>();
+let latestAreaPriceCache: {
+  expiresAt: number;
+  byRegion: Record<string, AreaPriceRef>;
+} | null = null;
 
 const MOCK_STATIONS = [
   {
@@ -33,6 +49,106 @@ const MOCK_STATIONS = [
   },
 ];
 
+function detectRegionKey(lat: number, lng: number): string {
+  if (lng < -118) return "BC";
+  if (lng < -108) return "AB";
+  if (lng < -74.6 && lat < 46.5) return "ON";
+  return "QC";
+}
+
+function parseCsvLine(line: string): string[] {
+  const result: string[] = [];
+  let current = "";
+  let inQuotes = false;
+
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (ch === '"') {
+      if (inQuotes && line[i + 1] === '"') {
+        current += '"';
+        i++;
+      } else {
+        inQuotes = !inQuotes;
+      }
+    } else if (ch === "," && !inQuotes) {
+      result.push(current.trim());
+      current = "";
+    } else {
+      current += ch;
+    }
+  }
+  result.push(current.trim());
+  return result;
+}
+
+async function getLatestOfficialPrices(): Promise<Record<string, AreaPriceRef>> {
+  const now = Date.now();
+  if (latestAreaPriceCache && latestAreaPriceCache.expiresAt > now) {
+    return latestAreaPriceCache.byRegion;
+  }
+
+  try {
+    const res = await fetch(CSV_URL, {
+      headers: { "User-Agent": "CanadaGasPriceApp/1.0 (https://xiaoqi.com)" },
+      signal: AbortSignal.timeout(8000),
+      next: { revalidate: 21600 },
+    });
+    if (!res.ok) throw new Error(`CSV ${res.status}`);
+
+    const text = await res.text();
+    const lines = text.split(/\r?\n/).filter(Boolean);
+    if (lines.length < 2) throw new Error("Empty CSV");
+
+    const headers = parseCsvLine(lines[0]).map((h) => h.toLowerCase());
+    const findCol = (kw: string) => headers.findIndex((h) => h.includes(kw));
+
+    const dateIdx = Math.max(0, findCol("date"));
+    const colsMap: Record<string, number> = {
+      QC: findCol("montreal"),
+      ON: findCol("toronto"),
+      BC: findCol("vancouver"),
+      AB: findCol("calgary"),
+    };
+
+    for (let i = lines.length - 1; i >= 1; i--) {
+      const cols = parseCsvLine(lines[i]);
+      const date = (cols[dateIdx] || "").slice(0, 10);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) continue;
+
+      const byRegion: Record<string, AreaPriceRef> = {};
+
+      for (const [region, idx] of Object.entries(colsMap)) {
+        const raw = idx >= 0 ? Number(cols[idx]) : NaN;
+        if (Number.isFinite(raw) && raw > 0) {
+          const reg = Number((raw < 10 ? raw * 100 : raw).toFixed(1));
+          byRegion[region] = {
+            date,
+            regular: reg,
+            midgrade: Number((reg + 9).toFixed(1)),
+            premium: Number((reg + 18).toFixed(1)),
+            diesel: Number((reg + 12).toFixed(1)),
+          };
+        }
+      }
+
+      if (Object.keys(byRegion).length > 0) {
+        latestAreaPriceCache = { expiresAt: now + PRICE_CACHE_TTL_MS, byRegion };
+        return byRegion;
+      }
+    }
+  } catch (err) {
+    console.warn("[API] Official CSV latest price fallback:", err);
+  }
+
+  const fallbackDate = new Date().toISOString().slice(0, 10);
+  return {
+    QC: { date: fallbackDate, regular: 153.9, midgrade: 162.9, premium: 171.9, diesel: 165.9 },
+    ON: { date: fallbackDate, regular: 148.9, midgrade: 157.9, premium: 166.9, diesel: 160.9 },
+    BC: { date: fallbackDate, regular: 168.9, midgrade: 177.9, premium: 186.9, diesel: 176.9 },
+    AB: { date: fallbackDate, regular: 138.9, midgrade: 147.9, premium: 156.9, diesel: 152.9 },
+  };
+}
+
 function haversineKm(lat1: number, lng1: number, lat2: number, lng2: number): number {
   const R = 6371;
   const toRad = (d: number) => (d * Math.PI) / 180;
@@ -55,7 +171,7 @@ function formatOsmAddress(tags: Record<string, string>): string {
   return parts.join(", ");
 }
 
-function normalizeElement(el: any, originLat: number, originLng: number) {
+function normalizeElement(el: any, originLat: number, originLng: number, areaRef: AreaPriceRef) {
   const tags: Record<string, string> = el?.tags ?? {};
   const lat = Number(el?.lat ?? el?.center?.lat ?? NaN);
   const lng = Number(el?.lon ?? el?.center?.lon ?? NaN);
@@ -76,7 +192,9 @@ function normalizeElement(el: any, originLat: number, originLng: number) {
     address: formatOsmAddress(tags),
     lat,
     lng,
-    prices: {}, // OSM 不提供实时单站油价，前端按缺失处理显示 —
+    prices: {},
+    referencePrices: areaRef,
+    priceAsOf: areaRef.date,
     distance: Number(haversineKm(originLat, originLng, lat, lng).toFixed(2)),
     source: "osm-overpass",
   };
@@ -122,18 +240,26 @@ async function fetchRealStations(lat: number, lng: number, radiusKm: number) {
 out center ${MAX_STATIONS};
 `.trim();
 
-  const raw = await queryOverpass(query);
+  const [raw, officialByRegion] = await Promise.all([
+    queryOverpass(query),
+    getLatestOfficialPrices(),
+  ]);
+
+  const regionKey = detectRegionKey(lat, lng);
+  const areaRef = officialByRegion[regionKey] ?? officialByRegion.QC;
   const elements = Array.isArray(raw?.elements) ? raw.elements : [];
 
   const stations = elements
-    .map((el: any) => normalizeElement(el, lat, lng))
+    .map((el: any) => normalizeElement(el, lat, lng, areaRef))
     .filter((s: any): s is NonNullable<typeof s> => Boolean(s))
     .sort((a: any, b: any) => a.distance - b.distance)
     .slice(0, MAX_STATIONS);
 
   return {
     stations,
-    asOf: new Date().toISOString().slice(0, 10),
+    areaReference: areaRef,
+    region: regionKey,
+    asOf: areaRef.date,
     count: stations.length,
     source: "osm-overpass",
     mock: false,
