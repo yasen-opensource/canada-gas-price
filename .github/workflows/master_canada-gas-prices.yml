@@ -16,7 +16,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20.x'
+          node-version: '26.x'
           cache: 'npm'
 
       - name: Install dependencies
@@ -33,7 +33,7 @@ jobs:
           rm -rf deploy-pkg
           mkdir -p deploy-pkg
 
-          # 完整复制 standalone（含 node_modules 与 server.js）
+          # 复制 standalone 产物（server.js 与精简依赖）
           cp -rL .next/standalone/. deploy-pkg/
 
           # 复制静态资源与 public
@@ -43,12 +43,11 @@ jobs:
             cp -rL public deploy-pkg/public
           fi
 
-          # 清理 Oryx 残留
+          # 清理 Oryx 残留文件
           rm -f deploy-pkg/oryx-manifest.toml deploy-pkg/node_modules.tar.zst
           rm -rf deploy-pkg/_del_node_modules
 
-          # 硬性校验：缺 next 直接失败，防止坏包上线
-          ls -la deploy-pkg/server.js deploy-pkg/node_modules/next
+          # 防止空包或漏 next
           test -f deploy-pkg/server.js
           test -d deploy-pkg/node_modules/next
 
@@ -71,10 +70,11 @@ jobs:
           name: node-app
           path: ./artifact
 
-      - name: Deploy to Azure Web App
+      - name: Deploy to Azure Web App (clean target)
         uses: azure/webapps-deploy@v3
         with:
           app-name: 'canada-gas-prices'
           slot-name: 'Production'
           package: ./artifact
+          clean: true
           publish-profile: ${{ secrets.AZUREAPPSERVICE_PUBLISHPROFILE_854F4A3DA757477FB346E85D892DE002 }}
