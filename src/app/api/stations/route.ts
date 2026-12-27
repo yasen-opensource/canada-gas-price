@@ -181,38 +181,90 @@ function extractCoords(raw: any): { lat: number; lng: number } {
 }
 
 function extractPrice(val: any): number | undefined {
-  if (typeof val === "number" && Number.isFinite(val)) return val;
+  if (typeof val === "number" && Number.isFinite(val)) {
+    return val > 0 && val < 10 ? Number((val * 100).toFixed(1)) : val;
+  }
+  if (typeof val === "string") {
+    const cleaned = Number(val.replace(/[^\d.]/g, ""));
+    if (!Number.isFinite(cleaned)) return undefined;
+    return cleaned > 0 && cleaned < 10 ? Number((cleaned * 100).toFixed(1)) : cleaned;
+  }
   if (val && typeof val === "object") {
-    const n = Number(val.centsPerLitre ?? val.cents_per_litre ?? val.price ?? val.value ?? NaN);
-    return Number.isFinite(n) ? n : undefined;
+    const rawNum = Number(
+      val.centsPerLitre ??
+        val.cents_per_litre ??
+        val.cents ??
+        val.pricePerLitre ??
+        val.price_per_litre ??
+        val.cadPerLitre ??
+        val.cad_per_litre ??
+        val.amount ??
+        val.price ??
+        val.value ??
+        NaN
+    );
+    if (!Number.isFinite(rawNum)) return undefined;
+    if (
+      val.centsPerLitre !== undefined ||
+      val.cents_per_litre !== undefined ||
+      val.cents !== undefined
+    ) {
+      return rawNum;
+    }
+    return rawNum > 0 && rawNum < 10 ? Number((rawNum * 100).toFixed(1)) : rawNum;
   }
   return undefined;
 }
 
-function normalizeStation(raw: any, idx: number) {
-  const pricesObj = raw?.prices ?? raw?.fuelPrices ?? raw?.fuel_prices ?? {};
-  const { lat, lng } = extractCoords(raw);
+function extractPricesMap(raw: any): Record<string, number> {
+  const prices: Record<string, number> = {};
+  const candidates = [
+    raw?.prices,
+    raw?.fuelPrices,
+    raw?.fuel_prices,
+    raw?.fuels,
+    raw?.offers,
+    raw?.stationPrices,
+    raw?.priceList,
+  ];
 
-  const fromArray = (fuelName: string) => {
-    if (!Array.isArray(pricesObj)) return undefined;
-    const hit = pricesObj.find((p: any) =>
-      String(p?.fuelType ?? p?.fuel ?? p?.type ?? "").toLowerCase().includes(fuelName)
-    );
-    return extractPrice(hit);
+  const assignFuel = (key: string, value: any) => {
+    const parsed = extractPrice(value);
+    if (parsed === undefined) return;
+    const k = key.toLowerCase();
+    if (k.includes("regular") || k === "gas" || k === "gasoline" || k === "unleaded" || k === "87") {
+      prices.regular ??= parsed;
+    } else if (k.includes("mid") || k === "89") {
+      prices.midgrade ??= parsed;
+    } else if (k.includes("premium") || k.includes("super") || k.includes("v-power") || k === "91" || k === "93") {
+      prices.premium ??= parsed;
+    } else if (k.includes("diesel") || k.includes("dsl")) {
+      prices.diesel ??= parsed;
+    }
   };
 
-  const regular = Array.isArray(pricesObj)
-    ? fromArray("regular")
-    : extractPrice(pricesObj.regular ?? pricesObj.gas);
-  const midgrade = Array.isArray(pricesObj)
-    ? fromArray("mid")
-    : extractPrice(pricesObj.midgrade ?? pricesObj.mid);
-  const premium = Array.isArray(pricesObj)
-    ? fromArray("premium")
-    : extractPrice(pricesObj.premium);
-  const diesel = Array.isArray(pricesObj)
-    ? fromArray("diesel")
-    : extractPrice(pricesObj.diesel);
+  for (const source of candidates) {
+    if (!source) continue;
+    if (Array.isArray(source)) {
+      for (const item of source) {
+        const label = String(
+          item?.fuelType ?? item?.fuel ?? item?.type ?? item?.grade ?? item?.name ?? item?.code ?? ""
+        );
+        assignFuel(label, item);
+      }
+    } else if (typeof source === "object") {
+      for (const [k, v] of Object.entries(source)) {
+        assignFuel(k, v);
+      }
+    }
+  }
+
+  return prices;
+}
+
+function normalizeStation(raw: any, idx: number) {
+  const { lat, lng } = extractCoords(raw);
+  const prices = extractPricesMap(raw);
 
   return {
     id: String(raw?.id ?? raw?.station_id ?? `st-${idx}`),
@@ -221,12 +273,7 @@ function normalizeStation(raw: any, idx: number) {
     address: formatAddress(raw),
     lat,
     lng,
-    prices: {
-      ...(regular !== undefined ? { regular } : {}),
-      ...(midgrade !== undefined ? { midgrade } : {}),
-      ...(premium !== undefined ? { premium } : {}),
-      ...(diesel !== undefined ? { diesel } : {}),
-    },
+    prices,
     postedAt: raw?.postedAt ?? raw?.updated_at ?? raw?.updatedAt ?? undefined,
     distance: typeof raw?.distance_km === "number" ? raw.distance_km : raw?.distance,
   };
