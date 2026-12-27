@@ -26,25 +26,33 @@ jobs:
         run: npm run build
         env:
           NODE_ENV: production
+          NEXT_TELEMETRY_DISABLED: '1'
 
-      - name: Install production dependencies only
+      - name: Assemble standalone package
         run: |
-          rm -rf node_modules
-          npm ci --omit=dev
+          rm -rf deploy-pkg
+          mkdir -p deploy-pkg
 
-      - name: Clean Oryx files before upload
-        run: |
-          rm -f oryx-manifest.toml
-          rm -f node_modules.tar.zst
-          rm -rf _del_node_modules
-          echo "Oryx files cleaned"
+          # 复制 standalone 产物（含精简后的依赖与 server.js）
+          cp -r .next/standalone/. deploy-pkg/
+
+          # 复制静态资源与 public 目录
+          mkdir -p deploy-pkg/.next
+          cp -r .next/static deploy-pkg/.next/static
+          if [ -d public ]; then
+            cp -r public deploy-pkg/public
+          fi
+
+          # 清理 Oryx / 临时残留
+          rm -f deploy-pkg/oryx-manifest.toml deploy-pkg/node_modules.tar.zst
+          rm -rf deploy-pkg/_del_node_modules
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
           name: node-app
-          path: .
-          include-hidden-files: true
+          path: deploy-pkg
+          if-no-files-found: error
 
   deploy:
     runs-on: ubuntu-latest
@@ -55,11 +63,12 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: node-app
+          path: ./artifact
 
       - name: Deploy to Azure Web App
         uses: azure/webapps-deploy@v3
         with:
           app-name: 'canada-gas-prices'
           slot-name: 'Production'
-          package: .
+          package: ./artifact
           publish-profile: ${{ secrets.AZUREAPPSERVICE_PUBLISHPROFILE_854F4A3DA757477FB346E85D892DE002 }}
