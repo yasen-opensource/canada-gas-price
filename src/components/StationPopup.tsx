@@ -16,7 +16,7 @@ function safePrice(value?: number | null): string {
 export default function StationPopup({ station }: { station: Station }) {
   const t = useTranslations("Home");
   const prices = station.prices ?? {};
-  const detailsText = t("details") || "Details";
+  const detailsText = t.has("details") ? t("details") : "Details";
   const title = station.brand || station.name || "Station";
 
   return (
@@ -48,7 +48,7 @@ export default function StationPopup({ station }: { station: Station }) {
       <div className="flex items-center gap-2">
         <Link
           href={`/station/${station.id}`}
-          className="inline-flex flex-1 items-center justify-center whitespace-nowrap rounded bg-blue-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-blue-700"
+          className="popup-detail-btn inline-flex flex-1 items-center justify-center whitespace-nowrap rounded bg-blue-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-blue-700"
         >
           {detailsText}
         </Link>
