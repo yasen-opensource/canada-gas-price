@@ -168,9 +168,22 @@ export default function HomePage() {
   }
 
   function handleUseLocation() {
+    if (!navigator.geolocation) {
+      alert(t("locationUnavailable"));
+      return;
+    }
+
     navigator.geolocation.getCurrentPosition(
       (pos) => handleSearch(pos.coords.latitude, pos.coords.longitude),
-      () => alert("Location permission denied")
+      (error) => {
+        if (error.code === error.PERMISSION_DENIED) {
+          alert(t("locationDenied"));
+        } else if (error.code === error.TIMEOUT) {
+          alert(t("locationTimeout"));
+        } else {
+          alert(t("locationUnavailable"));
+        }
+      }
     );
   }
 
