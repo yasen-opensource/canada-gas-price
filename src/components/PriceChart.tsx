@@ -91,9 +91,9 @@ export default function PriceChart({ data }: { data: PriceTrendPoint[] }) {
             unit="¢"
           />
           <Tooltip
-            formatter={(value) => {
+            formatter={(value, name) => {
               const num = Array.isArray(value) ? Number(value[0]) : Number(value);
-              return [Number.isFinite(num) ? `${num.toFixed(1)}¢` : "—", ""];
+              return [Number.isFinite(num) ? `${num.toFixed(1)}¢` : "—", name ?? ""];
             }}
             labelStyle={{ fontWeight: 600 }}
           />

@@ -61,21 +61,27 @@ function parseCsvLine(line: string): string[] {
 async function fetchLatestQuebecRegiePrice(): Promise<DailyPricePoint | null> {
   try {
     const res = await fetch(REGIE_QC_URL, {
-      headers: { "User-Agent": "CanadaGasPriceApp/1.0 (https://xiaoqi.com)" },
+      headers: {
+        "User-Agent":
+          "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+        Accept: "text/html,application/xhtml+xml",
+        "Accept-Language": "fr-CA,fr;q=0.9,en;q=0.8",
+      },
       signal: AbortSignal.timeout(8000),
     });
-    if (!res.ok) return null;
+    if (!res.ok) {
+      console.warn("[RegieQC] HTTP status:", res.status);
+      return null;
+    }
     const html = await res.text();
-
-    // 提取页面中的日期（如 2026-12-24 或 24 décembre 2026）与 140~180 区间油价
     const isoDateMatch = html.match(/(202\d-\d{2}-\d{2})/);
     const priceMatches = Array.from(html.matchAll(/\b(1[3-8]\d[.,]\d)\b/g))
       .map((m) => Number(m[1].replace(",", ".")))
       .filter((n) => Number.isFinite(n) && n >= 130 && n <= 190);
 
+    console.warn("[RegieQC] matched date:", isoDateMatch?.[1], "prices count:", priceMatches.length);
     if (priceMatches.length === 0) return null;
 
-    // 零售均价通常高于最低有效成本（CME），取页面中较高的零售均价代表值
     const regular = Number(Math.max(...priceMatches).toFixed(1));
     const date = isoDateMatch ? isoDateMatch[1] : new Date().toISOString().slice(0, 10);
 
@@ -86,7 +92,8 @@ async function fetchLatestQuebecRegiePrice(): Promise<DailyPricePoint | null> {
       premium: Number((regular + 18).toFixed(1)),
       diesel: Number((regular + 12).toFixed(1)),
     };
-  } catch {
+  } catch (err) {
+    console.warn("[RegieQC] fetch error:", err);
     return null;
   }
 }

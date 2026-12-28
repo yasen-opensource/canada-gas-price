@@ -19,12 +19,27 @@ type PriceMap = {
   date?: string;
 };
 
-function inferAreaFromAddressOrCoords(address?: string, lat?: number, lng?: number): string {
+type StationWithRef = Station & {
+  referencePrices?: PriceMap;
+  priceAsOf?: string;
+};
+
+function inferAreaFromAddressOrCoords(
+  address?: string,
+  lat?: number,
+  lng?: number
+): string {
   const upper = (address || "").toUpperCase();
   if (upper.includes(", ON") || upper.includes("ONTARIO")) return "CA-ON";
   if (upper.includes(", BC") || upper.includes("BRITISH COLUMBIA")) return "CA-BC";
   if (upper.includes(", AB") || upper.includes("ALBERTA")) return "CA-AB";
-  if (upper.includes(", QC") || upper.includes("QUEBEC") || upper.includes("QUÉBEC")) return "CA-QC";
+  if (
+    upper.includes(", QC") ||
+    upper.includes("QUEBEC") ||
+    upper.includes("QUÉBEC")
+  ) {
+    return "CA-QC";
+  }
 
   if (typeof lng === "number" && typeof lat === "number") {
     if (lng < -118) return "CA-BC";
@@ -40,20 +55,29 @@ function getRegionFallback(area: string): {
   premium: number;
   diesel: number;
 } {
-  if (area === "CA-BC") return { regular: 168.9, midgrade: 177.9, premium: 186.9, diesel: 176.9 };
-  if (area === "CA-AB") return { regular: 138.9, midgrade: 147.9, premium: 156.9, diesel: 152.9 };
-  if (area === "CA-ON") return { regular: 156.6, midgrade: 165.6, premium: 174.6, diesel: 168.6 };
+  if (area === "CA-BC") {
+    return { regular: 168.9, midgrade: 177.9, premium: 186.9, diesel: 176.9 };
+  }
+  if (area === "CA-AB") {
+    return { regular: 138.9, midgrade: 147.9, premium: 156.9, diesel: 152.9 };
+  }
+  if (area === "CA-ON") {
+    return { regular: 156.6, midgrade: 165.6, premium: 174.6, diesel: 168.6 };
+  }
   return { regular: 153.9, midgrade: 162.9, premium: 171.9, diesel: 165.9 };
 }
 
-function readCachedStation(id: string): Station | null {
+function readCachedStation(id: string): StationWithRef | null {
   if (typeof window === "undefined") return null;
   try {
     const raw = window.sessionStorage.getItem(STATIONS_STORAGE_KEY);
     if (!raw) return null;
     const list = JSON.parse(raw);
     if (!Array.isArray(list)) return null;
-    return list.find((item: Station) => String(item?.id) === String(id)) ?? null;
+    return (
+      list.find((item: StationWithRef) => String(item?.id) === String(id)) ??
+      null
+    );
   } catch {
     return null;
   }
@@ -65,6 +89,26 @@ function formatValidPrice(value: unknown, fallback: number): string {
   return formatPrice(finalVal) || `${finalVal.toFixed(1)}¢`;
 }
 
+function isValidNumber(value: unknown): value is number {
+  return typeof value === "number" && Number.isFinite(value) && value > 0;
+}
+
+function pickNewerReference(
+  refPrices?: PriceMap,
+  latestTrend?: PriceMap
+): PriceMap | undefined {
+  if (refPrices && !latestTrend) return refPrices;
+  if (!refPrices && latestTrend) return latestTrend;
+  if (!refPrices && !latestTrend) return undefined;
+
+  const refDate = refPrices?.date || "";
+  const trendDate = latestTrend?.date || "";
+  if (trendDate && (!refDate || trendDate > refDate)) {
+    return latestTrend;
+  }
+  return refPrices;
+}
+
 export default function StationPage({
   params,
 }: {
@@ -72,7 +116,7 @@ export default function StationPage({
 }) {
   const { id } = use(params);
   const t = useTranslations("Station");
-  const [station, setStation] = useState<Station | null>(null);
+  const [station, setStation] = useState<StationWithRef | null>(null);
 
   useEffect(() => {
     setStation(readCachedStation(id));
@@ -86,28 +130,46 @@ export default function StationPage({
     queryKey: ["prices", area],
     queryFn: async () => {
       const res = await fetch(`/api/prices?area=${area}&fuel=regular&days=90`);
+      if (!res.ok) return { series: [], latest: null };
       return res.json();
     },
+    staleTime: 10 * 60 * 1000,
   });
 
   const title = station?.brand || station?.name || `Station ${id}`;
   const address = station?.address || "";
 
   const directPrices: PriceMap = station?.prices ?? {};
-  const refPrices: PriceMap = (station as any)?.referencePrices ?? {};
+  const refPrices: PriceMap | undefined = station?.referencePrices;
+  const latestTrend: PriceMap | undefined = trendData?.latest ?? undefined;
+  const bestRef = pickNewerReference(refPrices, latestTrend);
   const fallback = getRegionFallback(area);
 
   const hasDirectPrice =
-    (typeof directPrices.regular === "number" && directPrices.regular > 0) ||
-    (typeof directPrices.premium === "number" && directPrices.premium > 0) ||
-    (typeof directPrices.diesel === "number" && directPrices.diesel > 0);
+    isValidNumber(directPrices.regular) ||
+    isValidNumber(directPrices.midgrade) ||
+    isValidNumber(directPrices.premium) ||
+    isValidNumber(directPrices.diesel);
 
-  const priceDate = (station as any)?.priceAsOf || refPrices.date;
+  const priceDate =
+    bestRef?.date || station?.priceAsOf || refPrices?.date || latestTrend?.date;
 
-  const regular = formatValidPrice(directPrices.regular ?? refPrices.regular, fallback.regular);
-  const midgrade = formatValidPrice(directPrices.midgrade ?? refPrices.midgrade, fallback.midgrade);
-  const premium = formatValidPrice(directPrices.premium ?? refPrices.premium, fallback.premium);
-  const diesel = formatValidPrice(directPrices.diesel ?? refPrices.diesel, fallback.diesel);
+  const regular = formatValidPrice(
+    directPrices.regular ?? bestRef?.regular ?? fallback.regular,
+    fallback.regular
+  );
+  const midgrade = formatValidPrice(
+    directPrices.midgrade ?? bestRef?.midgrade ?? fallback.midgrade,
+    fallback.midgrade
+  );
+  const premium = formatValidPrice(
+    directPrices.premium ?? bestRef?.premium ?? fallback.premium,
+    fallback.premium
+  );
+  const diesel = formatValidPrice(
+    directPrices.diesel ?? bestRef?.diesel ?? fallback.diesel,
+    fallback.diesel
+  );
 
   return (
     <div className="space-y-6">
