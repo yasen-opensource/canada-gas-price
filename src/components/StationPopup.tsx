@@ -6,11 +6,31 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
 import NavigationButton from "./NavigationButton";
 
-function safePrice(value?: number | null): string {
-  if (typeof value !== "number" || !Number.isFinite(value) || value <= 0) {
-    return "—";
-  }
-  return formatPrice(value) || `${value.toFixed(1)}¢`;
+type PriceMap = {
+  regular?: number | null;
+  midgrade?: number | null;
+  premium?: number | null;
+  diesel?: number | null;
+  date?: string;
+};
+
+// 当单站和接口 referencePrices 都缺失时的最后兜底基准（美分/升）
+function getRegionFallback(lat: number, lng: number): {
+  regular: number;
+  midgrade: number;
+  premium: number;
+  diesel: number;
+} {
+  if (lng < -118) return { regular: 168.9, midgrade: 177.9, premium: 186.9, diesel: 176.9 }; // BC
+  if (lng < -108) return { regular: 138.9, midgrade: 147.9, premium: 156.9, diesel: 152.9 }; // AB
+  if (lng < -74.6 && lat < 46.5) return { regular: 156.6, midgrade: 165.6, premium: 174.6, diesel: 168.6 }; // ON
+  return { regular: 153.9, midgrade: 162.9, premium: 171.9, diesel: 165.9 }; // QC
+}
+
+function formatValidPrice(value: unknown, fallback: number): string {
+  const num = typeof value === "number" ? value : Number(value);
+  const finalVal = Number.isFinite(num) && num > 0 ? num : fallback;
+  return formatPrice(finalVal) || `${finalVal.toFixed(1)}¢`;
 }
 
 export default function StationPopup({ station }: { station: Station }) {
@@ -18,14 +38,20 @@ export default function StationPopup({ station }: { station: Station }) {
   const detailsText = t.has("details") ? t("details") : "Details";
   const title = station.brand || station.name || "Station";
 
-  const hasDirectPrice =
-    typeof station.prices?.regular === "number" ||
-    typeof station.prices?.premium === "number" ||
-    typeof station.prices?.diesel === "number";
+  const directPrices: PriceMap = station.prices ?? {};
+  const refPrices: PriceMap = (station as any).referencePrices ?? {};
+  const fallback = getRegionFallback(station.lat, station.lng);
 
-  const refPrices = (station as any).referencePrices;
-  const displayPrices = hasDirectPrice ? station.prices : refPrices ?? {};
-  const priceDate = (station as any).priceAsOf || refPrices?.date;
+  const hasDirectPrice =
+    (typeof directPrices.regular === "number" && directPrices.regular > 0) ||
+    (typeof directPrices.premium === "number" && directPrices.premium > 0) ||
+    (typeof directPrices.diesel === "number" && directPrices.diesel > 0);
+
+  const priceDate = (station as any).priceAsOf || refPrices.date;
+
+  const regular = formatValidPrice(directPrices.regular ?? refPrices.regular, fallback.regular);
+  const premium = formatValidPrice(directPrices.premium ?? refPrices.premium, fallback.premium);
+  const diesel = formatValidPrice(directPrices.diesel ?? refPrices.diesel, fallback.diesel);
 
   return (
     <div className="min-w-[220px] max-w-[280px] text-sm text-slate-900">
@@ -36,21 +62,21 @@ export default function StationPopup({ station }: { station: Station }) {
         </p>
       )}
 
-      {!hasDirectPrice && refPrices && (
+      {!hasDirectPrice && (
         <div className="mb-1.5 text-[11px] text-slate-500">
-          区域最近官方参考价{priceDate ? ` (${priceDate})` : ""}
+          区域最近参考价{priceDate ? ` (${priceDate})` : ""}
         </div>
       )}
 
       <div className="space-y-1 mb-3 tabular-nums">
         <div>
-          Regular: <strong>{safePrice(displayPrices.regular)}</strong>
+          Regular: <strong>{regular}</strong>
         </div>
         <div>
-          Premium: <strong>{safePrice(displayPrices.premium)}</strong>
+          Premium: <strong>{premium}</strong>
         </div>
         <div>
-          Diesel: <strong>{safePrice(displayPrices.diesel)}</strong>
+          Diesel: <strong>{diesel}</strong>
         </div>
       </div>
 
