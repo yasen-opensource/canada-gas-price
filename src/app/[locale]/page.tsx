@@ -1,11 +1,26 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { useQuery } from "@tanstack/react-query";
 import dynamic from "next/dynamic";
 import SearchBar from "@/components/SearchBar";
-import { Station } from "@/lib/types";
+import type { Station } from "@/lib/types";
 import { useTranslations } from "next-intl";
+
+const STATIONS_STORAGE_KEY = "gas_stations_cache_v1";
+const MAP_VIEW_STORAGE_KEY = "gas_map_view_v1";
+const DEFAULT_CENTER: [number, number] = [45.5017, -73.5673];
+
+type StationWithRef = Station & {
+  referencePrices?: {
+    regular?: number | null;
+    midgrade?: number | null;
+    premium?: number | null;
+    diesel?: number | null;
+    date?: string;
+  };
+  priceAsOf?: string;
+};
 
 // 动态导入地图，关闭 SSR
 const MapView = dynamic(() => import("@/components/MapView"), {
@@ -17,13 +32,94 @@ const MapView = dynamic(() => import("@/components/MapView"), {
   ),
 });
 
+function readStoredStations(): StationWithRef[] {
+  if (typeof window === "undefined") return [];
+  try {
+    const raw = window.sessionStorage.getItem(STATIONS_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+function readStoredCenter(): [number, number] | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = window.sessionStorage.getItem(MAP_VIEW_STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (
+      Array.isArray(parsed?.center) &&
+      parsed.center.length === 2 &&
+      Number.isFinite(Number(parsed.center[0])) &&
+      Number.isFinite(Number(parsed.center[1]))
+    ) {
+      return [Number(parsed.center[0]), Number(parsed.center[1])];
+    }
+  } catch {
+    // ignore storage errors
+  }
+  return null;
+}
+
+function normalizeStations(rawList: unknown): StationWithRef[] {
+  const list = Array.isArray(rawList) ? rawList : [];
+  return list.map((s: any) => ({
+    id: String(s.id || `${s.lat}-${s.lng}`),
+    brand: s.brand || s.name || "Station",
+    name: s.name || s.brand || "Station",
+    address: s.address || "",
+    lat: Number(s.lat ?? s.latitude),
+    lng: Number(s.lng ?? s.longitude),
+    prices: {
+      regular:
+        typeof s.prices?.regular === "object"
+          ? s.prices?.regular?.centsPerLitre
+          : s.prices?.regular,
+      midgrade:
+        typeof s.prices?.midgrade === "object"
+          ? s.prices?.midgrade?.centsPerLitre
+          : s.prices?.midgrade,
+      premium:
+        typeof s.prices?.premium === "object"
+          ? s.prices?.premium?.centsPerLitre
+          : s.prices?.premium,
+      diesel:
+        typeof s.prices?.diesel === "object"
+          ? s.prices?.diesel?.centsPerLitre
+          : s.prices?.diesel,
+    },
+    referencePrices: s.referencePrices,
+    priceAsOf: s.priceAsOf,
+    postedAt: s.postedAt,
+  }));
+}
+
 export default function HomePage() {
   const t = useTranslations("Home");
-  const [center, setCenter] = useState<[number, number]>([45.5017, -73.5673]);
-  const [stations, setStations] = useState<Station[]>([]);
+  const [center, setCenter] = useState<[number, number]>(DEFAULT_CENTER);
+  const [stations, setStations] = useState<StationWithRef[]>([]);
+  const [hydrated, setHydrated] = useState(false);
+
+  // Restore saved viewport & stations on mount so "Back to map" has data immediately
+  useEffect(() => {
+    const savedCenter = readStoredCenter();
+    if (savedCenter) {
+      setCenter(savedCenter);
+    }
+    const savedStations = readStoredStations();
+    if (savedStations.length > 0) {
+      setStations(savedStations);
+    }
+    setHydrated(true);
+  }, []);
 
   const { data, isLoading } = useQuery({
-    queryKey: ["stations", center[0], center[1]],
+    queryKey: ["stations", center[0].toFixed(2), center[1].toFixed(2)],
+    enabled: hydrated,
+    staleTime: 10 * 60 * 1000,
     queryFn: async () => {
       const res = await fetch(
         `/api/stations?lat=${center[0]}&lng=${center[1]}&radius=10`
@@ -34,33 +130,46 @@ export default function HomePage() {
   });
 
   useEffect(() => {
-    if (data) {
-      const list = data.stations || data || [];
-      const mapped: Station[] = list.map((s: any) => ({
-        id: String(s.id || `${s.lat}-${s.lng}`),
-        brand: s.brand || s.name || "Station",
-        address: s.address || "",
-        lat: Number(s.lat ?? s.latitude),
-        lng: Number(s.lng ?? s.longitude),
-        prices: {
-          regular: s.prices?.regular ?? s.prices?.regular?.centsPerLitre,
-          midgrade: s.prices?.midgrade,
-          premium: s.prices?.premium ?? s.prices?.premium?.centsPerLitre,
-          diesel: s.prices?.diesel ?? s.prices?.diesel?.centsPerLitre,
-        },
-        postedAt: s.postedAt,
-      }));
-      setStations(mapped);
+    if (!data) return;
+    const rawList = Array.isArray(data) ? data : data.stations || [];
+    const mapped = normalizeStations(rawList);
+    if (mapped.length === 0) return;
+
+    setStations(mapped);
+    try {
+      window.sessionStorage.setItem(STATIONS_STORAGE_KEY, JSON.stringify(mapped));
+    } catch {
+      // ignore quota errors
     }
   }, [data]);
 
+  const handleStationsLoaded = useCallback((loaded: Station[]) => {
+    if (!Array.isArray(loaded) || loaded.length === 0) return;
+    const mapped = normalizeStations(loaded);
+    setStations(mapped);
+    try {
+      window.sessionStorage.setItem(STATIONS_STORAGE_KEY, JSON.stringify(mapped));
+    } catch {
+      // ignore quota errors
+    }
+  }, []);
+
   function handleSearch(lat: number, lng: number) {
-    setCenter([lat, lng]);
+    const next: [number, number] = [lat, lng];
+    setCenter(next);
+    try {
+      window.sessionStorage.setItem(
+        MAP_VIEW_STORAGE_KEY,
+        JSON.stringify({ center: next, zoom: 12 })
+      );
+    } catch {
+      // ignore quota errors
+    }
   }
 
   function handleUseLocation() {
     navigator.geolocation.getCurrentPosition(
-      (pos) => setCenter([pos.coords.latitude, pos.coords.longitude]),
+      (pos) => handleSearch(pos.coords.latitude, pos.coords.longitude),
       () => alert("Location permission denied")
     );
   }
@@ -69,13 +178,18 @@ export default function HomePage() {
     <div className="space-y-4">
       <SearchBar onSearch={handleSearch} onUseLocation={handleUseLocation} />
 
-      {isLoading && (
+      {isLoading && stations.length === 0 && (
         <p className="text-sm text-gray-500">{t("loading")}</p>
       )}
 
       {/* 地图区域 - 强制给高度 */}
       <div className="w-full h-[60vh] md:h-[70vh] rounded-xl overflow-hidden border">
-        <MapView stations={stations} center={center} />
+        <MapView
+          stations={stations}
+          center={center}
+          initialCenter={center}
+          onStationsLoaded={handleStationsLoaded}
+        />
       </div>
 
       {/* 手机端列表 */}
@@ -86,7 +200,7 @@ export default function HomePage() {
             <div className="font-medium">{s.brand}</div>
             <div className="text-sm text-gray-600">{s.address}</div>
             <div className="text-blue-600 font-bold">
-              {s.prices.regular
+              {s.prices?.regular
                 ? `${Number(s.prices.regular).toFixed(1)}¢`
                 : "—"}
             </div>
