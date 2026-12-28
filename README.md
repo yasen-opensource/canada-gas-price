@@ -1,36 +1,126 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ⛽ Canada Gas Price
 
-## Getting Started
+A high-performance, persistent, bilingual (EN / 中文) gas price tracker for Canada covering **Québec (QC)**, **Ontario (ON)**, **British Columbia (BC)**, and **Alberta (AB)**.
 
-First, run the development server:
+Built with **Next.js (App Router)**, **Leaflet**, **Recharts**, and **TanStack React Query**, it combines interactive map exploration with real-time/official price synchronization and smooth navigation state persistence.
+
+---
+
+## ✨ Key Features
+
+- **Cross-Province Coverage**: Supports `CA-QC`, `CA-ON`, `CA-BC`, and `CA-AB` with automatic region inference from station address or coordinates.
+- **Interactive Map Exploration**: Built with **Leaflet** and **OpenStreetMap** via Overpass API, featuring address/postal code search, browser geolocation, and instant marker popups.
+- **Seamless State Persistence**: Uses `sessionStorage` hydration (`gas_stations_cache_v1` & `gas_map_view_v1`) in both the map view and station detail pages so navigating **Map → Station Details → Back to Map** restores viewport and markers instantly with zero flicker.
+- **Synchronized Pricing & Fallbacks**: Map popups (`StationPopup`) and detail pages (`station/[id]`) share the same **React Query** cache (`["prices", area]`) and hierarchical fallback logic:
+  1. Direct Station Price (`station.prices`)
+  2. Newest Official / Trend Data (`referencePrices` vs. `/api/prices` `latest`)
+  3. Regional Baseline Fallback (e.g., `169.1¢` / `178.1¢` / `187.1¢` / `181.1¢` for QC)
+- **Multi-Fuel Trend Visualization**: Responsive **Recharts** line charts displaying historical trends across 4 fuel types (**Regular**, **Midgrade**, **Premium**, **Diesel**) with formatted tooltips and legends.
+- **Bilingual UI**: Powered by `next-intl` with full English and Simplified Chinese (`EN | 中文`) support.
+- **One-Click Navigation**: Direct Google Maps turn-by-turn directions from both map popups and station detail pages.
+
+---
+
+## 🛠️ Tech Stack
+
+| Layer | Technology |
+| :--- | :--- |
+| **Framework** | Next.js (App Router, Turbopack), React, TypeScript |
+| **Styling** | Tailwind CSS |
+| **Maps & Geo** | Leaflet, React Leaflet, Overpass API (OpenStreetMap) |
+| **Charts** | Recharts |
+| **State & Caching** | TanStack React Query + `sessionStorage` hydration |
+| **i18n** | `next-intl` (`en` / `zh`) |
+| **Data Feeds** | Régie de l'énergie (Québec) & Provincial Open Data CSVs |
+
+---
+
+## 📁 Project Structure
+
+```text
+src/
+├── app/
+│   ├── [locale]/
+│   │   ├── page.tsx                  # Home page: SearchBar, MapView, mobile station list
+│   │   └── station/[id]/page.tsx     # Station detail page: prices, reference date, trend chart
+│   └── api/
+│       ├── geocode/route.ts          # Address & postal code geocoding
+│       ├── prices/route.ts           # Regional price trends & latest official data
+│       └── stations/route.ts         # Overpass API / live station lookup
+├── components/
+│   ├── MapView.tsx                   # Leaflet map with sessionStorage persistence
+│   ├── StationPopup.tsx              # Synchronized map popup with Details & Navigate buttons
+│   ├── PriceChart.tsx                # 4-fuel-type Recharts trend visualization
+│   ├── SearchBar.tsx                 # Search input + geolocation trigger
+│   └── NavigationButton.tsx          # Google Maps directions button
+└── lib/
+    ├── gas-open-data.ts              # Open Data CSV & official price parsing + fallbacks
+    ├── quebec-live-api.ts            # Live Québec stations.geojson.gz helper (in progress)
+    ├── types.ts                      # Shared TypeScript interfaces
+    └── utils.ts                      # Formatting helpers (formatPrice, etc.)
+```
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+- **Node.js** 18+ (20+ recommended)
+- **npm**
+
+### Installation
+
+```bash
+git clone https://github.com/yasen-opensource/canada-gas-price.git
+cd canada-gas-price
+npm install
+```
+
+### Run Locally
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Troubleshooting Local TLS (`SELF_SIGNED_CERT_IN_CHAIN`)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+If you are behind a corporate proxy, VPN, or antivirus SSL inspection and see `SELF_SIGNED_CERT_IN_CHAIN` when fetching Overpass API or Open Data feeds in **local development**:
 
-## Learn More
+**PowerShell (temporary for current session):**
+```powershell
+$env:NODE_TLS_REJECT_UNAUTHORIZED="0"
+npm run dev
+```
 
-To learn more about Next.js, take a look at the following resources:
+> **Note:** Never set `NODE_TLS_REJECT_UNAUTHORIZED=0` in production. For a permanent local fix, export your proxy's root CA certificate and set:
+> ```powershell
+> $env:NODE_EXTRA_CA_CERTS="C:\path\to\your-root-ca.pem"
+> ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 📊 Data Sources
 
-## Deploy on Vercel
+- **Station Locations**: [OpenStreetMap](https://www.openstreetmap.org/) via Overpass API.
+- **Québec Real-Time Prices**: [Régie essence Québec](https://regieessencequebec.ca/) (`https://regieessencequebec.ca/stations.geojson.gz`, gzipped GeoJSON updated frequently) & [Données Québec](https://www.donneesquebec.ca/recherche/dataset/reqc-prix) (CC-BY 4.0).
+- **Historical / Provincial Trends**: Open Data pump price CSV feeds (used as baseline/trend series where live station-level feeds are unavailable).
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 🗺️ Roadmap
+
+- [x] Cross-province support (`QC`, `ON`, `BC`, `AB`)
+- [x] `sessionStorage` hydration to prevent marker loss on navigation
+- [x] Synchronized React Query caching (`["prices", area]`) between Map Popups & Detail Pages
+- [x] 4-fuel-type Recharts trend chart with legends and tooltip formatting
+- [x] Leaflet popup button styling fix (`!text-white` override)
+- [ ] Complete migration from Ontario monthly CSV to live Québec `stations.geojson.gz` feed for real-time pump prices
+- [ ] Integrate daily historical CSV from Données Québec for 90-day QC trend charts
+
+---
+
+## 📄 License
+
+This project is open source and available under the [MIT License](LICENSE).
