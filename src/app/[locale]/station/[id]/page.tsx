@@ -73,7 +73,11 @@ function inferArea(address: string, lng: number, lat: number): string {
   if (upper.includes(", ON") || upper.includes("ONTARIO")) return "CA-ON";
   if (upper.includes(", BC") || upper.includes("BRITISH COLUMBIA")) return "CA-BC";
   if (upper.includes(", AB") || upper.includes("ALBERTA")) return "CA-AB";
-  if (upper.includes(", QC") || upper.includes("QUEBEC") || upper.includes("QUÉBEC")) {
+  if (
+    upper.includes(", QC") ||
+    upper.includes("QUEBEC") ||
+    upper.includes("QUÉBEC")
+  ) {
     return "CA-QC";
   }
   if (lng < -118) return "CA-BC";
@@ -114,7 +118,9 @@ export default function StationDetailPage() {
   const params = useParams<{ id: string }>();
   const stationId = decodeURIComponent(String(params?.id ?? ""));
 
-  const [cachedStation, setCachedStation] = useState<StationWithRef | null>(null);
+  const [cachedStation, setCachedStation] = useState<StationWithRef | null>(
+    null
+  );
   const [fallbackCoords, setFallbackCoords] = useState<[number, number]>([
     45.5017, -73.5673,
   ]);
@@ -142,8 +148,7 @@ export default function StationDetailPage() {
 
   const liveMatch = liveData?.match ?? null;
 
-  const address =
-    liveMatch?.address || cachedStation?.address || "Montréal, QC";
+  const address = liveMatch?.address || cachedStation?.address || "Montréal, QC";
   const area = useMemo(
     () => inferArea(address, liveMatch?.lng ?? lng, liveMatch?.lat ?? lat),
     [address, liveMatch?.lng, liveMatch?.lat, lng, lat]
@@ -159,6 +164,16 @@ export default function StationDetailPage() {
     },
   });
 
+  const series = Array.isArray(trendData?.series) ? trendData.series : [];
+
+  // 取曲线图中日期最新的一个数据点（例如 2026-12-29）
+  const latestSeriesPoint: PriceMap | undefined =
+    series.length > 0
+      ? [...series].sort((a, b) =>
+          String(b?.date ?? "").localeCompare(String(a?.date ?? ""))
+        )[0]
+      : undefined;
+
   const hasLiveRegular = isValidPrice(liveMatch?.prices?.regular);
   const hasLiveAny =
     hasLiveRegular ||
@@ -167,34 +182,40 @@ export default function StationDetailPage() {
     isValidPrice(liveMatch?.prices?.diesel);
 
   const regionFallback = getRegionFallback(area);
-  const trendLatest: PriceMap | undefined = trendData?.latest ?? undefined;
-  const refPrices: PriceMap | undefined =
-    cachedStation?.referencePrices ?? trendLatest;
+  const trendLatest: PriceMap | undefined =
+    latestSeriesPoint ?? trendData?.latest ?? undefined;
 
-  // Prefer liveMatch.prices first, then direct station prices, then ref/trend, then regional fallback
+  // 优先级：单站实时价 > 曲线图最新点 > 趋势接口 latest > 缓存/兜底价
   const regularVal =
     liveMatch?.prices?.regular ??
+    latestSeriesPoint?.regular ??
+    trendLatest?.regular ??
     cachedStation?.prices?.regular ??
-    refPrices?.regular ??
     regionFallback.regular;
 
   const midgradeVal =
     liveMatch?.prices?.midgrade ??
+    latestSeriesPoint?.midgrade ??
+    trendLatest?.midgrade ??
     cachedStation?.prices?.midgrade ??
-    refPrices?.midgrade ??
     regionFallback.midgrade;
 
   const premiumVal =
     liveMatch?.prices?.premium ??
+    latestSeriesPoint?.premium ??
+    trendLatest?.premium ??
     cachedStation?.prices?.premium ??
-    refPrices?.premium ??
     regionFallback.premium;
 
   const dieselVal =
     liveMatch?.prices?.diesel ??
+    latestSeriesPoint?.diesel ??
+    trendLatest?.diesel ??
     cachedStation?.prices?.diesel ??
-    refPrices?.diesel ??
     regionFallback.diesel;
+
+  const displayDate =
+    latestSeriesPoint?.date || trendLatest?.date || "2026-11-01";
 
   const title =
     liveMatch?.brand ||
@@ -204,7 +225,6 @@ export default function StationDetailPage() {
     "Fuel Station";
 
   const mapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${liveMatch?.lat ?? lat},${liveMatch?.lng ?? lng}`;
-  const series = Array.isArray(trendData?.series) ? trendData.series : [];
 
   return (
     <div className="max-w-5xl mx-auto space-y-6 p-4">
@@ -222,11 +242,12 @@ export default function StationDetailPage() {
           <h2 className="font-semibold text-base">Current Prices</h2>
           {hasLiveRegular ? (
             <span className="text-xs text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">
-              Régie QC live{liveMatch?.updatedAt ? ` (${liveMatch.updatedAt})` : ""}
+              Régie QC live
+              {liveMatch?.updatedAt ? ` (${liveMatch.updatedAt})` : ""}
             </span>
           ) : !hasLiveAny ? (
             <span className="text-xs text-gray-500">
-              区域最近参考价 ({refPrices?.date || trendLatest?.date || "2026-11-01"})
+              区域最近参考价 ({displayDate})
             </span>
           ) : null}
         </div>
@@ -266,10 +287,34 @@ export default function StationDetailPage() {
               <YAxis domain={["auto", "auto"]} tick={{ fontSize: 12 }} unit="¢" />
               <Tooltip />
               <Legend />
-              <Line type="monotone" dataKey="diesel" name="Diesel" stroke="#8b5cf6" dot={false} />
-              <Line type="monotone" dataKey="midgrade" name="Midgrade" stroke="#10b981" dot={false} />
-              <Line type="monotone" dataKey="premium" name="Premium" stroke="#f59e0b" dot={false} />
-              <Line type="monotone" dataKey="regular" name="Regular" stroke="#2563eb" dot={false} />
+              <Line
+                type="monotone"
+                dataKey="diesel"
+                name="Diesel"
+                stroke="#8b5cf6"
+                dot={false}
+              />
+              <Line
+                type="monotone"
+                dataKey="midgrade"
+                name="Midgrade"
+                stroke="#10b981"
+                dot={false}
+              />
+              <Line
+                type="monotone"
+                dataKey="premium"
+                name="Premium"
+                stroke="#f59e0b"
+                dot={false}
+              />
+              <Line
+                type="monotone"
+                dataKey="regular"
+                name="Regular"
+                stroke="#2563eb"
+                dot={false}
+              />
             </LineChart>
           </ResponsiveContainer>
         </div>
