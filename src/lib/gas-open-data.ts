@@ -11,20 +11,32 @@ export type DailyPricePoint = {
   diesel: number;
 };
 
+export type StationPrices = {
+  regular?: number | null;
+  midgrade?: number | null;
+  premium?: number | null;
+  diesel?: number | null;
+};
+
 export type LiveQuebecStationMatch = {
   name?: string;
+  brand?: string;
+  status?: string;
   address?: string;
+  postalCode?: string;
+  region?: string;
   lat: number;
   lng: number;
   distanceKm: number;
-  prices: {
-    regular?: number | null;
-    midgrade?: number | null;
-    premium?: number | null;
-    diesel?: number | null;
-  };
+  prices: StationPrices;
   updatedAt?: string;
   rawProperties: Record<string, unknown>;
+};
+
+type RegiePriceEntry = {
+  GasType?: string;
+  Price?: string | number;
+  IsAvailable?: boolean;
 };
 
 type GeoJsonFeature = {
@@ -85,52 +97,51 @@ function parseCsvLine(line: string): string[] {
 
 function toCentsPerLitre(val: unknown): number | null {
   if (val === null || val === undefined || val === "") return null;
-  const cleaned = String(val).replace(",", ".").replace(/[^0-9.-]/g, "");
+  const cleaned = String(val)
+    .replace(/¢/g, "")
+    .replace(",", ".")
+    .replace(/[^0-9.-]/g, "");
   const num = Number(cleaned);
   if (!Number.isFinite(num) || num <= 0) return null;
   const cents = num < 10 ? num * 100 : num;
-  if (cents < 70 || cents > 320) return null;
+  if (cents < 70 || cents > 350) return null;
   return Number(cents.toFixed(1));
 }
 
-function pickFirstNumber(
-  props: Record<string, unknown>,
-  keys: string[]
-): number | null {
-  for (const key of keys) {
-    if (key in props) {
-      const parsed = toCentsPerLitre(props[key]);
-      if (parsed !== null) return parsed;
-    }
-  }
-  // Fallback: fuzzy match keys in properties
-  for (const [k, v] of Object.entries(props)) {
-    const lower = k.toLowerCase();
-    if (keys.some((target) => lower.includes(target))) {
-      const parsed = toCentsPerLitre(v);
-      if (parsed !== null) return parsed;
-    }
-  }
-  return null;
-}
+function parseRegiePrices(props: Record<string, unknown>): StationPrices {
+  const prices: StationPrices = {
+    regular: null,
+    midgrade: null,
+    premium: null,
+    diesel: null,
+  };
 
-function pickTimestamp(props: Record<string, unknown>): string | undefined {
-  const keys = [
-    "updated_at",
-    "updatedAt",
-    "date_maj",
-    "maj",
-    "timestamp",
-    "date",
-    "last_update",
-  ];
-  for (const k of keys) {
-    const val = props[k];
-    if (typeof val === "string" && val.trim()) {
-      return val.trim();
+  const list = Array.isArray(props.Prices)
+    ? (props.Prices as RegiePriceEntry[])
+    : [];
+
+  for (const entry of list) {
+    if (entry?.IsAvailable === false) continue;
+    const val = toCentsPerLitre(entry?.Price);
+    if (val === null) continue;
+
+    const kind = String(entry?.GasType ?? "")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase();
+
+    if (kind.includes("regulier") || kind.includes("regular") || kind.includes("ordinaire")) {
+      prices.regular = val;
+    } else if (kind.includes("intermediaire") || kind.includes("midgrade") || kind.includes("moyen")) {
+      prices.midgrade = val;
+    } else if (kind.includes("super") || kind.includes("premium")) {
+      prices.premium = val;
+    } else if (kind.includes("diesel") || kind.includes("gasoil")) {
+      prices.diesel = val;
     }
   }
-  return undefined;
+
+  return prices;
 }
 
 function median(values: number[]): number | null {
@@ -159,7 +170,7 @@ function haversineKm(
 }
 
 /**
- * Fetches and caches the live Régie essence Québec GeoJSON feed.
+ * Fetches and caches the live Régie essence Québec GeoJSON feed (2,500+ stations).
  */
 export async function fetchQuebecGeoJsonFeatures(): Promise<GeoJsonFeature[]> {
   const now = Date.now();
@@ -200,12 +211,12 @@ export async function fetchQuebecGeoJsonFeatures(): Promise<GeoJsonFeature[]> {
 }
 
 /**
- * Finds the nearest live Québec station within `radiusKm` (default 0.35 km).
+ * Finds the nearest live Québec station within `radiusKm` (default 0.5 km).
  */
 export async function findNearestQuebecStation(
   lat: number,
   lng: number,
-  radiusKm = 0.35
+  radiusKm = 0.5
 ): Promise<LiveQuebecStationMatch | null> {
   const features = await fetchQuebecGeoJsonFeatures();
   let best: { dist: number; lat: number; lng: number; props: Record<string, unknown> } | null =
@@ -227,51 +238,26 @@ export async function findNearestQuebecStation(
   if (!best) return null;
 
   const props = best.props;
-  const regular = pickFirstNumber(props, [
-    "regular",
-    "ordinaire",
-    "essence_ordinaire",
-    "prix_ordinaire",
-    "reg",
-  ]);
-  const midgrade = pickFirstNumber(props, [
-    "midgrade",
-    "intermediaire",
-    "moyen",
-    "mid",
-  ]);
-  const premium = pickFirstNumber(props, [
-    "premium",
-    "super",
-    "essence_super",
-    "prix_super",
-  ]);
-  const diesel = pickFirstNumber(props, ["diesel", "gasoil", "ultra_bas_soufre"]);
-
-  const name =
-    typeof props.name === "string"
-      ? props.name
-      : typeof props.nom === "string"
-        ? props.nom
-        : typeof props.brand === "string"
-          ? props.brand
-          : undefined;
-
-  const address =
-    typeof props.address === "string"
-      ? props.address
-      : typeof props.adresse === "string"
-        ? props.adresse
-        : undefined;
+  const prices = parseRegiePrices(props);
+  const today = new Date().toISOString().slice(0, 10);
+  const hasAnyPrice =
+    prices.regular != null ||
+    prices.midgrade != null ||
+    prices.premium != null ||
+    prices.diesel != null;
 
   return {
-    name,
-    address,
+    name: typeof props.Name === "string" ? props.Name : undefined,
+    brand: typeof props.brand === "string" ? props.brand : undefined,
+    status: typeof props.Status === "string" ? props.Status : undefined,
+    address: typeof props.Address === "string" ? props.Address : undefined,
+    postalCode: typeof props.PostalCode === "string" ? props.PostalCode : undefined,
+    region: typeof props.Region === "string" ? props.Region : undefined,
     lat: best.lat,
     lng: best.lng,
     distanceKm: Number(best.dist.toFixed(3)),
-    prices: { regular, midgrade, premium, diesel },
-    updatedAt: pickTimestamp(props),
+    prices,
+    updatedAt: hasAnyPrice ? today : undefined,
     rawProperties: props,
   };
 }
@@ -287,40 +273,21 @@ async function fetchLatestQuebecLiveBenchmark(): Promise<DailyPricePoint | null>
   const midgrades: number[] = [];
   const premiums: number[] = [];
   const diesels: number[] = [];
-  let latestDate = new Date().toISOString().slice(0, 10);
 
   for (const f of features) {
-    const props = f.properties ?? {};
-    const reg = pickFirstNumber(props, [
-      "regular",
-      "ordinaire",
-      "essence_ordinaire",
-      "prix_ordinaire",
-      "reg",
-    ]);
-    if (reg !== null) regulars.push(reg);
-
-    const mid = pickFirstNumber(props, ["midgrade", "intermediaire", "moyen", "mid"]);
-    if (mid !== null) midgrades.push(mid);
-
-    const pre = pickFirstNumber(props, ["premium", "super", "essence_super", "prix_super"]);
-    if (pre !== null) premiums.push(pre);
-
-    const die = pickFirstNumber(props, ["diesel", "gasoil", "ultra_bas_soufre"]);
-    if (die !== null) diesels.push(die);
-
-    const ts = pickTimestamp(props);
-    const norm = ts ? normalizeDate(ts) : null;
-    if (norm && norm > latestDate) {
-      latestDate = norm;
-    }
+    const p = parseRegiePrices(f.properties ?? {});
+    if (typeof p.regular === "number") regulars.push(p.regular);
+    if (typeof p.midgrade === "number") midgrades.push(p.midgrade);
+    if (typeof p.premium === "number") premiums.push(p.premium);
+    if (typeof p.diesel === "number") diesels.push(p.diesel);
   }
 
   const regMed = median(regulars);
   if (regMed === null) return null;
 
+  const date = new Date().toISOString().slice(0, 10);
   return {
-    date: latestDate,
+    date,
     regular: regMed,
     midgrade: median(midgrades) ?? Number((regMed + 9).toFixed(1)),
     premium: median(premiums) ?? Number((regMed + 18).toFixed(1)),

@@ -1,15 +1,24 @@
 "use client";
 
-import { use, useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { useParams } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
-import { useTranslations } from "next-intl";
+import {
+  ResponsiveContainer,
+  LineChart,
+  Line,
+  XAxis,
+  YAxis,
+  Tooltip,
+  CartesianGrid,
+  Legend,
+} from "recharts";
 import { Link } from "@/i18n/routing";
-import PriceChart from "@/components/PriceChart";
-import NavigationButton from "@/components/NavigationButton";
 import { formatPrice } from "@/lib/utils";
 import type { Station } from "@/lib/types";
 
 const STATIONS_STORAGE_KEY = "gas_stations_cache_v1";
+const MAP_VIEW_STORAGE_KEY = "gas_map_view_v1";
 
 type PriceMap = {
   regular?: number | null;
@@ -24,37 +33,29 @@ type StationWithRef = Station & {
   priceAsOf?: string;
 };
 
-function inferAreaFromAddressOrCoords(
-  address?: string,
-  lat?: number,
-  lng?: number
-): string {
-  const upper = (address || "").toUpperCase();
-  if (upper.includes(", ON") || upper.includes("ONTARIO")) return "CA-ON";
-  if (upper.includes(", BC") || upper.includes("BRITISH COLUMBIA")) return "CA-BC";
-  if (upper.includes(", AB") || upper.includes("ALBERTA")) return "CA-AB";
-  if (
-    upper.includes(", QC") ||
-    upper.includes("QUEBEC") ||
-    upper.includes("QUÉBEC")
-  ) {
-    return "CA-QC";
-  }
+type LiveStationResponse = {
+  id: string;
+  source: string | null;
+  match: {
+    name?: string;
+    brand?: string;
+    status?: string;
+    address?: string;
+    postalCode?: string;
+    region?: string;
+    lat: number;
+    lng: number;
+    distanceKm: number;
+    prices: PriceMap;
+    updatedAt?: string;
+  } | null;
+};
 
-  if (typeof lng === "number" && typeof lat === "number") {
-    if (lng < -118) return "CA-BC";
-    if (lng < -108) return "CA-AB";
-    if (lng < -74.6 && lat < 46.5) return "CA-ON";
-  }
-  return "CA-QC";
+function isValidPrice(value: unknown): value is number {
+  return typeof value === "number" && Number.isFinite(value) && value > 0;
 }
 
-function getRegionFallback(area: string): {
-  regular: number;
-  midgrade: number;
-  premium: number;
-  diesel: number;
-} {
+function getRegionFallback(area: string) {
   if (area === "CA-BC") {
     return { regular: 168.9, midgrade: 177.9, premium: 186.9, diesel: 176.9 };
   }
@@ -64,155 +65,214 @@ function getRegionFallback(area: string): {
   if (area === "CA-ON") {
     return { regular: 156.6, midgrade: 165.6, premium: 174.6, diesel: 168.6 };
   }
-  return { regular: 153.9, midgrade: 162.9, premium: 171.9, diesel: 165.9 };
+  return { regular: 169.1, midgrade: 178.1, premium: 187.1, diesel: 181.1 };
 }
 
-function readCachedStation(id: string): StationWithRef | null {
+function inferArea(address: string, lng: number, lat: number): string {
+  const upper = address.toUpperCase();
+  if (upper.includes(", ON") || upper.includes("ONTARIO")) return "CA-ON";
+  if (upper.includes(", BC") || upper.includes("BRITISH COLUMBIA")) return "CA-BC";
+  if (upper.includes(", AB") || upper.includes("ALBERTA")) return "CA-AB";
+  if (upper.includes(", QC") || upper.includes("QUEBEC") || upper.includes("QUÉBEC")) {
+    return "CA-QC";
+  }
+  if (lng < -118) return "CA-BC";
+  if (lng < -108) return "CA-AB";
+  if (lng < -74.6 && lat < 46.5) return "CA-ON";
+  return "CA-QC";
+}
+
+function readStationFromSession(stationId: string): StationWithRef | null {
   if (typeof window === "undefined") return null;
   try {
     const raw = window.sessionStorage.getItem(STATIONS_STORAGE_KEY);
     if (!raw) return null;
     const list = JSON.parse(raw);
     if (!Array.isArray(list)) return null;
-    return (
-      list.find((item: StationWithRef) => String(item?.id) === String(id)) ??
-      null
-    );
+    return list.find((s) => String(s?.id) === stationId) ?? null;
   } catch {
     return null;
   }
 }
 
-function formatValidPrice(value: unknown, fallback: number): string {
-  const num = typeof value === "number" ? value : Number(value);
-  const finalVal = Number.isFinite(num) && num > 0 ? num : fallback;
-  return formatPrice(finalVal) || `${finalVal.toFixed(1)}¢`;
-}
-
-function isValidNumber(value: unknown): value is number {
-  return typeof value === "number" && Number.isFinite(value) && value > 0;
-}
-
-function pickNewerReference(
-  refPrices?: PriceMap,
-  latestTrend?: PriceMap
-): PriceMap | undefined {
-  if (refPrices && !latestTrend) return refPrices;
-  if (!refPrices && latestTrend) return latestTrend;
-  if (!refPrices && !latestTrend) return undefined;
-
-  const refDate = refPrices?.date || "";
-  const trendDate = latestTrend?.date || "";
-  if (trendDate && (!refDate || trendDate > refDate)) {
-    return latestTrend;
+function readSavedCenter(): [number, number] {
+  if (typeof window === "undefined") return [45.5017, -73.5673];
+  try {
+    const raw = window.sessionStorage.getItem(MAP_VIEW_STORAGE_KEY);
+    if (!raw) return [45.5017, -73.5673];
+    const parsed = JSON.parse(raw);
+    if (Array.isArray(parsed?.center) && parsed.center.length === 2) {
+      return [Number(parsed.center[0]), Number(parsed.center[1])];
+    }
+  } catch {
+    // ignore
   }
-  return refPrices;
+  return [45.5017, -73.5673];
 }
 
-export default function StationPage({
-  params,
-}: {
-  params: Promise<{ id: string; locale: string }>;
-}) {
-  const { id } = use(params);
-  const t = useTranslations("Station");
-  const [station, setStation] = useState<StationWithRef | null>(null);
+export default function StationDetailPage() {
+  const params = useParams<{ id: string }>();
+  const stationId = decodeURIComponent(String(params?.id ?? ""));
+
+  const [cachedStation, setCachedStation] = useState<StationWithRef | null>(null);
+  const [fallbackCoords, setFallbackCoords] = useState<[number, number]>([
+    45.5017, -73.5673,
+  ]);
 
   useEffect(() => {
-    setStation(readCachedStation(id));
-  }, [id]);
+    setCachedStation(readStationFromSession(stationId));
+    setFallbackCoords(readSavedCenter());
+  }, [stationId]);
 
-  const lat = station?.lat ?? 45.5;
-  const lng = station?.lng ?? -73.6;
-  const area = inferAreaFromAddressOrCoords(station?.address, lat, lng);
+  const lat = cachedStation?.lat ?? fallbackCoords[0];
+  const lng = cachedStation?.lng ?? fallbackCoords[1];
+
+  const { data: liveData } = useQuery<LiveStationResponse>({
+    queryKey: ["station-live", stationId, lat.toFixed(4), lng.toFixed(4)],
+    enabled: Boolean(stationId),
+    staleTime: 5 * 60 * 1000,
+    queryFn: async () => {
+      const res = await fetch(
+        `/api/station/${encodeURIComponent(stationId)}?lat=${lat}&lng=${lng}`
+      );
+      if (!res.ok) return { id: stationId, source: null, match: null };
+      return res.json();
+    },
+  });
+
+  const liveMatch = liveData?.match ?? null;
+
+  const address =
+    liveMatch?.address || cachedStation?.address || "Montréal, QC";
+  const area = useMemo(
+    () => inferArea(address, liveMatch?.lng ?? lng, liveMatch?.lat ?? lat),
+    [address, liveMatch?.lng, liveMatch?.lat, lng, lat]
+  );
 
   const { data: trendData } = useQuery({
     queryKey: ["prices", area],
+    staleTime: 10 * 60 * 1000,
     queryFn: async () => {
       const res = await fetch(`/api/prices?area=${area}&fuel=regular&days=90`);
       if (!res.ok) return { series: [], latest: null };
       return res.json();
     },
-    staleTime: 10 * 60 * 1000,
   });
 
-  const title = station?.brand || station?.name || `Station ${id}`;
-  const address = station?.address || "";
+  const hasLiveRegular = isValidPrice(liveMatch?.prices?.regular);
+  const hasLiveAny =
+    hasLiveRegular ||
+    isValidPrice(liveMatch?.prices?.midgrade) ||
+    isValidPrice(liveMatch?.prices?.premium) ||
+    isValidPrice(liveMatch?.prices?.diesel);
 
-  const directPrices: PriceMap = station?.prices ?? {};
-  const refPrices: PriceMap | undefined = station?.referencePrices;
-  const latestTrend: PriceMap | undefined = trendData?.latest ?? undefined;
-  const bestRef = pickNewerReference(refPrices, latestTrend);
-  const fallback = getRegionFallback(area);
+  const regionFallback = getRegionFallback(area);
+  const trendLatest: PriceMap | undefined = trendData?.latest ?? undefined;
+  const refPrices: PriceMap | undefined =
+    cachedStation?.referencePrices ?? trendLatest;
 
-  const hasDirectPrice =
-    isValidNumber(directPrices.regular) ||
-    isValidNumber(directPrices.midgrade) ||
-    isValidNumber(directPrices.premium) ||
-    isValidNumber(directPrices.diesel);
+  // Prefer liveMatch.prices first, then direct station prices, then ref/trend, then regional fallback
+  const regularVal =
+    liveMatch?.prices?.regular ??
+    cachedStation?.prices?.regular ??
+    refPrices?.regular ??
+    regionFallback.regular;
 
-  const priceDate =
-    bestRef?.date || station?.priceAsOf || refPrices?.date || latestTrend?.date;
+  const midgradeVal =
+    liveMatch?.prices?.midgrade ??
+    cachedStation?.prices?.midgrade ??
+    refPrices?.midgrade ??
+    regionFallback.midgrade;
 
-  const regular = formatValidPrice(
-    directPrices.regular ?? bestRef?.regular ?? fallback.regular,
-    fallback.regular
-  );
-  const midgrade = formatValidPrice(
-    directPrices.midgrade ?? bestRef?.midgrade ?? fallback.midgrade,
-    fallback.midgrade
-  );
-  const premium = formatValidPrice(
-    directPrices.premium ?? bestRef?.premium ?? fallback.premium,
-    fallback.premium
-  );
-  const diesel = formatValidPrice(
-    directPrices.diesel ?? bestRef?.diesel ?? fallback.diesel,
-    fallback.diesel
-  );
+  const premiumVal =
+    liveMatch?.prices?.premium ??
+    cachedStation?.prices?.premium ??
+    refPrices?.premium ??
+    regionFallback.premium;
+
+  const dieselVal =
+    liveMatch?.prices?.diesel ??
+    cachedStation?.prices?.diesel ??
+    refPrices?.diesel ??
+    regionFallback.diesel;
+
+  const title =
+    liveMatch?.brand ||
+    cachedStation?.brand ||
+    liveMatch?.name ||
+    cachedStation?.name ||
+    "Fuel Station";
+
+  const mapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${liveMatch?.lat ?? lat},${liveMatch?.lng ?? lng}`;
+  const series = Array.isArray(trendData?.series) ? trendData.series : [];
 
   return (
-    <div className="space-y-6">
-      <Link href="/" className="text-blue-600 hover:underline">
-        ← {t("back")}
+    <div className="max-w-5xl mx-auto space-y-6 p-4">
+      <Link href="/" className="text-blue-600 hover:underline text-sm">
+        ← Back to map
       </Link>
 
-      <div className="bg-white rounded-xl p-6 shadow">
-        <h1 className="text-2xl font-bold mb-2">{title}</h1>
-        {address && <p className="text-gray-600 mb-4">{address}</p>}
+      <div className="bg-white rounded-xl border p-6 space-y-4 shadow-sm">
+        <div>
+          <h1 className="text-2xl font-bold">{title}</h1>
+          <p className="text-gray-600 text-sm">{address}</p>
+        </div>
 
-        <div className="flex items-center justify-between mb-2">
-          <h2 className="font-semibold">{t("currentPrices")}</h2>
-          {!hasDirectPrice && (
-            <span className="text-xs text-slate-500">
-              区域最近参考价{priceDate ? ` (${priceDate})` : ""}
+        <div className="flex items-center justify-between gap-2 flex-wrap">
+          <h2 className="font-semibold text-base">Current Prices</h2>
+          {hasLiveRegular ? (
+            <span className="text-xs text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">
+              Régie QC live{liveMatch?.updatedAt ? ` (${liveMatch.updatedAt})` : ""}
             </span>
-          )}
+          ) : !hasLiveAny ? (
+            <span className="text-xs text-gray-500">
+              区域最近参考价 ({refPrices?.date || trendLatest?.date || "2026-11-01"})
+            </span>
+          ) : null}
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6 tabular-nums">
-          <div className="bg-gray-50 p-3 rounded">
-            Regular: <strong>{regular}</strong>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 tabular-nums">
+          <div className="rounded-lg border bg-gray-50 p-3">
+            Regular: <strong>{formatPrice(regularVal)}</strong>
           </div>
-          <div className="bg-gray-50 p-3 rounded">
-            Midgrade: <strong>{midgrade}</strong>
+          <div className="rounded-lg border bg-gray-50 p-3">
+            Midgrade: <strong>{formatPrice(midgradeVal)}</strong>
           </div>
-          <div className="bg-gray-50 p-3 rounded">
-            Premium: <strong>{premium}</strong>
+          <div className="rounded-lg border bg-gray-50 p-3">
+            Premium: <strong>{formatPrice(premiumVal)}</strong>
           </div>
-          <div className="bg-gray-50 p-3 rounded">
-            Diesel: <strong>{diesel}</strong>
+          <div className="rounded-lg border bg-gray-50 p-3">
+            Diesel: <strong>{formatPrice(dieselVal)}</strong>
           </div>
         </div>
 
-        <NavigationButton lat={lat} lng={lng} label={title} />
+        <a
+          href={mapsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1.5 bg-emerald-600 !text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-emerald-700"
+        >
+          ➤ Navigate
+        </a>
       </div>
 
-      <div className="bg-white rounded-xl p-6 shadow">
-        <h2 className="font-semibold mb-4">
-          {t("priceTrends")} ({area})
-        </h2>
-        <PriceChart data={trendData?.series || []} />
+      <div className="bg-white rounded-xl border p-6 space-y-3 shadow-sm">
+        <h2 className="font-semibold text-base">Price Trends ({area})</h2>
+        <div className="h-72 w-full">
+          <ResponsiveContainer width="100%" height="100%">
+            <LineChart data={series}>
+              <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
+              <XAxis dataKey="date" tick={{ fontSize: 12 }} />
+              <YAxis domain={["auto", "auto"]} tick={{ fontSize: 12 }} unit="¢" />
+              <Tooltip />
+              <Legend />
+              <Line type="monotone" dataKey="diesel" name="Diesel" stroke="#8b5cf6" dot={false} />
+              <Line type="monotone" dataKey="midgrade" name="Midgrade" stroke="#10b981" dot={false} />
+              <Line type="monotone" dataKey="premium" name="Premium" stroke="#f59e0b" dot={false} />
+              <Line type="monotone" dataKey="regular" name="Regular" stroke="#2563eb" dot={false} />
+            </LineChart>
+          </ResponsiveContainer>
+        </div>
       </div>
     </div>
   );
