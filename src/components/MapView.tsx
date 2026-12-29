@@ -7,6 +7,7 @@ import {
   Marker,
   Popup,
   CircleMarker,
+  useMap,
   useMapEvents,
 } from "react-leaflet";
 import L from "leaflet";
@@ -16,7 +17,7 @@ import StationPopup from "./StationPopup";
 
 const STATIONS_STORAGE_KEY = "gas_stations_cache_v1";
 const MAP_VIEW_STORAGE_KEY = "gas_map_view_v1";
-const DEFAULT_CENTER: [number, number] = [45.4568, -73.8215]; // Pointe-Claire
+const DEFAULT_CENTER: [number, number] = [45.4568, -73.8215];
 const DEFAULT_ZOOM = 12;
 
 const markerIcon = new L.Icon({
@@ -61,9 +62,43 @@ function readStoredView(): { center: [number, number]; zoom: number } {
       };
     }
   } catch {
-    // ignore storage errors
+    // ignore
   }
   return { center: DEFAULT_CENTER, zoom: DEFAULT_ZOOM };
+}
+
+function MapController({
+  center,
+  zoom,
+  onCenterApplied,
+}: {
+  center: [number, number];
+  zoom: number;
+  onCenterApplied?: (lat: number, lng: number) => void;
+}) {
+  const map = useMap();
+  const prevKey = useRef<string>("");
+
+  useEffect(() => {
+    const [lat, lng] = center;
+    if (!Number.isFinite(lat) || !Number.isFinite(lng)) return;
+    const key = `${lat.toFixed(4)},${lng.toFixed(4)},${zoom}`;
+    if (prevKey.current === key) return;
+    prevKey.current = key;
+
+    map.setView([lat, lng], zoom, { animate: true });
+    try {
+      window.sessionStorage.setItem(
+        MAP_VIEW_STORAGE_KEY,
+        JSON.stringify({ center: [lat, lng], zoom })
+      );
+    } catch {
+      // ignore
+    }
+    onCenterApplied?.(lat, lng);
+  }, [center, zoom, map, onCenterApplied]);
+
+  return null;
 }
 
 function MapViewPersistence({
@@ -82,7 +117,7 @@ function MapViewPersistence({
           JSON.stringify({ center: [c.lat, c.lng], zoom: z })
         );
       } catch {
-        // ignore quota errors
+        // ignore
       }
       onMoveEnd(c.lat, c.lng, z);
     },
@@ -105,31 +140,32 @@ export default function MapView({
 }) {
   const [stations, setStations] = useState<Station[]>([]);
   const [center, setCenter] = useState<[number, number]>(
-    initialCenter ?? DEFAULT_CENTER
+    externalCenter ?? initialCenter ?? DEFAULT_CENTER
   );
   const [zoom, setZoom] = useState<number>(DEFAULT_ZOOM);
   const [hydrated, setHydrated] = useState(false);
   const lastFetchKey = useRef<string>("");
 
-  async function fetchStations(lat: number, lng: number) {
+  async function fetchStations(lat: number, lng: number, force = false) {
     const key = `${lat.toFixed(2)}:${lng.toFixed(2)}`;
-    if (lastFetchKey.current === key) return;
+    if (!force && lastFetchKey.current === key) return;
     lastFetchKey.current = key;
 
     try {
       const res = await fetch(`/api/stations?lat=${lat}&lng=${lng}&radius=10`);
       if (!res.ok) return;
       const data = await res.json();
-      if (Array.isArray(data?.stations) && data.stations.length > 0) {
-        setStations(data.stations);
-        onStationsLoaded?.(data.stations);
+      const list = Array.isArray(data?.stations) ? data.stations : [];
+      if (list.length > 0) {
+        setStations(list);
+        onStationsLoaded?.(list);
         try {
           window.sessionStorage.setItem(
             STATIONS_STORAGE_KEY,
-            JSON.stringify(data.stations)
+            JSON.stringify(list)
           );
         } catch {
-          // ignore quota errors
+          // ignore
         }
       }
     } catch (err) {
@@ -137,10 +173,9 @@ export default function MapView({
     }
   }
 
-  // Hydrate saved view and stations on client mount so "Back to map" restores markers immediately
   useEffect(() => {
     const savedView = readStoredView();
-    const targetCenter = initialCenter ?? savedView.center;
+    const targetCenter = externalCenter ?? initialCenter ?? savedView.center;
     setCenter(targetCenter);
     setZoom(savedView.zoom);
 
@@ -148,15 +183,22 @@ export default function MapView({
     if (cachedStations.length > 0) {
       setStations(cachedStations);
       onStationsLoaded?.(cachedStations);
-      lastFetchKey.current = `${targetCenter[0].toFixed(2)}:${targetCenter[1].toFixed(2)}`;
     } else {
-      fetchStations(targetCenter[0], targetCenter[1]);
+      fetchStations(targetCenter[0], targetCenter[1], true);
     }
-
     setHydrated(true);
   }, []);
 
-  // Wait for client hydration before mounting MapContainer so center/zoom match saved view
+  useEffect(() => {
+    if (!externalCenter) return;
+    setCenter(externalCenter);
+  }, [externalCenter?.[0], externalCenter?.[1]]);
+
+  const visibleStations =
+    externalStations && externalStations.length > 0
+      ? externalStations
+      : stations;
+
   if (!hydrated) {
     return (
       <div className="h-[520px] w-full rounded-xl bg-gray-100 flex items-center justify-center text-sm text-gray-500">
@@ -169,19 +211,29 @@ export default function MapView({
     <MapContainer
       center={center}
       zoom={zoom}
-      className="h-[520px] w-full rounded-xl z-0"
+      className="h-full w-full rounded-xl z-0"
       scrollWheelZoom
     >
       <TileLayer
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
       />
-      <MapViewPersistence onMoveEnd={(lat, lng) => fetchStations(lat, lng)} />
+      <MapController
+        center={center}
+        zoom={zoom}
+        onCenterApplied={(lat, lng) => fetchStations(lat, lng)}
+      />
+      <MapViewPersistence
+        onMoveEnd={(lat, lng, z) => {
+          setZoom(z);
+          fetchStations(lat, lng);
+        }}
+      />
 
       {userLocation && (
         <CircleMarker
           center={userLocation}
-          radius={7}
+          radius={8}
           pathOptions={{
             color: "#ffffff",
             weight: 2,
@@ -191,7 +243,7 @@ export default function MapView({
         />
       )}
 
-      {stations.map((station) => (
+      {visibleStations.map((station) => (
         <Marker
           key={station.id}
           position={[station.lat, station.lng]}

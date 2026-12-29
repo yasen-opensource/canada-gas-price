@@ -11,14 +11,16 @@ const STATIONS_STORAGE_KEY = "gas_stations_cache_v1";
 const MAP_VIEW_STORAGE_KEY = "gas_map_view_v1";
 const DEFAULT_CENTER: [number, number] = [45.5017, -73.5673];
 
+type PriceMap = {
+  regular?: number | null;
+  midgrade?: number | null;
+  premium?: number | null;
+  diesel?: number | null;
+  date?: string;
+};
+
 type StationWithRef = Station & {
-  referencePrices?: {
-    regular?: number | null;
-    midgrade?: number | null;
-    premium?: number | null;
-    diesel?: number | null;
-    date?: string;
-  };
+  referencePrices?: PriceMap;
   priceAsOf?: string;
 };
 
@@ -64,6 +66,16 @@ function readStoredCenter(): [number, number] | null {
   return null;
 }
 
+function extractPriceValue(val: unknown): number | undefined {
+  if (typeof val === "object" && val !== null && "centsPerLitre" in val) {
+    const num = Number((val as { centsPerLitre?: unknown }).centsPerLitre);
+    return Number.isFinite(num) ? num : undefined;
+  }
+  if (val === null || val === undefined) return undefined;
+  const num = Number(val);
+  return Number.isFinite(num) ? num : undefined;
+}
+
 function normalizeStations(rawList: unknown): StationWithRef[] {
   const list = Array.isArray(rawList) ? rawList : [];
   return list.map((s: any) => ({
@@ -74,22 +86,10 @@ function normalizeStations(rawList: unknown): StationWithRef[] {
     lat: Number(s.lat ?? s.latitude),
     lng: Number(s.lng ?? s.longitude),
     prices: {
-      regular:
-        typeof s.prices?.regular === "object"
-          ? s.prices?.regular?.centsPerLitre
-          : s.prices?.regular,
-      midgrade:
-        typeof s.prices?.midgrade === "object"
-          ? s.prices?.midgrade?.centsPerLitre
-          : s.prices?.midgrade,
-      premium:
-        typeof s.prices?.premium === "object"
-          ? s.prices?.premium?.centsPerLitre
-          : s.prices?.premium,
-      diesel:
-        typeof s.prices?.diesel === "object"
-          ? s.prices?.diesel?.centsPerLitre
-          : s.prices?.diesel,
+      regular: extractPriceValue(s.prices?.regular),
+      midgrade: extractPriceValue(s.prices?.midgrade),
+      premium: extractPriceValue(s.prices?.premium),
+      diesel: extractPriceValue(s.prices?.diesel),
     },
     referencePrices: s.referencePrices,
     priceAsOf: s.priceAsOf,
@@ -100,6 +100,9 @@ function normalizeStations(rawList: unknown): StationWithRef[] {
 export default function HomePage() {
   const t = useTranslations("Home");
   const [center, setCenter] = useState<[number, number]>(DEFAULT_CENTER);
+  const [userLocation, setUserLocation] = useState<[number, number] | null>(
+    null
+  );
   const [stations, setStations] = useState<StationWithRef[]>([]);
   const [hydrated, setHydrated] = useState(false);
 
@@ -137,7 +140,10 @@ export default function HomePage() {
 
     setStations(mapped);
     try {
-      window.sessionStorage.setItem(STATIONS_STORAGE_KEY, JSON.stringify(mapped));
+      window.sessionStorage.setItem(
+        STATIONS_STORAGE_KEY,
+        JSON.stringify(mapped)
+      );
     } catch {
       // ignore quota errors
     }
@@ -148,7 +154,10 @@ export default function HomePage() {
     const mapped = normalizeStations(loaded);
     setStations(mapped);
     try {
-      window.sessionStorage.setItem(STATIONS_STORAGE_KEY, JSON.stringify(mapped));
+      window.sessionStorage.setItem(
+        STATIONS_STORAGE_KEY,
+        JSON.stringify(mapped)
+      );
     } catch {
       // ignore quota errors
     }
@@ -168,9 +177,24 @@ export default function HomePage() {
   }
 
   function handleUseLocation() {
+    if (typeof navigator === "undefined" || !navigator.geolocation) {
+      alert("Geolocation is not supported in this browser");
+      return;
+    }
     navigator.geolocation.getCurrentPosition(
-      (pos) => handleSearch(pos.coords.latitude, pos.coords.longitude),
-      () => alert("Location permission denied")
+      (pos) => {
+        const coords: [number, number] = [
+          pos.coords.latitude,
+          pos.coords.longitude,
+        ];
+        setUserLocation(coords);
+        handleSearch(coords[0], coords[1]);
+      },
+      (err) => {
+        console.warn("Geolocation error:", err);
+        alert("Location permission denied or unavailable");
+      },
+      { enableHighAccuracy: true, timeout: 10000 }
     );
   }
 
@@ -188,6 +212,7 @@ export default function HomePage() {
           stations={stations}
           center={center}
           initialCenter={center}
+          userLocation={userLocation}
           onStationsLoaded={handleStationsLoaded}
         />
       </div>
