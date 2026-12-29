@@ -1,4 +1,6 @@
 // src/lib/gas-open-data.ts
+import { gunzipSync } from "node:zlib";
+
 export type RegionCode = "QC" | "ON" | "BC" | "AB";
 
 export type DailyPricePoint = {
@@ -9,21 +11,47 @@ export type DailyPricePoint = {
   diesel: number;
 };
 
+export type LiveQuebecStationMatch = {
+  name?: string;
+  address?: string;
+  lat: number;
+  lng: number;
+  distanceKm: number;
+  prices: {
+    regular?: number | null;
+    midgrade?: number | null;
+    premium?: number | null;
+    diesel?: number | null;
+  };
+  updatedAt?: string;
+  rawProperties: Record<string, unknown>;
+};
+
+type GeoJsonFeature = {
+  type?: string;
+  geometry?: {
+    type?: string;
+    coordinates?: unknown;
+  };
+  properties?: Record<string, unknown>;
+};
+
 const ONTARIO_CSV_URL =
   "https://ontario.ca/v1/files/fuel-prices/canadianpumppricesall.csv";
 
-// 魁北克能源局公开油价页（每日更新蒙特利尔基准）
-const REGIE_QC_URL =
-  "https://www.regie-energie.qc.ca/fr/consommateurs/prix-carburants";
+const QUEBEC_GEOJSON_URL = "https://regieessencequebec.ca/stations.geojson.gz";
+const SERIES_CACHE_TTL_MS = 10 * 60 * 1000;
+const GEOJSON_CACHE_TTL_MS = 5 * 60 * 1000;
+
+const seriesCache = new Map<string, { expiresAt: number; data: DailyPricePoint[] }>();
+let geojsonCache: { expiresAt: number; features: GeoJsonFeature[] } | null = null;
 
 function normalizeDate(raw: string): string | null {
   const s = raw.replace(/"/g, "").trim();
-  // 匹配 YYYY-MM-DD 或 YYYY/MM/DD
   const iso = s.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
   if (iso) {
     return `${iso[1]}-${iso[2].padStart(2, "0")}-${iso[3].padStart(2, "0")}`;
   }
-  // 匹配 MM/DD/YYYY
   const us = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
   if (us) {
     return `${us[3]}-${us[1].padStart(2, "0")}-${us[2].padStart(2, "0")}`;
@@ -55,56 +83,265 @@ function parseCsvLine(line: string): string[] {
   return result;
 }
 
-/**
- * 抓取魁北克能源局（Régie de l'énergie）最新蒙特利尔官方零售参考价（工作日更新）
- */
-async function fetchLatestQuebecRegiePrice(): Promise<DailyPricePoint | null> {
-  try {
-    const res = await fetch(REGIE_QC_URL, {
-      headers: {
-        "User-Agent":
-          "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-        Accept: "text/html,application/xhtml+xml",
-        "Accept-Language": "fr-CA,fr;q=0.9,en;q=0.8",
-      },
-      signal: AbortSignal.timeout(8000),
-    });
-    if (!res.ok) {
-      console.warn("[RegieQC] HTTP status:", res.status);
-      return null;
+function toCentsPerLitre(val: unknown): number | null {
+  if (val === null || val === undefined || val === "") return null;
+  const cleaned = String(val).replace(",", ".").replace(/[^0-9.-]/g, "");
+  const num = Number(cleaned);
+  if (!Number.isFinite(num) || num <= 0) return null;
+  const cents = num < 10 ? num * 100 : num;
+  if (cents < 70 || cents > 320) return null;
+  return Number(cents.toFixed(1));
+}
+
+function pickFirstNumber(
+  props: Record<string, unknown>,
+  keys: string[]
+): number | null {
+  for (const key of keys) {
+    if (key in props) {
+      const parsed = toCentsPerLitre(props[key]);
+      if (parsed !== null) return parsed;
     }
-    const html = await res.text();
-    const isoDateMatch = html.match(/(202\d-\d{2}-\d{2})/);
-    const priceMatches = Array.from(html.matchAll(/\b(1[3-8]\d[.,]\d)\b/g))
-      .map((m) => Number(m[1].replace(",", ".")))
-      .filter((n) => Number.isFinite(n) && n >= 130 && n <= 190);
+  }
+  // Fallback: fuzzy match keys in properties
+  for (const [k, v] of Object.entries(props)) {
+    const lower = k.toLowerCase();
+    if (keys.some((target) => lower.includes(target))) {
+      const parsed = toCentsPerLitre(v);
+      if (parsed !== null) return parsed;
+    }
+  }
+  return null;
+}
 
-    console.warn("[RegieQC] matched date:", isoDateMatch?.[1], "prices count:", priceMatches.length);
-    if (priceMatches.length === 0) return null;
+function pickTimestamp(props: Record<string, unknown>): string | undefined {
+  const keys = [
+    "updated_at",
+    "updatedAt",
+    "date_maj",
+    "maj",
+    "timestamp",
+    "date",
+    "last_update",
+  ];
+  for (const k of keys) {
+    const val = props[k];
+    if (typeof val === "string" && val.trim()) {
+      return val.trim();
+    }
+  }
+  return undefined;
+}
 
-    const regular = Number(Math.max(...priceMatches).toFixed(1));
-    const date = isoDateMatch ? isoDateMatch[1] : new Date().toISOString().slice(0, 10);
+function median(values: number[]): number | null {
+  if (values.length === 0) return null;
+  const sorted = [...values].sort((a, b) => a - b);
+  const mid = Math.floor(sorted.length / 2);
+  const val =
+    sorted.length % 2 === 0 ? (sorted[mid - 1] + sorted[mid]) / 2 : sorted[mid];
+  return Number(val.toFixed(1));
+}
 
-    return {
-      date,
-      regular,
-      midgrade: Number((regular + 9).toFixed(1)),
-      premium: Number((regular + 18).toFixed(1)),
-      diesel: Number((regular + 12).toFixed(1)),
-    };
+function haversineKm(
+  lat1: number,
+  lng1: number,
+  lat2: number,
+  lng2: number
+): number {
+  const toRad = (d: number) => (d * Math.PI) / 180;
+  const R = 6371;
+  const dLat = toRad(lat2 - lat1);
+  const dLng = toRad(lng2 - lng1);
+  const a =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(a));
+}
+
+/**
+ * Fetches and caches the live Régie essence Québec GeoJSON feed.
+ */
+export async function fetchQuebecGeoJsonFeatures(): Promise<GeoJsonFeature[]> {
+  const now = Date.now();
+  if (geojsonCache && geojsonCache.expiresAt > now) {
+    return geojsonCache.features;
+  }
+
+  try {
+    const res = await fetch(QUEBEC_GEOJSON_URL, {
+      headers: {
+        "User-Agent": "CanadaGasPriceApp/1.0 (https://xiaoqi.com)",
+        Accept: "application/gzip, application/octet-stream, application/json, */*",
+      },
+      signal: AbortSignal.timeout(12000),
+    });
+
+    if (!res.ok) {
+      console.warn("[RegieGeoJSON] HTTP status:", res.status);
+      return geojsonCache?.features ?? [];
+    }
+
+    const buf = Buffer.from(await res.arrayBuffer());
+    const isGzip = buf.length >= 2 && buf[0] === 0x1f && buf[1] === 0x8b;
+    const rawJson = isGzip ? gunzipSync(buf).toString("utf-8") : buf.toString("utf-8");
+    const parsed = JSON.parse(rawJson);
+    const features = Array.isArray(parsed?.features)
+      ? (parsed.features as GeoJsonFeature[])
+      : [];
+
+    if (features.length > 0) {
+      geojsonCache = { expiresAt: now + GEOJSON_CACHE_TTL_MS, features };
+    }
+    return features;
   } catch (err) {
-    console.warn("[RegieQC] fetch error:", err);
-    return null;
+    console.warn("[RegieGeoJSON] fetch error:", err);
+    return geojsonCache?.features ?? [];
   }
 }
 
 /**
- * 解析 Ontario / NRCan 官方历史 CSV 序列
+ * Finds the nearest live Québec station within `radiusKm` (default 0.35 km).
+ */
+export async function findNearestQuebecStation(
+  lat: number,
+  lng: number,
+  radiusKm = 0.35
+): Promise<LiveQuebecStationMatch | null> {
+  const features = await fetchQuebecGeoJsonFeatures();
+  let best: { dist: number; lat: number; lng: number; props: Record<string, unknown> } | null =
+    null;
+
+  for (const f of features) {
+    const coords = f.geometry?.coordinates;
+    if (!Array.isArray(coords) || coords.length < 2) continue;
+    const fLng = Number(coords[0]);
+    const fLat = Number(coords[1]);
+    if (!Number.isFinite(fLat) || !Number.isFinite(fLng)) continue;
+
+    const dist = haversineKm(lat, lng, fLat, fLng);
+    if (dist <= radiusKm && (!best || dist < best.dist)) {
+      best = { dist, lat: fLat, lng: fLng, props: f.properties ?? {} };
+    }
+  }
+
+  if (!best) return null;
+
+  const props = best.props;
+  const regular = pickFirstNumber(props, [
+    "regular",
+    "ordinaire",
+    "essence_ordinaire",
+    "prix_ordinaire",
+    "reg",
+  ]);
+  const midgrade = pickFirstNumber(props, [
+    "midgrade",
+    "intermediaire",
+    "moyen",
+    "mid",
+  ]);
+  const premium = pickFirstNumber(props, [
+    "premium",
+    "super",
+    "essence_super",
+    "prix_super",
+  ]);
+  const diesel = pickFirstNumber(props, ["diesel", "gasoil", "ultra_bas_soufre"]);
+
+  const name =
+    typeof props.name === "string"
+      ? props.name
+      : typeof props.nom === "string"
+        ? props.nom
+        : typeof props.brand === "string"
+          ? props.brand
+          : undefined;
+
+  const address =
+    typeof props.address === "string"
+      ? props.address
+      : typeof props.adresse === "string"
+        ? props.adresse
+        : undefined;
+
+  return {
+    name,
+    address,
+    lat: best.lat,
+    lng: best.lng,
+    distanceKm: Number(best.dist.toFixed(3)),
+    prices: { regular, midgrade, premium, diesel },
+    updatedAt: pickTimestamp(props),
+    rawProperties: props,
+  };
+}
+
+/**
+ * Computes the current Québec regional benchmark from live GeoJSON features.
+ */
+async function fetchLatestQuebecLiveBenchmark(): Promise<DailyPricePoint | null> {
+  const features = await fetchQuebecGeoJsonFeatures();
+  if (features.length === 0) return null;
+
+  const regulars: number[] = [];
+  const midgrades: number[] = [];
+  const premiums: number[] = [];
+  const diesels: number[] = [];
+  let latestDate = new Date().toISOString().slice(0, 10);
+
+  for (const f of features) {
+    const props = f.properties ?? {};
+    const reg = pickFirstNumber(props, [
+      "regular",
+      "ordinaire",
+      "essence_ordinaire",
+      "prix_ordinaire",
+      "reg",
+    ]);
+    if (reg !== null) regulars.push(reg);
+
+    const mid = pickFirstNumber(props, ["midgrade", "intermediaire", "moyen", "mid"]);
+    if (mid !== null) midgrades.push(mid);
+
+    const pre = pickFirstNumber(props, ["premium", "super", "essence_super", "prix_super"]);
+    if (pre !== null) premiums.push(pre);
+
+    const die = pickFirstNumber(props, ["diesel", "gasoil", "ultra_bas_soufre"]);
+    if (die !== null) diesels.push(die);
+
+    const ts = pickTimestamp(props);
+    const norm = ts ? normalizeDate(ts) : null;
+    if (norm && norm > latestDate) {
+      latestDate = norm;
+    }
+  }
+
+  const regMed = median(regulars);
+  if (regMed === null) return null;
+
+  return {
+    date: latestDate,
+    regular: regMed,
+    midgrade: median(midgrades) ?? Number((regMed + 9).toFixed(1)),
+    premium: median(premiums) ?? Number((regMed + 18).toFixed(1)),
+    diesel: median(diesels) ?? Number((regMed + 12).toFixed(1)),
+  };
+}
+
+/**
+ * Parses historical/regional series and overlays live Québec benchmark data when available.
  */
 export async function fetchOfficialSeriesByRegion(
   region: RegionCode,
   days = 90
 ): Promise<DailyPricePoint[]> {
+  const cacheKey = `${region}:${days}`;
+  const now = Date.now();
+  const cached = seriesCache.get(cacheKey);
+  if (cached && cached.expiresAt > now) {
+    return cached.data;
+  }
+
   const mapByDate = new Map<string, DailyPricePoint>();
 
   try {
@@ -162,15 +399,22 @@ export async function fetchOfficialSeriesByRegion(
     console.warn("[OpenData] CSV fetch failed:", err);
   }
 
-  // 若查询 QC，同时叠加魁省能源局最新工作日油价，把最新日期推进到本周/当日
   if (region === "QC") {
-    const latestQc = await fetchLatestQuebecRegiePrice();
-    if (latestQc) {
-      mapByDate.set(latestQc.date, latestQc);
+    const liveQc = await fetchLatestQuebecLiveBenchmark();
+    if (liveQc) {
+      mapByDate.set(liveQc.date, liveQc);
     }
   }
 
-  return Array.from(mapByDate.values()).sort((a, b) => a.date.localeCompare(b.date));
+  const result = Array.from(mapByDate.values()).sort((a, b) =>
+    a.date.localeCompare(b.date)
+  );
+
+  if (result.length > 0) {
+    seriesCache.set(cacheKey, { expiresAt: now + SERIES_CACHE_TTL_MS, data: result });
+  }
+
+  return result;
 }
 
 export function getFallbackPriceByRegion(region: RegionCode): DailyPricePoint {
