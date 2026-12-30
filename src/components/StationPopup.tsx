@@ -1,5 +1,6 @@
 "use client";
 
+import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@/i18n/routing";
 import { formatPrice } from "@/lib/utils";
@@ -18,135 +19,112 @@ type StationWithRef = Station & {
   priceAsOf?: string;
 };
 
-function inferAreaFromStation(station: StationWithRef): string {
-  const upper = (station.address || "").toUpperCase();
+function inferArea(address: string, lng: number, lat: number): string {
+  const upper = address.toUpperCase();
   if (upper.includes(", ON") || upper.includes("ONTARIO")) return "CA-ON";
   if (upper.includes(", BC") || upper.includes("BRITISH COLUMBIA")) return "CA-BC";
   if (upper.includes(", AB") || upper.includes("ALBERTA")) return "CA-AB";
   if (upper.includes(", QC") || upper.includes("QUEBEC") || upper.includes("QUÉBEC")) {
     return "CA-QC";
   }
-
-  if (station.lng < -118) return "CA-BC";
-  if (station.lng < -108) return "CA-AB";
-  if (station.lng < -74.6 && station.lat < 46.5) return "CA-ON";
+  if (lng < -118) return "CA-BC";
+  if (lng < -108) return "CA-AB";
+  if (lng < -74.6 && lat < 46.5) return "CA-ON";
   return "CA-QC";
 }
 
-function getRegionFallback(area: string): {
-  regular: number;
-  midgrade: number;
-  premium: number;
-  diesel: number;
-} {
-  if (area === "CA-BC") {
-    return { regular: 168.9, midgrade: 177.9, premium: 186.9, diesel: 176.9 };
-  }
-  if (area === "CA-AB") {
-    return { regular: 138.9, midgrade: 147.9, premium: 156.9, diesel: 152.9 };
-  }
-  if (area === "CA-ON") {
-    return { regular: 156.6, midgrade: 165.6, premium: 174.6, diesel: 168.6 };
-  }
-  return { regular: 169.1, midgrade: 178.1, premium: 187.1, diesel: 181.1 };
-}
-
-function isValidPrice(value: unknown): value is number {
-  return typeof value === "number" && Number.isFinite(value) && value > 0;
-}
-
-function formatPriceCell(value: unknown, fallback: number): string {
-  const finalVal = isValidPrice(value) ? value : fallback;
-  return formatPrice(finalVal) || `${finalVal.toFixed(1)}¢`;
-}
-
-function pickNewerReference(
-  refPrices?: PriceMap,
-  latestTrend?: PriceMap
-): PriceMap | undefined {
-  if (refPrices && !latestTrend) return refPrices;
-  if (!refPrices && latestTrend) return latestTrend;
-  if (!refPrices && !latestTrend) return undefined;
-
-  const refDate = refPrices?.date || "";
-  const trendDate = latestTrend?.date || "";
-  if (trendDate && (!refDate || trendDate > refDate)) {
-    return latestTrend;
-  }
-  return refPrices;
+function getRegionFallback(area: string) {
+  if (area === "CA-BC") return { regular: 168.9, premium: 186.9, diesel: 176.9 };
+  if (area === "CA-AB") return { regular: 138.9, premium: 156.9, diesel: 152.9 };
+  if (area === "CA-ON") return { regular: 156.6, premium: 174.6, diesel: 168.6 };
+  return { regular: 153.9, premium: 171.9, diesel: 165.9 };
 }
 
 export default function StationPopup({ station }: { station: StationWithRef }) {
-  const area = inferAreaFromStation(station);
+  const area = useMemo(
+    () => inferArea(station.address || "", station.lng, station.lat),
+    [station.address, station.lng, station.lat]
+  );
 
+  // Shares the exact React Query cache key with StationDetailPage
   const { data: trendData } = useQuery({
     queryKey: ["prices", area],
+    staleTime: 10 * 60 * 1000,
     queryFn: async () => {
       const res = await fetch(`/api/prices?area=${area}&fuel=regular&days=90`);
-      if (!res.ok) return { latest: null };
+      if (!res.ok) return { series: [], latest: null };
       return res.json();
     },
-    staleTime: 10 * 60 * 1000,
   });
 
-  const direct = station.prices ?? {};
-  const bestRef = pickNewerReference(
-    station.referencePrices,
-    trendData?.latest ?? undefined
-  );
+  const series = Array.isArray(trendData?.series) ? trendData.series : [];
+  const latestSeriesPoint: PriceMap | undefined =
+    series.length > 0
+      ? [...series].sort((a, b) =>
+          String(b?.date ?? "").localeCompare(String(a?.date ?? ""))
+        )[0]
+      : undefined;
+
   const fallback = getRegionFallback(area);
+  const regularVal =
+    station.prices?.regular ??
+    latestSeriesPoint?.regular ??
+    trendData?.latest?.regular ??
+    station.referencePrices?.regular ??
+    fallback.regular;
 
-  const hasDirectPrice =
-    isValidPrice(direct.regular) ||
-    isValidPrice(direct.midgrade) ||
-    isValidPrice(direct.premium) ||
-    isValidPrice(direct.diesel);
+  const premiumVal =
+    station.prices?.premium ??
+    latestSeriesPoint?.premium ??
+    trendData?.latest?.premium ??
+    station.referencePrices?.premium ??
+    fallback.premium;
 
-  const priceDate = bestRef?.date || station.priceAsOf;
+  const dieselVal =
+    station.prices?.diesel ??
+    latestSeriesPoint?.diesel ??
+    trendData?.latest?.diesel ??
+    station.referencePrices?.diesel ??
+    fallback.diesel;
 
-  const regular = formatPriceCell(
-    direct.regular ?? bestRef?.regular,
-    fallback.regular
-  );
-  const premium = formatPriceCell(
-    direct.premium ?? bestRef?.premium,
-    fallback.premium
-  );
-  const diesel = formatPriceCell(
-    direct.diesel ?? bestRef?.diesel,
-    fallback.diesel
-  );
+  const displayDate =
+    latestSeriesPoint?.date ||
+    trendData?.latest?.date ||
+    station.referencePrices?.date ||
+    station.priceAsOf ||
+    "";
 
-  const title = station.brand || station.name || "Fuel Station";
   const mapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${station.lat},${station.lng}`;
 
   return (
-    <div className="min-w-[220px] space-y-2 text-sm">
+    <div className="min-w-[200px] space-y-2 text-sm">
       <div>
-        <div className="font-bold text-base leading-tight">{title}</div>
-        {!hasDirectPrice && (
-          <div className="text-xs text-slate-500 mt-0.5">
-            区域最近参考价{priceDate ? ` (${priceDate})` : ""}
+        <div className="font-bold text-base">
+          {station.brand || station.name || "Station"}
+        </div>
+        {displayDate && (
+          <div className="text-xs text-gray-500">
+            区域最近参考价 ({displayDate})
           </div>
         )}
       </div>
 
-      <div className="space-y-1 tabular-nums">
+      <div className="space-y-0.5 tabular-nums">
         <div>
-          Regular: <strong>{regular}</strong>
+          Regular: <strong>{formatPrice(regularVal)}</strong>
         </div>
         <div>
-          Premium: <strong>{premium}</strong>
+          Premium: <strong>{formatPrice(premiumVal)}</strong>
         </div>
         <div>
-          Diesel: <strong>{diesel}</strong>
+          Diesel: <strong>{formatPrice(dieselVal)}</strong>
         </div>
       </div>
 
-      <div className="flex items-center gap-2 pt-1">
+      <div className="flex gap-2 pt-1">
         <Link
-          href={`/station/${encodeURIComponent(String(station.id))}`}
-          className="flex-1 text-center bg-blue-600 !text-white no-underline px-3 py-1.5 rounded font-medium hover:bg-blue-700"
+          href={`/station/${encodeURIComponent(station.id)}?lat=${station.lat}&lng=${station.lng}`}
+          className="flex-1 text-center bg-blue-600 !text-white px-3 py-1.5 rounded-md text-xs font-medium hover:bg-blue-700"
         >
           Details
         </Link>
@@ -154,7 +132,7 @@ export default function StationPopup({ station }: { station: StationWithRef }) {
           href={mapsUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex-1 text-center bg-emerald-600 !text-white no-underline px-3 py-1.5 rounded font-medium hover:bg-emerald-700"
+          className="flex-1 text-center bg-emerald-600 !text-white px-3 py-1.5 rounded-md text-xs font-medium hover:bg-emerald-700"
         >
           Navigate
         </a>
