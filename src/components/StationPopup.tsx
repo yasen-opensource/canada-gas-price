@@ -1,10 +1,17 @@
 "use client";
 
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@/i18n/routing";
 import { formatPrice } from "@/lib/utils";
+import {
+  buildDirectionsUrl,
+  detectMapPlatform,
+  type MapProvider,
+} from "@/lib/map-provider";
 import type { Station } from "@/lib/types";
+
+const PROVIDER_STORAGE_KEY = "preferred_map_provider_v1";
 
 type PriceMap = {
   regular?: number | null;
@@ -41,12 +48,30 @@ function getRegionFallback(area: string) {
 }
 
 export default function StationPopup({ station }: { station: StationWithRef }) {
+  const [provider, setProvider] = useState<MapProvider>("google");
+
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem(
+        PROVIDER_STORAGE_KEY
+      ) as MapProvider | null;
+      if (saved === "google" || saved === "apple" || saved === "osm") {
+        setProvider(saved);
+        return;
+      }
+    } catch {
+      // ignore storage errors
+    }
+
+    setProvider(detectMapPlatform().recommendedProvider);
+  }, []);
+
   const area = useMemo(
     () => inferArea(station.address || "", station.lng, station.lat),
     [station.address, station.lng, station.lat]
   );
 
-  // Shares the exact React Query cache key with StationDetailPage
+  // Shares the exact React Query cache key with price trend views
   const { data: trendData } = useQuery({
     queryKey: ["prices", area],
     staleTime: 10 * 60 * 1000,
@@ -94,14 +119,27 @@ export default function StationPopup({ station }: { station: StationWithRef }) {
     station.priceAsOf ||
     "";
 
-  const mapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${station.lat},${station.lng}`;
+  const stationLabel = station.brand || station.name || "Station";
+  const mapsUrl = buildDirectionsUrl(
+    provider,
+    station.lat,
+    station.lng,
+    stationLabel
+  );
+
+  const handleProviderChange = (next: MapProvider) => {
+    setProvider(next);
+    try {
+      window.localStorage.setItem(PROVIDER_STORAGE_KEY, next);
+    } catch {
+      // ignore storage errors
+    }
+  };
 
   return (
-    <div className="min-w-[200px] space-y-2 text-sm">
+    <div className="min-w-[220px] space-y-2 text-sm">
       <div>
-        <div className="font-bold text-base">
-          {station.brand || station.name || "Station"}
-        </div>
+        <div className="font-bold text-base">{stationLabel}</div>
         {displayDate && (
           <div className="text-xs text-gray-500">
             区域最近参考价 ({displayDate})
@@ -121,10 +159,10 @@ export default function StationPopup({ station }: { station: StationWithRef }) {
         </div>
       </div>
 
-      <div className="flex gap-2 pt-1">
+      <div className="flex items-center gap-1.5 pt-1">
         <Link
           href={`/station/${encodeURIComponent(station.id)}?lat=${station.lat}&lng=${station.lng}`}
-          className="flex-1 text-center bg-blue-600 !text-white px-3 py-1.5 rounded-md text-xs font-medium hover:bg-blue-700"
+          className="text-center bg-blue-600 !text-white px-2.5 py-1.5 rounded-md text-xs font-medium hover:bg-blue-700 shrink-0"
         >
           Details
         </Link>
@@ -132,10 +170,20 @@ export default function StationPopup({ station }: { station: StationWithRef }) {
           href={mapsUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex-1 text-center bg-emerald-600 !text-white px-3 py-1.5 rounded-md text-xs font-medium hover:bg-emerald-700"
+          className="flex-1 text-center bg-emerald-600 !text-white px-2.5 py-1.5 rounded-md text-xs font-medium hover:bg-emerald-700 whitespace-nowrap"
         >
           Navigate
         </a>
+        <select
+          aria-label="Map provider"
+          value={provider}
+          onChange={(e) => handleProviderChange(e.target.value as MapProvider)}
+          className="rounded-md border border-slate-300 bg-white px-1.5 py-1.5 text-[11px] text-slate-700"
+        >
+          <option value="google">Google</option>
+          <option value="apple">Apple</option>
+          <option value="osm">OSM</option>
+        </select>
       </div>
     </div>
   );
