@@ -27,25 +27,100 @@ type StationWithRef = Station & {
   priceAsOf?: string;
 };
 
+// 全加拿大 10 省 + 3 地区识别（优先匹配地址，其次用经纬度粗略兜底）
 function inferArea(address: string, lng: number, lat: number): string {
-  const upper = address.toUpperCase();
-  if (upper.includes(", ON") || upper.includes("ONTARIO")) return "CA-ON";
-  if (upper.includes(", BC") || upper.includes("BRITISH COLUMBIA")) return "CA-BC";
-  if (upper.includes(", AB") || upper.includes("ALBERTA")) return "CA-AB";
-  if (upper.includes(", QC") || upper.includes("QUEBEC") || upper.includes("QUÉBEC")) {
+  const upper = (address || "").toUpperCase();
+
+  // 1. 优先通过地址中的省/地区全称或缩写识别
+  if (/(,\s*|\b)BC(\b|,)/.test(upper) || upper.includes("BRITISH COLUMBIA")) return "CA-BC";
+  if (/(,\s*|\b)AB(\b|,)/.test(upper) || upper.includes("ALBERTA")) return "CA-AB";
+  if (/(,\s*|\b)SK(\b|,)/.test(upper) || upper.includes("SASKATCHEWAN")) return "CA-SK";
+  if (/(,\s*|\b)MB(\b|,)/.test(upper) || upper.includes("MANITOBA")) return "CA-MB";
+  if (/(,\s*|\b)ON(\b|,)/.test(upper) || upper.includes("ONTARIO")) return "CA-ON";
+  if (
+    /(,\s*|\b)QC(\b|,)/.test(upper) ||
+    upper.includes("QUEBEC") ||
+    upper.includes("QUÉBEC")
+  ) {
     return "CA-QC";
   }
-  if (lng < -118) return "CA-BC";
-  if (lng < -108) return "CA-AB";
-  if (lng < -74.6 && lat < 46.5) return "CA-ON";
+  if (/(,\s*|\b)NB(\b|,)/.test(upper) || upper.includes("NEW BRUNSWICK")) return "CA-NB";
+  if (/(,\s*|\b)NS(\b|,)/.test(upper) || upper.includes("NOVA SCOTIA")) return "CA-NS";
+  if (
+    /(,\s*|\b)PE(\b|,)/.test(upper) ||
+    /(,\s*|\b)PEI(\b|,)/.test(upper) ||
+    upper.includes("PRINCE EDWARD ISLAND")
+  ) {
+    return "CA-PE";
+  }
+  if (
+    /(,\s*|\b)NL(\b|,)/.test(upper) ||
+    upper.includes("NEWFOUNDLAND") ||
+    upper.includes("LABRADOR")
+  ) {
+    return "CA-NL";
+  }
+  if (/(,\s*|\b)YT(\b|,)/.test(upper) || upper.includes("YUKON")) return "CA-YT";
+  if (
+    /(,\s*|\b)NT(\b|,)/.test(upper) ||
+    upper.includes("NORTHWEST TERRITORIES")
+  ) {
+    return "CA-NT";
+  }
+  if (/(,\s*|\b)NU(\b|,)/.test(upper) || upper.includes("NUNAVUT")) return "CA-NU";
+
+  // 2. 经纬度粗略兜底（按北纬 60° 以上地区 -> 西向东省份顺序）
+  if (lat >= 60) {
+    if (lng < -123.8) return "CA-YT";
+    if (lng < -102.0) return "CA-NT";
+    return "CA-NU";
+  }
+
+  if (lng < -120.0) return "CA-BC";
+  if (lng < -110.0) return "CA-AB";
+  if (lng < -101.5) return "CA-SK";
+  if (lng < -95.15) return "CA-MB";
+  if (lng < -74.6 && lat < 56.9) return "CA-ON";
+
+  // 大西洋四省粗略划分
+  if (lng >= -60.0 || (lat >= 51.5 && lng >= -67.8)) return "CA-NL";
+  if (lat >= 45.9 && lat <= 47.1 && lng >= -64.5 && lng <= -61.9) return "CA-PE";
+  if (lat < 46.0 && lng >= -66.4 && lng < -59.7) return "CA-NS";
+  if (lat >= 44.5 && lat <= 48.1 && lng >= -69.1 && lng <= -63.7) return "CA-NB";
+
   return "CA-QC";
 }
 
 function getRegionFallback(area: string) {
-  if (area === "CA-BC") return { regular: 168.9, premium: 186.9, diesel: 176.9 };
-  if (area === "CA-AB") return { regular: 138.9, premium: 156.9, diesel: 152.9 };
-  if (area === "CA-ON") return { regular: 156.6, premium: 174.6, diesel: 168.6 };
-  return { regular: 153.9, premium: 171.9, diesel: 165.9 };
+  switch (area) {
+    case "CA-BC":
+      return { regular: 168.9, premium: 186.9, diesel: 176.9 };
+    case "CA-AB":
+      return { regular: 138.9, premium: 156.9, diesel: 152.9 };
+    case "CA-SK":
+      return { regular: 142.9, premium: 160.9, diesel: 156.9 };
+    case "CA-MB":
+      return { regular: 145.9, premium: 163.9, diesel: 159.9 };
+    case "CA-ON":
+      return { regular: 156.6, premium: 174.6, diesel: 168.6 };
+    case "CA-NB":
+      return { regular: 158.9, premium: 176.9, diesel: 172.9 };
+    case "CA-NS":
+      return { regular: 157.9, premium: 175.9, diesel: 171.9 };
+    case "CA-PE":
+      return { regular: 159.9, premium: 177.9, diesel: 173.9 };
+    case "CA-NL":
+      return { regular: 163.9, premium: 181.9, diesel: 177.9 };
+    case "CA-YT":
+      return { regular: 179.9, premium: 197.9, diesel: 189.9 };
+    case "CA-NT":
+      return { regular: 176.9, premium: 194.9, diesel: 186.9 };
+    case "CA-NU":
+      return { regular: 184.9, premium: 202.9, diesel: 194.9 };
+    case "CA-QC":
+    default:
+      return { regular: 153.9, premium: 171.9, diesel: 165.9 };
+  }
 }
 
 export default function StationPopup({ station }: { station: StationWithRef }) {
@@ -153,17 +228,14 @@ export default function StationPopup({ station }: { station: StationWithRef }) {
       once: true,
     });
 
-    // 1. 先尝试自定义 Scheme
     window.location.href = target.primaryUrl;
 
-    // 2. 若仍在页面内且支持 intent://，再尝试一次 Intent（不自动跳官网）
     window.setTimeout(() => {
       if (!appOpened && target.intentUrl && /android/i.test(navigator.userAgent)) {
         window.location.href = target.intentUrl;
       }
     }, 650);
 
-    // 3. 仍未切出 App，仅给出提示与手动操作入口
     window.setTimeout(() => {
       document.removeEventListener("visibilitychange", onVisibilityChange);
       if (!appOpened) {

@@ -7,13 +7,39 @@ import {
 
 const CACHE_TTL_MS = 6 * 60 * 60 * 1000;
 const ALLOWED_FUELS = new Set(["regular", "midgrade", "premium", "diesel"]);
-const ALLOWED_AREAS = new Set<RegionCode>(["QC", "ON", "BC", "AB"]);
+
+// 加拿大全部 10 个省 + 3 个地区
+const ALLOWED_AREAS = new Set<RegionCode>([
+  "BC",
+  "AB",
+  "SK",
+  "MB",
+  "ON",
+  "QC",
+  "NB",
+  "NS",
+  "PE",
+  "NL",
+  "YT",
+  "NT",
+  "NU",
+]);
+
+const REGION_ALIASES: Record<string, RegionCode> = {
+  PEI: "PE",
+  "CA-PEI": "PE",
+};
 
 const priceCache = new Map<string, { expiresAt: number; payload: unknown }>();
 const inflightPrices = new Map<string, Promise<unknown>>();
 
 function sanitizeArea(raw: string | null): { area: string; region: RegionCode } {
   const value = (raw || "CA-QC").trim().toUpperCase();
+  const aliased = REGION_ALIASES[value];
+  if (aliased) {
+    return { area: `CA-${aliased}`, region: aliased };
+  }
+
   const normalized = value.startsWith("CA-") ? value : `CA-${value}`;
   const regionCode = normalized.replace("CA-", "") as RegionCode;
   if (ALLOWED_AREAS.has(regionCode)) {
@@ -53,7 +79,7 @@ function buildFallbackSeries(region: RegionCode, fuel: string, days: number) {
   for (let i = days - 1; i >= 0; i--) {
     const d = new Date(today);
     d.setDate(d.getDate() - i);
-    cur = Math.max(120, Math.min(210, cur + Math.sin(i / 5) * 1.1));
+    cur = Math.max(115, Math.min(230, cur + Math.sin(i / 5) * 1.1));
     series.push({
       date: d.toISOString().slice(0, 10),
       medianCentsPerLitre: Number(cur.toFixed(1)),
@@ -75,7 +101,13 @@ async function fetchOpenDataSeries(
   fuel: "regular" | "midgrade" | "premium" | "diesel",
   days: number
 ) {
-  const points = await fetchOfficialSeriesByRegion(region, days);
+  let points: Awaited<ReturnType<typeof fetchOfficialSeriesByRegion>> = [];
+  try {
+    points = await fetchOfficialSeriesByRegion(region, days);
+  } catch (err) {
+    console.warn(`Official series lookup failed for ${area}:`, err);
+    points = [];
+  }
 
   const series =
     points.length > 0
