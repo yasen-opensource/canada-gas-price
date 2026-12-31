@@ -51,6 +51,7 @@ function getRegionFallback(area: string) {
 export default function StationPopup({ station }: { station: StationWithRef }) {
   const [provider, setProvider] = useState<MapProvider>("google");
   const [launchHint, setLaunchHint] = useState<string | null>(null);
+  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     try {
@@ -71,7 +72,6 @@ export default function StationPopup({ station }: { station: StationWithRef }) {
     [station.address, station.lng, station.lat]
   );
 
-  // Shares the exact React Query cache key with price trend views
   const { data: trendData } = useQuery({
     queryKey: ["prices", area],
     staleTime: 10 * 60 * 1000,
@@ -130,6 +130,7 @@ export default function StationPopup({ station }: { station: StationWithRef }) {
   const handleProviderChange = (next: MapProvider) => {
     setProvider(next);
     setLaunchHint(null);
+    setCopied(false);
     try {
       window.localStorage.setItem(PROVIDER_STORAGE_KEY, next);
     } catch {
@@ -152,20 +153,36 @@ export default function StationPopup({ station }: { station: StationWithRef }) {
       once: true,
     });
 
-    // Trigger the selected app's own scheme
+    // 1. 先尝试自定义 Scheme
     window.location.href = target.primaryUrl;
 
+    // 2. 若仍在页面内且支持 intent://，再尝试一次 Intent（不自动跳官网）
+    window.setTimeout(() => {
+      if (!appOpened && target.intentUrl && /android/i.test(navigator.userAgent)) {
+        window.location.href = target.intentUrl;
+      }
+    }, 650);
+
+    // 3. 仍未切出 App，仅给出提示与手动操作入口
     window.setTimeout(() => {
       document.removeEventListener("visibilitychange", onVisibilityChange);
       if (!appOpened) {
-        if (target.fallbackUrl) {
-          window.open(target.fallbackUrl, "_blank", "noopener,noreferrer");
-        }
         setLaunchHint(
-          `Could not confirm ${target.label} opened. Switch provider if needed.`
+          `未能确认打开 ${target.label}（浏览器可能拦截了外部 App 唤起）。`
         );
       }
-    }, 1500);
+    }, 1700);
+  };
+
+  const handleCopyCoords = async () => {
+    const text = `${stationLabel} (${station.lat}, ${station.lng})`;
+    try {
+      await navigator.clipboard?.writeText(text);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1800);
+    } catch {
+      setCopied(false);
+    }
   };
 
   return (
@@ -225,7 +242,28 @@ export default function StationPopup({ station }: { station: StationWithRef }) {
       </div>
 
       {launchHint && (
-        <div className="text-[11px] text-amber-700">{launchHint}</div>
+        <div className="space-y-1 text-[11px] text-amber-400">
+          <div>{launchHint}</div>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={handleCopyCoords}
+              className="underline cursor-pointer"
+            >
+              {copied ? "已复制坐标" : "复制坐标"}
+            </button>
+            {target.webFallbackUrl && (
+              <a
+                href={target.webFallbackUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline"
+              >
+                官网/网页说明
+              </a>
+            )}
+          </div>
+        </div>
       )}
     </div>
   );

@@ -18,8 +18,10 @@ export type PlatformInfo = {
 
 export type DirectionsTarget = {
   primaryUrl: string;
-  /** Used only when the user explicitly chooses a custom app scheme and it doesn't open. */
-  fallbackUrl?: string;
+  /** 可选 Android/华为 Intent 唤起地址（仅手动或二次尝试，不自动弹官网） */
+  intentUrl?: string;
+  /** 仅供用户主动点击的官网/网页兜底链接 */
+  webFallbackUrl?: string;
   isCustomScheme: boolean;
   label: string;
 };
@@ -40,7 +42,6 @@ export function detectMapPlatform(uaInput?: string): PlatformInfo {
 
   let recommendedProvider: MapProvider = "google";
   if (isMobile && !isAndroid) {
-    // iOS -> Apple Maps; HarmonyOS / non-GMS mobile -> Waze universal link (falls back to web)
     recommendedProvider = isIOS ? "apple" : "waze";
   }
 
@@ -92,7 +93,8 @@ export function buildDirectionsTarget(
     case "petal":
       return {
         primaryUrl: `petalmaps://route?daddr=${lat},${lng}(${name})&type=drive`,
-        fallbackUrl: "https://consumer.huawei.com/en/mobileservices/petalmaps/",
+        intentUrl: `intent://route?daddr=${lat},${lng}(${name})&type=drive#Intent;scheme=petalmaps;package=com.huawei.maps.app;end`,
+        webFallbackUrl: "https://consumer.huawei.com/en/mobileservices/petalmaps/",
         isCustomScheme: true,
         label: "花瓣地图",
       };
@@ -100,7 +102,8 @@ export function buildDirectionsTarget(
     case "amap":
       return {
         primaryUrl: `amapuri://route/plan/?dlat=${lat}&dlon=${lng}&dname=${name}&dev=0&t=0`,
-        fallbackUrl: `https://uri.amap.com/navigation?to=${lng},${lat},${name}&mode=car&policy=1&src=xiaoqi`,
+        intentUrl: `intent://route/plan/?dlat=${lat}&dlon=${lng}&dname=${name}&dev=0&t=0#Intent;scheme=amapuri;package=com.autonavi.minimap;end`,
+        webFallbackUrl: `https://uri.amap.com/navigation?to=${lng},${lat},${name}&mode=car&policy=1&src=xiaoqi`,
         isCustomScheme: true,
         label: "高德地图",
       };
@@ -108,7 +111,8 @@ export function buildDirectionsTarget(
     case "baidu":
       return {
         primaryUrl: `baidumap://map/direction?destination=name:${name}|latlng:${lat},${lng}&coord_type=wgs84&mode=driving`,
-        fallbackUrl: `https://api.map.baidu.com/direction?destination=latlng:${lat},${lng}|name:${name}&mode=driving&coord_type=wgs84&output=html&src=xiaoqi`,
+        intentUrl: `intent://map/direction?destination=name:${name}|latlng:${lat},${lng}&coord_type=wgs84&mode=driving#Intent;scheme=baidumap;package=com.baidu.BaiduMap;end`,
+        webFallbackUrl: `https://api.map.baidu.com/direction?destination=latlng:${lat},${lng}|name:${name}&mode=driving&coord_type=wgs84&output=html&src=xiaoqi`,
         isCustomScheme: true,
         label: "百度地图",
       };
@@ -116,7 +120,8 @@ export function buildDirectionsTarget(
     case "tencent":
       return {
         primaryUrl: `qqmap://map/routeplan?type=drive&to=${name}&tocoord=${lat},${lng}&coord_type=1`,
-        fallbackUrl: `https://apis.map.qq.com/uri/v1/routeplan?type=drive&to=${name}&tocoord=${lat},${lng}&referer=xiaoqi`,
+        intentUrl: `intent://map/routeplan?type=drive&to=${name}&tocoord=${lat},${lng}&coord_type=1#Intent;scheme=qqmap;package=com.tencent.map;end`,
+        webFallbackUrl: `https://apis.map.qq.com/uri/v1/routeplan?type=drive&to=${name}&tocoord=${lat},${lng}&referer=xiaoqi`,
         isCustomScheme: true,
         label: "腾讯地图",
       };
