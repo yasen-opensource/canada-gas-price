@@ -7,6 +7,7 @@ import { formatPrice } from "@/lib/utils";
 import {
   buildDirectionsUrl,
   detectMapPlatform,
+  isValidMapProvider,
   type MapProvider,
 } from "@/lib/map-provider";
 import type { Station } from "@/lib/types";
@@ -47,15 +48,17 @@ function getRegionFallback(area: string) {
   return { regular: 153.9, premium: 171.9, diesel: 165.9 };
 }
 
+function isCustomScheme(url: string) {
+  return !/^https?:\/\//i.test(url);
+}
+
 export default function StationPopup({ station }: { station: StationWithRef }) {
   const [provider, setProvider] = useState<MapProvider>("google");
 
   useEffect(() => {
     try {
-      const saved = window.localStorage.getItem(
-        PROVIDER_STORAGE_KEY
-      ) as MapProvider | null;
-      if (saved === "google" || saved === "apple" || saved === "osm") {
+      const saved = window.localStorage.getItem(PROVIDER_STORAGE_KEY);
+      if (isValidMapProvider(saved)) {
         setProvider(saved);
         return;
       }
@@ -71,7 +74,6 @@ export default function StationPopup({ station }: { station: StationWithRef }) {
     [station.address, station.lng, station.lat]
   );
 
-  // Shares the exact React Query cache key with price trend views
   const { data: trendData } = useQuery({
     queryKey: ["prices", area],
     staleTime: 10 * 60 * 1000,
@@ -126,6 +128,12 @@ export default function StationPopup({ station }: { station: StationWithRef }) {
     station.lng,
     stationLabel
   );
+  const fallbackUrl = buildDirectionsUrl(
+    "waze",
+    station.lat,
+    station.lng,
+    stationLabel
+  );
 
   const handleProviderChange = (next: MapProvider) => {
     setProvider(next);
@@ -136,8 +144,30 @@ export default function StationPopup({ station }: { station: StationWithRef }) {
     }
   };
 
+  const handleNavigateClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (!isCustomScheme(mapsUrl)) return;
+
+    e.preventDefault();
+    let appOpened = false;
+    const onVisibilityChange = () => {
+      if (document.hidden) appOpened = true;
+    };
+
+    document.addEventListener("visibilitychange", onVisibilityChange, {
+      once: true,
+    });
+    window.location.href = mapsUrl;
+
+    window.setTimeout(() => {
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+      if (!appOpened) {
+        window.open(fallbackUrl, "_blank", "noopener,noreferrer");
+      }
+    }, 1400);
+  };
+
   return (
-    <div className="min-w-[220px] space-y-2 text-sm">
+    <div className="min-w-[230px] space-y-2 text-sm">
       <div>
         <div className="font-bold text-base">{stationLabel}</div>
         {displayDate && (
@@ -168,8 +198,9 @@ export default function StationPopup({ station }: { station: StationWithRef }) {
         </Link>
         <a
           href={mapsUrl}
-          target="_blank"
-          rel="noopener noreferrer"
+          target={isCustomScheme(mapsUrl) ? undefined : "_blank"}
+          rel={isCustomScheme(mapsUrl) ? undefined : "noopener noreferrer"}
+          onClick={handleNavigateClick}
           className="flex-1 text-center bg-emerald-600 !text-white px-2.5 py-1.5 rounded-md text-xs font-medium hover:bg-emerald-700 whitespace-nowrap"
         >
           Navigate
@@ -182,6 +213,11 @@ export default function StationPopup({ station }: { station: StationWithRef }) {
         >
           <option value="google">Google</option>
           <option value="apple">Apple</option>
+          <option value="waze">Waze</option>
+          <option value="petal">花瓣地图</option>
+          <option value="amap">高德地图</option>
+          <option value="baidu">百度地图</option>
+          <option value="tencent">腾讯地图</option>
           <option value="osm">OSM</option>
         </select>
       </div>
