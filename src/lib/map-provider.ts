@@ -16,6 +16,14 @@ export type PlatformInfo = {
   recommendedProvider: MapProvider;
 };
 
+export type DirectionsTarget = {
+  primaryUrl: string;
+  /** Used only when the user explicitly chooses a custom app scheme and it doesn't open. */
+  fallbackUrl?: string;
+  isCustomScheme: boolean;
+  label: string;
+};
+
 export function detectMapPlatform(uaInput?: string): PlatformInfo {
   const ua =
     uaInput ??
@@ -58,43 +66,74 @@ export function isValidMapProvider(value: unknown): value is MapProvider {
   );
 }
 
-export function buildDirectionsUrl(
+export function buildDirectionsTarget(
   provider: MapProvider,
   lat: number,
   lng: number,
-  label?: string
-): string {
-  const encodedLabel = encodeURIComponent(label || "Fuel Station");
+  stationName?: string
+): DirectionsTarget {
+  const name = encodeURIComponent(stationName || "Fuel Station");
 
   switch (provider) {
     case "apple":
-      return `https://maps.apple.com/?daddr=${lat},${lng}&q=${encodedLabel}`;
+      return {
+        primaryUrl: `https://maps.apple.com/?daddr=${lat},${lng}&q=${name}`,
+        isCustomScheme: false,
+        label: "Apple Maps",
+      };
 
     case "waze":
-      // Universal link; opens Waze app if installed, otherwise web fallback
-      return `https://ul.waze.com/ul?ll=${lat}%2C${lng}&navigate=yes&zoom=17`;
+      return {
+        primaryUrl: `https://ul.waze.com/ul?ll=${lat}%2C${lng}&navigate=yes&zoom=17`,
+        isCustomScheme: false,
+        label: "Waze",
+      };
 
     case "petal":
-      // Huawei Petal Maps route intent (WGS-84)
-      return `petalmaps://route?daddr=${lat},${lng}(${encodedLabel})&type=drive`;
+      return {
+        primaryUrl: `petalmaps://route?daddr=${lat},${lng}(${name})&type=drive`,
+        fallbackUrl: "https://consumer.huawei.com/en/mobileservices/petalmaps/",
+        isCustomScheme: true,
+        label: "花瓣地图",
+      };
 
     case "amap":
-      // 高德地图 (Amap)
-      return `amapuri://route/plan/?dlat=${lat}&dlon=${lng}&dname=${encodedLabel}&dev=0&t=0`;
+      return {
+        primaryUrl: `amapuri://route/plan/?dlat=${lat}&dlon=${lng}&dname=${name}&dev=0&t=0`,
+        fallbackUrl: `https://uri.amap.com/navigation?to=${lng},${lat},${name}&mode=car&policy=1&src=xiaoqi`,
+        isCustomScheme: true,
+        label: "高德地图",
+      };
 
     case "baidu":
-      // 百度地图 (coord_type=wgs84 for GPS coordinates outside China)
-      return `baidumap://map/direction?destination=name:${encodedLabel}|latlng:${lat},${lng}&coord_type=wgs84&mode=driving`;
+      return {
+        primaryUrl: `baidumap://map/direction?destination=name:${name}|latlng:${lat},${lng}&coord_type=wgs84&mode=driving`,
+        fallbackUrl: `https://api.map.baidu.com/direction?destination=latlng:${lat},${lng}|name:${name}&mode=driving&coord_type=wgs84&output=html&src=xiaoqi`,
+        isCustomScheme: true,
+        label: "百度地图",
+      };
 
     case "tencent":
-      // 腾讯地图
-      return `qqmap://map/routeplan?type=drive&to=${encodedLabel}&tocoord=${lat},${lng}&coord_type=1`;
+      return {
+        primaryUrl: `qqmap://map/routeplan?type=drive&to=${name}&tocoord=${lat},${lng}&coord_type=1`,
+        fallbackUrl: `https://apis.map.qq.com/uri/v1/routeplan?type=drive&to=${name}&tocoord=${lat},${lng}&referer=xiaoqi`,
+        isCustomScheme: true,
+        label: "腾讯地图",
+      };
 
     case "osm":
-      return `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lng}#map=16/${lat}/${lng}`;
+      return {
+        primaryUrl: `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lng}#map=16/${lat}/${lng}`,
+        isCustomScheme: false,
+        label: "OpenStreetMap",
+      };
 
     case "google":
     default:
-      return `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`;
+      return {
+        primaryUrl: `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`,
+        isCustomScheme: false,
+        label: "Google Maps",
+      };
   }
 }

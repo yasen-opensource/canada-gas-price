@@ -5,7 +5,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Link } from "@/i18n/routing";
 import { formatPrice } from "@/lib/utils";
 import {
-  buildDirectionsUrl,
+  buildDirectionsTarget,
   detectMapPlatform,
   isValidMapProvider,
   type MapProvider,
@@ -48,12 +48,9 @@ function getRegionFallback(area: string) {
   return { regular: 153.9, premium: 171.9, diesel: 165.9 };
 }
 
-function isCustomScheme(url: string) {
-  return !/^https?:\/\//i.test(url);
-}
-
 export default function StationPopup({ station }: { station: StationWithRef }) {
   const [provider, setProvider] = useState<MapProvider>("google");
+  const [launchHint, setLaunchHint] = useState<string | null>(null);
 
   useEffect(() => {
     try {
@@ -74,6 +71,7 @@ export default function StationPopup({ station }: { station: StationWithRef }) {
     [station.address, station.lng, station.lat]
   );
 
+  // Shares the exact React Query cache key with price trend views
   const { data: trendData } = useQuery({
     queryKey: ["prices", area],
     staleTime: 10 * 60 * 1000,
@@ -122,14 +120,8 @@ export default function StationPopup({ station }: { station: StationWithRef }) {
     "";
 
   const stationLabel = station.brand || station.name || "Station";
-  const mapsUrl = buildDirectionsUrl(
+  const target = buildDirectionsTarget(
     provider,
-    station.lat,
-    station.lng,
-    stationLabel
-  );
-  const fallbackUrl = buildDirectionsUrl(
-    "waze",
     station.lat,
     station.lng,
     stationLabel
@@ -137,6 +129,7 @@ export default function StationPopup({ station }: { station: StationWithRef }) {
 
   const handleProviderChange = (next: MapProvider) => {
     setProvider(next);
+    setLaunchHint(null);
     try {
       window.localStorage.setItem(PROVIDER_STORAGE_KEY, next);
     } catch {
@@ -145,10 +138,12 @@ export default function StationPopup({ station }: { station: StationWithRef }) {
   };
 
   const handleNavigateClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    if (!isCustomScheme(mapsUrl)) return;
+    setLaunchHint(null);
+    if (!target.isCustomScheme) return;
 
     e.preventDefault();
     let appOpened = false;
+
     const onVisibilityChange = () => {
       if (document.hidden) appOpened = true;
     };
@@ -156,14 +151,21 @@ export default function StationPopup({ station }: { station: StationWithRef }) {
     document.addEventListener("visibilitychange", onVisibilityChange, {
       once: true,
     });
-    window.location.href = mapsUrl;
+
+    // Trigger the selected app's own scheme
+    window.location.href = target.primaryUrl;
 
     window.setTimeout(() => {
       document.removeEventListener("visibilitychange", onVisibilityChange);
       if (!appOpened) {
-        window.open(fallbackUrl, "_blank", "noopener,noreferrer");
+        if (target.fallbackUrl) {
+          window.open(target.fallbackUrl, "_blank", "noopener,noreferrer");
+        }
+        setLaunchHint(
+          `Could not confirm ${target.label} opened. Switch provider if needed.`
+        );
       }
-    }, 1400);
+    }, 1500);
   };
 
   return (
@@ -197,9 +199,9 @@ export default function StationPopup({ station }: { station: StationWithRef }) {
           Details
         </Link>
         <a
-          href={mapsUrl}
-          target={isCustomScheme(mapsUrl) ? undefined : "_blank"}
-          rel={isCustomScheme(mapsUrl) ? undefined : "noopener noreferrer"}
+          href={target.primaryUrl}
+          target={target.isCustomScheme ? undefined : "_blank"}
+          rel={target.isCustomScheme ? undefined : "noopener noreferrer"}
           onClick={handleNavigateClick}
           className="flex-1 text-center bg-emerald-600 !text-white px-2.5 py-1.5 rounded-md text-xs font-medium hover:bg-emerald-700 whitespace-nowrap"
         >
@@ -221,6 +223,10 @@ export default function StationPopup({ station }: { station: StationWithRef }) {
           <option value="osm">OSM</option>
         </select>
       </div>
+
+      {launchHint && (
+        <div className="text-[11px] text-amber-700">{launchHint}</div>
+      )}
     </div>
   );
 }
