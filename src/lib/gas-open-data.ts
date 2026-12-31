@@ -1,7 +1,20 @@
 // src/lib/gas-open-data.ts
 import { gunzipSync } from "node:zlib";
 
-export type RegionCode = "QC" | "ON" | "BC" | "AB";
+export type RegionCode =
+  | "BC"
+  | "AB"
+  | "SK"
+  | "MB"
+  | "ON"
+  | "QC"
+  | "NB"
+  | "NS"
+  | "PE"
+  | "NL"
+  | "YT"
+  | "NT"
+  | "NU";
 
 export type DailyPricePoint = {
   date: string; // YYYY-MM-DD
@@ -334,6 +347,15 @@ export async function fetchOfficialSeriesByRegion(
           ON: ["toronto", "ottawa"],
           BC: ["vancouver"],
           AB: ["calgary", "edmonton"],
+          SK: ["saskatoon", "regina"],
+          MB: ["winnipeg"],
+          NB: ["moncton", "fredericton", "saint john"],
+          NS: ["halifax"],
+          PE: ["charlottetown"],
+          NL: ["st. john", "st john", "corner brook"],
+          YT: ["whitehorse"],
+          NT: ["yellowknife"],
+          NU: ["iqaluit"],
         };
 
         const cityIdx = headers.findIndex((h) =>
@@ -391,8 +413,26 @@ export function getFallbackPriceByRegion(region: RegionCode): DailyPricePoint {
       return { date, regular: 168.9, midgrade: 177.9, premium: 186.9, diesel: 176.9 };
     case "AB":
       return { date, regular: 138.9, midgrade: 147.9, premium: 156.9, diesel: 152.9 };
+    case "SK":
+      return { date, regular: 142.9, midgrade: 151.9, premium: 160.9, diesel: 156.9 };
+    case "MB":
+      return { date, regular: 145.9, midgrade: 154.9, premium: 163.9, diesel: 159.9 };
     case "ON":
       return { date, regular: 156.6, midgrade: 165.6, premium: 174.6, diesel: 168.6 };
+    case "NB":
+      return { date, regular: 158.9, midgrade: 167.9, premium: 176.9, diesel: 172.9 };
+    case "NS":
+      return { date, regular: 157.9, midgrade: 166.9, premium: 175.9, diesel: 171.9 };
+    case "PE":
+      return { date, regular: 159.9, midgrade: 168.9, premium: 177.9, diesel: 173.9 };
+    case "NL":
+      return { date, regular: 163.9, midgrade: 172.9, premium: 181.9, diesel: 177.9 };
+    case "YT":
+      return { date, regular: 179.9, midgrade: 188.9, premium: 197.9, diesel: 189.9 };
+    case "NT":
+      return { date, regular: 176.9, midgrade: 185.9, premium: 194.9, diesel: 186.9 };
+    case "NU":
+      return { date, regular: 184.9, midgrade: 193.9, premium: 202.9, diesel: 194.9 };
     case "QC":
     default:
       return { date, regular: 153.9, midgrade: 162.9, premium: 171.9, diesel: 165.9 };
