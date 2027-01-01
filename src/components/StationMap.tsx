@@ -8,6 +8,7 @@ import type {
   Map as LibreMap,
   Marker as LibreMarker,
   Popup as LibrePopup,
+  StyleSpecification,
 } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { QueryClientProvider, useQueryClient } from "@tanstack/react-query";
@@ -15,6 +16,7 @@ import { createRoot, type Root } from "react-dom/client";
 import { flushSync } from "react-dom";
 import StationPopup from "@/components/StationPopup";
 import {
+  loadSanitizedStyle,
   resolveMapStyle,
   stripMapStyleNoise,
   stripPoliticalLayers,
@@ -151,6 +153,10 @@ function getStationIconId(station: StationMapStation): string {
   const label = (station.brand || station.name || "").trim();
   if (!label || label.toLowerCase() === "station") return "brand-badge-default";
   return `brand-dyn-${encodeURIComponent(label)}`;
+}
+
+function createEmptyImageData(): ImageData {
+  return new ImageData(new Uint8ClampedArray([0, 0, 0, 0]), 1, 1);
 }
 
 function createCircularBrandImage(theme: BrandTheme): ImageData {
@@ -856,238 +862,264 @@ export default function StationMap({
     if (!container || mapRef.current) return;
 
     let isMounted = true;
+    let map: LibreMap | null = null;
+    let handleStyleImageMissing: ((e: { id: string }) => void) | null = null;
+    let syncLayers: (() => void) | null = null;
+    let handleMoveEnd: (() => void) | null = null;
+    let handleIdle: (() => void) | null = null;
+    let handleStyleData: (() => void) | null = null;
+    let handleMapError: ((e: { error?: { message?: string } }) => void) | null = null;
 
     // Register the proxy worker upfront so first load avoids gateway MIME failures.
     trySetMapLibreWorkerUrl(WORKER_PROXY_URL);
 
-    const resolvedStyle = resolveMapStyle();
-    const map = new maplibregl.Map({
-      container,
-      style: resolvedStyle,
-      center,
-      zoom,
-      minZoom: 2,
-      attributionControl: { compact: true },
-    });
+    const rawStyle = resolveMapStyle();
 
-    map.addControl(
-      new maplibregl.NavigationControl({ showCompass: true }),
-      "top-left"
-    );
-
-    const geolocate = new maplibregl.GeolocateControl({
-      positionOptions: { enableHighAccuracy: true },
-      trackUserLocation: true,
-      showUserLocation: true,
-      showAccuracyCircle: true,
-    });
-
-    geolocate.on("geolocate", (e) => {
-      const coords: [number, number] = [e.coords.longitude, e.coords.latitude];
-      internalRef.current.userLocation = coords;
-      syncUserMarker(coords);
-      if (internalRef.current.loaded) {
-        syncUserLocationLayer(map, coords);
+    void (async () => {
+      let styleToUse: string | StyleSpecification = rawStyle;
+      try {
+        styleToUse = await loadSanitizedStyle(rawStyle);
+      } catch {
+        // Fall back to style URL if fetch is blocked by CORS or network.
       }
-    });
 
-    geolocate.on("error", (e) => {
-      console.warn("Geolocation failed:", e.message);
-    });
+      if (!isMounted || !containerRef.current || mapRef.current) return;
 
-    geolocateRef.current = geolocate;
-    map.addControl(geolocate, "top-left");
-
-    const handleStyleImageMissing = (e: { id: string }) => {
-      if (e.id.startsWith("brand-badge-")) {
-        ensureBrandIcon(map, e.id.replace("brand-badge-", ""));
-      } else if (e.id.startsWith("brand-dyn-")) {
-        ensureDynamicBrandIcon(map, e.id);
-      }
-    };
-
-    const emitViewport = () => {
-      if (!internalRef.current.onViewportChange) return;
-      const c = map.getCenter();
-      const b = map.getBounds();
-      const ne = b.getNorthEast();
-      const zoomNow = map.getZoom();
-      const rawRadius = Math.round(haversineKm(c.lat, c.lng, ne.lat, ne.lng));
-      const radiusKm =
-        zoomNow <= NATIONAL_ZOOM_THRESHOLD
-          ? 2800
-          : Math.min(2800, Math.max(10, rawRadius));
-
-      internalRef.current.onViewportChange({
-        center: [c.lng, c.lat],
-        zoom: zoomNow,
-        radiusKm,
+      const createdMap = new maplibregl.Map({
+        container: containerRef.current,
+        style: styleToUse,
+        center,
+        zoom,
+        minZoom: 2,
+        attributionControl: { compact: true },
       });
-    };
+      map = createdMap;
 
-    const syncLayers = () => {
-      stripPoliticalLayers(map);
-      stripMapStyleNoise(map);
-      registerAllBrandIcons(map, internalRef.current.stations);
+      createdMap.addControl(
+        new maplibregl.NavigationControl({ showCompass: true }),
+        "top-left"
+      );
 
-      if (!map.getSource("stations")) {
-        const sourceSpec: GeoJSONSourceSpecification = {
-          type: "geojson",
-          data: toGeoJson(internalRef.current.stations),
-          cluster: true,
-          clusterMaxZoom: 13,
-          clusterRadius: 52,
-          clusterProperties:
-            buildClusterPropertiesSpec() as GeoJSONSourceSpecification["clusterProperties"],
-        };
-        map.addSource("stations", sourceSpec);
+      const geolocate = new maplibregl.GeolocateControl({
+        positionOptions: { enableHighAccuracy: true },
+        trackUserLocation: true,
+        showUserLocation: true,
+        showAccuracyCircle: true,
+      });
 
-        map.addLayer({
-          id: "clusters",
-          type: "circle",
-          source: "stations",
-          filter: ["has", "point_count"],
-          paint: {
-            "circle-color": "#0f766e",
-            "circle-radius": 18,
-            "circle-opacity": 0,
-          },
+      geolocate.on("geolocate", (e) => {
+        const coords: [number, number] = [e.coords.longitude, e.coords.latitude];
+        internalRef.current.userLocation = coords;
+        syncUserMarker(coords);
+        if (internalRef.current.loaded) {
+          syncUserLocationLayer(createdMap, coords);
+        }
+      });
+
+      geolocate.on("error", (e) => {
+        console.warn("Geolocation failed:", e.message);
+      });
+
+      geolocateRef.current = geolocate;
+      createdMap.addControl(geolocate, "top-left");
+
+      handleStyleImageMissing = (e: { id: string }) => {
+        if (e.id.startsWith("brand-badge-")) {
+          ensureBrandIcon(createdMap, e.id.replace("brand-badge-", ""));
+          return;
+        }
+        if (e.id.startsWith("brand-dyn-")) {
+          ensureDynamicBrandIcon(createdMap, e.id);
+          return;
+        }
+        if (!createdMap.hasImage(e.id)) {
+          createdMap.addImage(e.id, createEmptyImageData(), { pixelRatio: 1 });
+        }
+      };
+
+      const emitViewport = () => {
+        if (!internalRef.current.onViewportChange) return;
+        const c = createdMap.getCenter();
+        const b = createdMap.getBounds();
+        const ne = b.getNorthEast();
+        const zoomNow = createdMap.getZoom();
+        const rawRadius = Math.round(haversineKm(c.lat, c.lng, ne.lat, ne.lng));
+        const radiusKm =
+          zoomNow <= NATIONAL_ZOOM_THRESHOLD
+            ? 2800
+            : Math.min(2800, Math.max(10, rawRadius));
+
+        internalRef.current.onViewportChange({
+          center: [c.lng, c.lat],
+          zoom: zoomNow,
+          radiusKm,
         });
+      };
 
-        map.addLayer({
-          id: "unclustered-point",
-          type: "symbol",
-          source: "stations",
-          filter: ["!", ["has", "point_count"]],
-          layout: {
-            "icon-image": ["coalesce", ["get", "iconId"], "brand-badge-default"],
-            "icon-size": [
-              "interpolate",
-              ["linear"],
-              ["zoom"],
-              4,
-              0.55,
-              9,
-              0.72,
-              12,
-              0.92,
-              15,
-              1.05,
-            ],
-            "icon-allow-overlap": true,
-            "icon-ignore-placement": true,
-          },
-        });
+      syncLayers = () => {
+        stripPoliticalLayers(createdMap);
+        stripMapStyleNoise(createdMap);
+        registerAllBrandIcons(createdMap, internalRef.current.stations);
 
-        map.on("click", "unclustered-point", (e) => {
-          const feat = e.features?.[0];
-          if (!feat) return;
+        if (!createdMap.getSource("stations")) {
+          const sourceSpec: GeoJSONSourceSpecification = {
+            type: "geojson",
+            data: toGeoJson(internalRef.current.stations),
+            cluster: true,
+            clusterMaxZoom: 13,
+            clusterRadius: 52,
+            clusterProperties:
+              buildClusterPropertiesSpec() as GeoJSONSourceSpecification["clusterProperties"],
+          };
+          createdMap.addSource("stations", sourceSpec);
 
-          const id = String(feat.properties?.id ?? feat.id ?? "");
-          let match = internalRef.current.stationById.get(id);
+          createdMap.addLayer({
+            id: "clusters",
+            type: "circle",
+            source: "stations",
+            filter: ["has", "point_count"],
+            paint: {
+              "circle-color": "#0f766e",
+              "circle-radius": 18,
+              "circle-opacity": 0,
+            },
+          });
 
-          if (!match && feat.geometry?.type === "Point") {
-            const [lng, lat] = feat.geometry.coordinates as [number, number];
-            match = internalRef.current.stations.find(
-              (s) => Math.abs(s.lng - lng) < 1e-5 && Math.abs(s.lat - lat) < 1e-5
-            );
-          }
+          createdMap.addLayer({
+            id: "unclustered-point",
+            type: "symbol",
+            source: "stations",
+            filter: ["!", ["has", "point_count"]],
+            layout: {
+              "icon-image": ["coalesce", ["get", "iconId"], "brand-badge-default"],
+              "icon-size": [
+                "interpolate",
+                ["linear"],
+                ["zoom"],
+                4,
+                0.55,
+                9,
+                0.72,
+                12,
+                0.92,
+                15,
+                1.05,
+              ],
+              "icon-allow-overlap": true,
+              "icon-ignore-placement": true,
+            },
+          });
 
-          if (match) {
-            openStationPopup(match);
-          }
-        });
+          createdMap.on("click", "unclustered-point", (e) => {
+            const feat = e.features?.[0];
+            if (!feat) return;
 
-        map.on("mouseenter", "unclustered-point", () => {
-          map.getCanvas().style.cursor = "pointer";
-        });
-        map.on("mouseleave", "unclustered-point", () => {
-          map.getCanvas().style.cursor = "";
-        });
-      }
+            const id = String(feat.properties?.id ?? feat.id ?? "");
+            let match = internalRef.current.stationById.get(id);
 
-      internalRef.current.loaded = true;
-      if (isMounted) setWorkerNotice(null);
-      const source = map.getSource("stations") as GeoJSONSource | undefined;
-      source?.setData(toGeoJson(internalRef.current.stations));
-      syncUserLocationLayer(map, internalRef.current.userLocation);
-      syncUserMarker(internalRef.current.userLocation);
-      requestAnimationFrame(() => syncClusterPieMarkers(map));
-    };
+            if (!match && feat.geometry?.type === "Point") {
+              const [lng, lat] = feat.geometry.coordinates as [number, number];
+              match = internalRef.current.stations.find(
+                (s) => Math.abs(s.lng - lng) < 1e-5 && Math.abs(s.lat - lat) < 1e-5
+              );
+            }
 
-    const handleMoveEnd = () => {
-      if (!internalRef.current.loaded) return;
-      syncClusterPieMarkers(map);
+            if (match) {
+              openStationPopup(match);
+            }
+          });
 
-      if (viewportTimerRef.current) window.clearTimeout(viewportTimerRef.current);
-      viewportTimerRef.current = window.setTimeout(emitViewport, 350);
-    };
+          createdMap.on("mouseenter", "unclustered-point", () => {
+            createdMap.getCanvas().style.cursor = "pointer";
+          });
+          createdMap.on("mouseleave", "unclustered-point", () => {
+            createdMap.getCanvas().style.cursor = "";
+          });
+        }
 
-    const handleIdle = () => {
-      if (internalRef.current.loaded) {
-        syncClusterPieMarkers(map);
-      }
-    };
+        internalRef.current.loaded = true;
+        if (isMounted) setWorkerNotice(null);
+        const source = createdMap.getSource("stations") as GeoJSONSource | undefined;
+        source?.setData(toGeoJson(internalRef.current.stations));
+        syncUserLocationLayer(createdMap, internalRef.current.userLocation);
+        syncUserMarker(internalRef.current.userLocation);
+        requestAnimationFrame(() => syncClusterPieMarkers(createdMap));
+      };
 
-    const handleStyleData = () => {
-      if (!internalRef.current.loaded) return;
-      stripPoliticalLayers(map);
-      stripMapStyleNoise(map);
-    };
+      handleMoveEnd = () => {
+        if (!internalRef.current.loaded) return;
+        syncClusterPieMarkers(createdMap);
 
-    const handleMapError = (e: { error?: { message?: string } }) => {
-      if (!isMounted) return;
-      const msg = e?.error?.message ?? "";
-      if (!msg) return;
+        if (viewportTimerRef.current) window.clearTimeout(viewportTimerRef.current);
+        viewportTimerRef.current = window.setTimeout(emitViewport, 350);
+      };
 
-      const lower = msg.toLowerCase();
-      if (lower.includes("workerurl") || lower.includes("not extensible")) {
-        workerRetryAttemptedRef.current = true;
+      handleIdle = () => {
+        if (internalRef.current.loaded) {
+          syncClusterPieMarkers(createdMap);
+        }
+      };
+
+      handleStyleData = () => {
+        if (!internalRef.current.loaded) return;
+        stripPoliticalLayers(createdMap);
+        stripMapStyleNoise(createdMap);
+      };
+
+      handleMapError = (e: { error?: { message?: string } }) => {
+        if (!isMounted) return;
+        const msg = e?.error?.message ?? "";
+        if (!msg) return;
+
+        const lower = msg.toLowerCase();
+        if (lower.includes("workerurl") || lower.includes("not extensible")) {
+          workerRetryAttemptedRef.current = true;
+          setWorkerNotice({
+            severity: "error",
+            message:
+              "MapLibre worker URL cannot be overridden in this bundle. Station list remains available below.",
+          });
+          return;
+        }
+
+        console.warn("MapLibre error:", msg);
+
+        const isWorkerFailure =
+          lower.includes("worker") || lower.includes("module script");
+
+        if (!isWorkerFailure) return;
+
+        if (!workerRetryAttemptedRef.current) {
+          workerRetryAttemptedRef.current = true;
+          const applied = trySetMapLibreWorkerUrl(WORKER_PROXY_URL);
+          setWorkerNotice({
+            severity: "info",
+            message: applied
+              ? "Map worker blocked by gateway; /api/map-worker fallback registered. Click Retry Map to reinitialize."
+              : "Map worker blocked by gateway; verify /api/map-worker on Azure Web App.",
+          });
+          return;
+        }
+
         setWorkerNotice({
           severity: "error",
-          message:
-            "MapLibre worker URL cannot be overridden in this bundle. Station list remains available below.",
+          message: "Map tile worker failed to load. Station list remains available below.",
         });
-        return;
+      };
+
+      createdMap.on("styleimagemissing", handleStyleImageMissing);
+      createdMap.on("load", syncLayers);
+      createdMap.on("style.load", syncLayers);
+      createdMap.on("moveend", handleMoveEnd);
+      createdMap.on("idle", handleIdle);
+      createdMap.on("styledata", handleStyleData);
+      createdMap.on("error", handleMapError);
+
+      mapRef.current = createdMap;
+      if (internalRef.current.userLocation) {
+        syncUserMarker(internalRef.current.userLocation);
       }
-
-      console.warn("MapLibre error:", msg);
-
-      const isWorkerFailure =
-        lower.includes("worker") || lower.includes("module script");
-
-      if (!isWorkerFailure) return;
-
-      if (!workerRetryAttemptedRef.current) {
-        workerRetryAttemptedRef.current = true;
-        const applied = trySetMapLibreWorkerUrl(WORKER_PROXY_URL);
-        setWorkerNotice({
-          severity: "info",
-          message: applied
-            ? "Map worker blocked by gateway; /api/map-worker fallback registered. Click Retry Map to reinitialize."
-            : "Map worker blocked by gateway; verify /api/map-worker on Azure Web App.",
-        });
-        return;
-      }
-
-      setWorkerNotice({
-        severity: "error",
-        message: "Map tile worker failed to load. Station list remains available below.",
-      });
-    };
-
-    map.on("styleimagemissing", handleStyleImageMissing);
-    map.on("load", syncLayers);
-    map.on("style.load", syncLayers);
-    map.on("moveend", handleMoveEnd);
-    map.on("idle", handleIdle);
-    map.on("styledata", handleStyleData);
-    map.on("error", handleMapError);
-
-    mapRef.current = map;
-    if (internalRef.current.userLocation) {
-      syncUserMarker(internalRef.current.userLocation);
-    }
+    })();
 
     return () => {
       isMounted = false;
@@ -1096,13 +1128,18 @@ export default function StationMap({
         window.clearTimeout(retryTimerRef.current);
         retryTimerRef.current = null;
       }
-      map.off("styleimagemissing", handleStyleImageMissing);
-      map.off("load", syncLayers);
-      map.off("style.load", syncLayers);
-      map.off("moveend", handleMoveEnd);
-      map.off("idle", handleIdle);
-      map.off("styledata", handleStyleData);
-      map.off("error", handleMapError);
+      if (map) {
+        if (handleStyleImageMissing) map.off("styleimagemissing", handleStyleImageMissing);
+        if (syncLayers) {
+          map.off("load", syncLayers);
+          map.off("style.load", syncLayers);
+        }
+        if (handleMoveEnd) map.off("moveend", handleMoveEnd);
+        if (handleIdle) map.off("idle", handleIdle);
+        if (handleStyleData) map.off("styledata", handleStyleData);
+        if (handleMapError) map.off("error", handleMapError);
+        map.remove();
+      }
       clearClusterMarkers();
       geolocateRef.current = null;
       userMarkerRef.current?.remove();
@@ -1110,7 +1147,6 @@ export default function StationMap({
       unmountPopupRoot();
       popupRef.current?.remove();
       popupRef.current = null;
-      map.remove();
       mapRef.current = null;
       internalRef.current.loaded = false;
     };

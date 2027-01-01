@@ -20,7 +20,13 @@ const POLITICAL_LAYER_PATTERNS = [
   "place_region",
 ];
 
-const SHIELD_NOISE_PATTERNS = ["shield", "highway-shield", "road_shield"];
+const SHIELD_NOISE_PATTERNS = [
+  "shield",
+  "highway-shield",
+  "highway_shield",
+  "road_shield",
+  "road-shield",
+];
 
 export function resolveMapStyle(): string {
   const envUrl = process.env.NEXT_PUBLIC_MAPLIBRE_STYLE_URL?.trim();
@@ -49,7 +55,7 @@ function isNoisyShieldLayer(layer: LayerSpecification): boolean {
   const filter =
     "filter" in layer ? (layer.filter as FilterSpecification | unknown) : undefined;
   const matchesShield = SHIELD_NOISE_PATTERNS.some((token) => id.includes(token));
-  return matchesShield && hasNullFilterOperand(filter);
+  return matchesShield && (filter === null || hasNullFilterOperand(filter));
 }
 
 export function stripPoliticalLayers(map: LibreMap): void {
