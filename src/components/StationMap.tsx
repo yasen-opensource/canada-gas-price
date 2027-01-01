@@ -2,7 +2,11 @@
 
 import { useEffect, useMemo, useRef } from "react";
 import * as maplibregl from "maplibre-gl";
-import type { Map as LibreMap, Popup as LibrePopup, GeoJSONSource } from "maplibre-gl";
+import type {
+  Map as LibreMap,
+  Popup as LibrePopup,
+  GeoJSONSource,
+} from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { createRoot, type Root } from "react-dom/client";
 import StationPopup from "@/components/StationPopup";
@@ -19,8 +23,11 @@ export type StationMapProps = {
 };
 
 const DEFAULT_CENTER: [number, number] = [-73.5673, 45.5017]; // Montreal [lng, lat]
+const WORKER_URL = "/maplibre-gl-worker.mjs";
 
-function toGeoJson(stations: Station[]): GeoJSON.FeatureCollection<GeoJSON.Point, Station> {
+function toGeoJson(
+  stations: Station[]
+): GeoJSON.FeatureCollection<GeoJSON.Point, Station> {
   return {
     type: "FeatureCollection",
     features: stations
@@ -100,6 +107,11 @@ export default function StationMap({
     const container = containerRef.current;
     if (!container || mapRef.current) return;
 
+    // Point worker explicitly to /public/maplibre-gl-worker.mjs for Turbopack
+    if (typeof maplibregl.setWorkerUrl === "function") {
+      maplibregl.setWorkerUrl(WORKER_URL);
+    }
+
     const map = new maplibregl.Map({
       container,
       style: resolveMapStyle(),
@@ -108,7 +120,10 @@ export default function StationMap({
       attributionControl: { compact: true },
     });
 
-    map.addControl(new maplibregl.NavigationControl({ showCompass: true }), "top-left");
+    map.addControl(
+      new maplibregl.NavigationControl({ showCompass: true }),
+      "top-left"
+    );
     map.addControl(
       new maplibregl.GeolocateControl({
         positionOptions: { enableHighAccuracy: true },
@@ -136,7 +151,15 @@ export default function StationMap({
           filter: ["has", "point_count"],
           paint: {
             "circle-color": "#0f766e",
-            "circle-radius": ["step", ["get", "point_count"], 18, 20, 24, 100, 30],
+            "circle-radius": [
+              "step",
+              ["get", "point_count"],
+              18,
+              20,
+              24,
+              100,
+              30,
+            ],
             "circle-stroke-width": 2,
             "circle-stroke-color": "#ffffff",
           },
@@ -170,9 +193,11 @@ export default function StationMap({
         });
 
         map.on("click", "clusters", (e) => {
-          const features = map.queryRenderedFeatures(e.point, { layers: ["clusters"] });
+          const features = map.queryRenderedFeatures(e.point, {
+            layers: ["clusters"],
+          });
           const clusterId = features[0]?.properties?.cluster_id;
-          const source = map.getSource("stations") as maplibregl.GeoJSONSource | undefined;
+          const source = map.getSource("stations") as GeoJSONSource | undefined;
           if (!source || clusterId == null) return;
 
           source.getClusterExpansionZoom(clusterId).then((expansionZoom) => {
@@ -235,7 +260,7 @@ export default function StationMap({
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !loadedRef.current) return;
-    const source = map.getSource("stations") as maplibregl.GeoJSONSource | undefined;
+    const source = map.getSource("stations") as GeoJSONSource | undefined;
     source?.setData(toGeoJson(stations));
   }, [stations]);
 
@@ -251,7 +276,11 @@ export default function StationMap({
     if (!selectedStationId) return;
     const station = stationById.get(String(selectedStationId));
     if (!station) return;
-    mapRef.current?.easeTo({ center: [station.lng, station.lat], zoom: 14, duration: 500 });
+    mapRef.current?.easeTo({
+      center: [station.lng, station.lat],
+      zoom: 14,
+      duration: 500,
+    });
     openStationPopup(station);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedStationId, stationById]);
