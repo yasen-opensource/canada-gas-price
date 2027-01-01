@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useMemo, useRef } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import * as maplibregl from "maplibre-gl";
 import type {
   GeoJSONSource,
@@ -45,7 +45,7 @@ export type StationMapProps = {
 
 const DEFAULT_CENTER: [number, number] = [-73.5673, 45.5017]; // Montreal [lng, lat]
 const NATIONAL_ZOOM_THRESHOLD = 4.8;
-const WORKER_CANDIDATES = ["/maplibre-gl-worker.mjs"];
+const WORKER_PROXY_URL = "/api/map-worker";
 
 type BrandTheme = {
   key: string;
@@ -535,33 +535,6 @@ function syncUserLocationLayer(map: LibreMap, coords: [number, number] | null) {
   }
 }
 
-async function resolveSafeWorkerUrl(): Promise<string | null> {
-  if (typeof window === "undefined") return null;
-
-  for (const candidate of WORKER_CANDIDATES) {
-    try {
-      const res = await fetch(candidate, { cache: "force-cache" });
-      if (!res.ok) continue;
-      const contentType = (res.headers.get("content-type") || "").toLowerCase();
-      const code = await res.text();
-      const trimmed = code.trimStart();
-      if (
-        contentType.includes("text/html") ||
-        trimmed.startsWith("<!DOCTYPE") ||
-        trimmed.startsWith("<html")
-      ) {
-        continue;
-      }
-      const blob = new Blob([code], { type: "application/javascript" });
-      return URL.createObjectURL(blob);
-    } catch {
-      // 尝试下一个候选路径
-    }
-  }
-
-  return null;
-}
-
 function applyMapLibreWorkerUrl(url: string) {
   const libre = maplibregl as unknown as {
     workerUrl?: string;
@@ -592,6 +565,12 @@ export default function StationMap({
   const popupRef = useRef<LibrePopup | null>(null);
   const popupRootRef = useRef<Root | null>(null);
   const viewportTimerRef = useRef<number | null>(null);
+  const workerRetryAttemptedRef = useRef(false);
+  const [mapInstanceKey, setMapInstanceKey] = useState(0);
+  const [workerNotice, setWorkerNotice] = useState<{
+    severity: "info" | "error";
+    message: string;
+  } | null>(null);
 
   const internalRef = useRef<{
     loaded: boolean;
@@ -827,16 +806,59 @@ export default function StationMap({
     internalRef.current.onSelectStation?.(station);
   };
 
+  const triggerManualWorkerRetry = () => {
+    workerRetryAttemptedRef.current = false;
+    applyMapLibreWorkerUrl(WORKER_PROXY_URL);
+    setWorkerNotice({
+      severity: "info",
+      message: "Retrying map worker via /api/map-worker...",
+    });
+    setMapInstanceKey((k) => k + 1);
+  };
+
   useEffect(() => {
     const container = containerRef.current;
     if (!container || mapRef.current) return;
 
-    let cancelled = false;
-    let blobUrl: string | null = null;
-    let map: LibreMap | null = null;
+    const resolvedStyle = resolveMapStyle();
+    const map = new maplibregl.Map({
+      container,
+      style: resolvedStyle,
+      center,
+      zoom,
+      minZoom: 2,
+      attributionControl: { compact: true },
+    });
+
+    map.addControl(
+      new maplibregl.NavigationControl({ showCompass: true }),
+      "top-left"
+    );
+
+    const geolocate = new maplibregl.GeolocateControl({
+      positionOptions: { enableHighAccuracy: true },
+      trackUserLocation: true,
+      showUserLocation: true,
+      showAccuracyCircle: true,
+    });
+
+    geolocate.on("geolocate", (e) => {
+      const coords: [number, number] = [e.coords.longitude, e.coords.latitude];
+      internalRef.current.userLocation = coords;
+      syncUserMarker(coords);
+      if (internalRef.current.loaded) {
+        syncUserLocationLayer(map, coords);
+      }
+    });
+
+    geolocate.on("error", (e) => {
+      console.warn("Geolocation failed:", e.message);
+    });
+
+    geolocateRef.current = geolocate;
+    map.addControl(geolocate, "top-left");
 
     const handleStyleImageMissing = (e: { id: string }) => {
-      if (!map) return;
       if (e.id.startsWith("brand-badge-")) {
         ensureBrandIcon(map, e.id.replace("brand-badge-", ""));
       } else if (e.id.startsWith("brand-dyn-")) {
@@ -845,7 +867,7 @@ export default function StationMap({
     };
 
     const emitViewport = () => {
-      if (!map || !internalRef.current.onViewportChange) return;
+      if (!internalRef.current.onViewportChange) return;
       const c = map.getCenter();
       const b = map.getBounds();
       const ne = b.getNorthEast();
@@ -864,7 +886,6 @@ export default function StationMap({
     };
 
     const syncLayers = () => {
-      if (!map) return;
       stripPoliticalLayers(map);
       registerAllBrandIcons(map, internalRef.current.stations);
 
@@ -937,25 +958,24 @@ export default function StationMap({
         });
 
         map.on("mouseenter", "unclustered-point", () => {
-          map?.getCanvas().style.setProperty("cursor", "pointer");
+          map.getCanvas().style.cursor = "pointer";
         });
         map.on("mouseleave", "unclustered-point", () => {
-          map?.getCanvas().style.setProperty("cursor", "");
+          map.getCanvas().style.cursor = "";
         });
       }
 
       internalRef.current.loaded = true;
+      setWorkerNotice(null);
       const source = map.getSource("stations") as GeoJSONSource | undefined;
       source?.setData(toGeoJson(internalRef.current.stations));
       syncUserLocationLayer(map, internalRef.current.userLocation);
       syncUserMarker(internalRef.current.userLocation);
-      requestAnimationFrame(() => {
-        if (map) syncClusterPieMarkers(map);
-      });
+      requestAnimationFrame(() => syncClusterPieMarkers(map));
     };
 
     const handleMoveEnd = () => {
-      if (!map || !internalRef.current.loaded) return;
+      if (!internalRef.current.loaded) return;
       syncClusterPieMarkers(map);
 
       if (viewportTimerRef.current) window.clearTimeout(viewportTimerRef.current);
@@ -963,114 +983,81 @@ export default function StationMap({
     };
 
     const handleIdle = () => {
-      if (map && internalRef.current.loaded) {
+      if (internalRef.current.loaded) {
         syncClusterPieMarkers(map);
       }
     };
 
     const handleStyleData = () => {
-      if (map && internalRef.current.loaded) stripPoliticalLayers(map);
+      if (internalRef.current.loaded) stripPoliticalLayers(map);
     };
 
     const handleMapError = (e: { error?: { message?: string } }) => {
       const msg = e?.error?.message || "";
-      if (msg) {
-        console.warn("MapLibre error:", msg);
+      if (!msg) return;
+      console.warn("MapLibre error:", msg);
+
+      const isWorkerFailure =
+        msg.toLowerCase().includes("worker") ||
+        msg.toLowerCase().includes("module script");
+
+      if (isWorkerFailure) {
+        if (!workerRetryAttemptedRef.current) {
+          workerRetryAttemptedRef.current = true;
+          applyMapLibreWorkerUrl(WORKER_PROXY_URL);
+          setWorkerNotice({
+            severity: "info",
+            message:
+              "Map worker blocked by gateway; switching to /api/map-worker fallback...",
+          });
+          window.setTimeout(() => {
+            setMapInstanceKey((k) => k + 1);
+          }, 50);
+        } else {
+          setWorkerNotice({
+            severity: "error",
+            message:
+              "Map tile worker failed to load. Station list remains available below.",
+          });
+        }
       }
     };
 
-    (async () => {
-      blobUrl = await resolveSafeWorkerUrl();
-      if (cancelled || !containerRef.current) {
-        if (blobUrl) URL.revokeObjectURL(blobUrl);
-        return;
-      }
+    map.on("styleimagemissing", handleStyleImageMissing);
+    map.on("load", syncLayers);
+    map.on("style.load", syncLayers);
+    map.on("moveend", handleMoveEnd);
+    map.on("idle", handleIdle);
+    map.on("styledata", handleStyleData);
+    map.on("error", handleMapError);
 
-      if (blobUrl) {
-        applyMapLibreWorkerUrl(blobUrl);
-      }
-
-      const resolvedStyle = resolveMapStyle();
-      const instance = new maplibregl.Map({
-        container: containerRef.current,
-        style: resolvedStyle,
-        center,
-        zoom,
-        minZoom: 2,
-        attributionControl: { compact: true },
-      });
-      map = instance;
-
-      instance.addControl(
-        new maplibregl.NavigationControl({ showCompass: true }),
-        "top-left"
-      );
-
-      const geolocate = new maplibregl.GeolocateControl({
-        positionOptions: { enableHighAccuracy: true },
-        trackUserLocation: true,
-        showUserLocation: true,
-        showAccuracyCircle: true,
-      });
-
-      geolocate.on("geolocate", (e) => {
-        const coords: [number, number] = [e.coords.longitude, e.coords.latitude];
-        internalRef.current.userLocation = coords;
-        syncUserMarker(coords);
-        if (internalRef.current.loaded) {
-          syncUserLocationLayer(instance, coords);
-        }
-      });
-
-      geolocate.on("error", (e) => {
-        console.warn("Geolocation failed:", e.message);
-      });
-
-      geolocateRef.current = geolocate;
-      instance.addControl(geolocate, "top-left");
-
-      instance.on("styleimagemissing", handleStyleImageMissing);
-      instance.on("load", syncLayers);
-      instance.on("style.load", syncLayers);
-      instance.on("moveend", handleMoveEnd);
-      instance.on("idle", handleIdle);
-      instance.on("styledata", handleStyleData);
-      instance.on("error", handleMapError);
-
-      mapRef.current = instance;
-      if (internalRef.current.userLocation) {
-        syncUserMarker(internalRef.current.userLocation);
-      }
-    })();
+    mapRef.current = map;
+    if (internalRef.current.userLocation) {
+      syncUserMarker(internalRef.current.userLocation);
+    }
 
     return () => {
-      cancelled = true;
       if (viewportTimerRef.current) window.clearTimeout(viewportTimerRef.current);
-      if (map) {
-        map.off("styleimagemissing", handleStyleImageMissing);
-        map.off("load", syncLayers);
-        map.off("style.load", syncLayers);
-        map.off("moveend", handleMoveEnd);
-        map.off("idle", handleIdle);
-        map.off("styledata", handleStyleData);
-        map.off("error", handleMapError);
-        clearClusterMarkers();
-        geolocateRef.current = null;
-        userMarkerRef.current?.remove();
-        userMarkerRef.current = null;
-        unmountPopupRoot();
-        popupRef.current?.remove();
-        popupRef.current = null;
-        map.remove();
-      }
-      if (blobUrl) {
-        URL.revokeObjectURL(blobUrl);
-      }
+      map.off("styleimagemissing", handleStyleImageMissing);
+      map.off("load", syncLayers);
+      map.off("style.load", syncLayers);
+      map.off("moveend", handleMoveEnd);
+      map.off("idle", handleIdle);
+      map.off("styledata", handleStyleData);
+      map.off("error", handleMapError);
+      clearClusterMarkers();
+      geolocateRef.current = null;
+      userMarkerRef.current?.remove();
+      userMarkerRef.current = null;
+      unmountPopupRoot();
+      popupRef.current?.remove();
+      popupRef.current = null;
+      map.remove();
       mapRef.current = null;
       internalRef.current.loaded = false;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [mapInstanceKey]);
 
   useEffect(() => {
     const map = mapRef.current;
@@ -1109,5 +1096,28 @@ export default function StationMap({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedStationId, stationById]);
 
-  return <div ref={containerRef} className={className} />;
+  return (
+    <div className={`relative ${className}`}>
+      <div ref={containerRef} className="h-full w-full" />
+      {workerNotice && (
+        <div
+          role="status"
+          className={`pointer-events-auto absolute top-3 left-1/2 z-20 flex -translate-x-1/2 items-center gap-3 rounded-lg border px-3.5 py-2 text-xs shadow-md backdrop-blur ${
+            workerNotice.severity === "error"
+              ? "border-amber-300 bg-amber-50/95 text-amber-950"
+              : "border-slate-300 bg-white/95 text-slate-800"
+          }`}
+        >
+          <span>{workerNotice.message}</span>
+          <button
+            type="button"
+            onClick={triggerManualWorkerRetry}
+            className="rounded bg-slate-900 px-2.5 py-1 font-medium text-white hover:bg-slate-700"
+          >
+            Retry Map
+          </button>
+        </div>
+      )}
+    </div>
+  );
 }
