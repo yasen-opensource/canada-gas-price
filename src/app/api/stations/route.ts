@@ -14,6 +14,7 @@ const PRICE_CACHE_TTL_MS = 6 * 60 * 60 * 1000;
 const OVERPASS_ENDPOINTS = [
   "https://overpass-api.de/api/interpreter",
   "https://overpass.kumi.systems/api/interpreter",
+  "https://overpass.private.coffee/api/interpreter",
 ];
 
 type AreaPriceRef = DailyPricePoint;
@@ -28,6 +29,16 @@ type CityHub = {
   region: RegionCode;
 };
 
+type FallbackStation = {
+  id: string;
+  brand: string;
+  name: string;
+  address: string;
+  lat: number;
+  lng: number;
+  source: string;
+};
+
 const stationCache = new Map<string, { expiresAt: number; payload: unknown }>();
 const inflightStations = new Map<string, Promise<unknown>>();
 const latestAreaPriceCache = new Map<
@@ -37,28 +48,88 @@ const latestAreaPriceCache = new Map<
 
 let cityHubsCache: CityHub[] | null = null;
 
-const MOCK_STATIONS = [
-  {
-    id: "esso-pointe-claire",
-    brand: "Esso",
-    name: "Esso Pointe-Claire",
-    address: "800 Blvd St-Jean, Pointe-Claire, QC",
-    lat: 45.4568,
-    lng: -73.8215,
-    prices: { regular: 154.9, midgrade: 164.9, premium: 174.9, diesel: 168.9 },
-    postedAt: new Date().toISOString(),
-  },
-  {
-    id: "petro-canada-dorval",
-    brand: "Petro-Canada",
-    name: "Petro-Canada Dorval",
-    address: "455 Ave Dorval, Dorval, QC",
-    lat: 45.4482,
-    lng: -73.7501,
-    prices: { regular: 152.9, midgrade: 162.9, premium: 172.9, diesel: 166.9 },
-    postedAt: new Date().toISOString(),
-  },
-];
+const REGIONAL_FALLBACK_STATIONS: Partial<Record<RegionCode, FallbackStation[]>> = {
+  QC: [
+    {
+      id: "ref-qc-pointe-claire",
+      brand: "Esso",
+      name: "Esso Pointe-Claire (Ref)",
+      address: "Pointe-Claire, QC",
+      lat: 45.4568,
+      lng: -73.8215,
+      source: "regional-reference",
+    },
+    {
+      id: "ref-qc-dorval",
+      brand: "Petro-Canada",
+      name: "Petro-Canada Dorval (Ref)",
+      address: "Dorval, QC",
+      lat: 45.4482,
+      lng: -73.7501,
+      source: "regional-reference",
+    },
+    {
+      id: "ref-qc-kirkland",
+      brand: "Shell",
+      name: "Shell Kirkland (Ref)",
+      address: "Kirkland, QC",
+      lat: 45.4495,
+      lng: -73.8685,
+      source: "regional-reference",
+    },
+  ],
+  ON: [
+    {
+      id: "ref-on-toronto",
+      brand: "Esso",
+      name: "Esso Toronto (Ref)",
+      address: "Toronto, ON",
+      lat: 43.6532,
+      lng: -79.3832,
+      source: "regional-reference",
+    },
+    {
+      id: "ref-on-ottawa",
+      brand: "Petro-Canada",
+      name: "Petro-Canada Ottawa (Ref)",
+      address: "Ottawa, ON",
+      lat: 45.4215,
+      lng: -75.6972,
+      source: "regional-reference",
+    },
+  ],
+  AB: [
+    {
+      id: "ref-ab-calgary",
+      brand: "Petro-Canada",
+      name: "Petro-Canada Calgary (Ref)",
+      address: "Calgary, AB",
+      lat: 51.0447,
+      lng: -114.0719,
+      source: "regional-reference",
+    },
+    {
+      id: "ref-ab-edmonton",
+      brand: "Esso",
+      name: "Esso Edmonton (Ref)",
+      address: "Edmonton, AB",
+      lat: 53.5461,
+      lng: -113.4938,
+      source: "regional-reference",
+    },
+  ],
+  BC: [
+    {
+      id: "ref-bc-vancouver",
+      brand: "Chevron",
+      name: "Chevron Vancouver (Ref)",
+      address: "Vancouver, BC",
+      lat: 49.2827,
+      lng: -123.1207,
+      source: "regional-reference",
+    },
+  ],
+};
 
 function detectRegionKey(lat: number, lng: number): RegionCode {
   if (lng < -118) return "BC";
@@ -92,51 +163,6 @@ async function loadCityHubs(): Promise<CityHub[]> {
   }
   cityHubsCache = [];
   return [];
-}
-
-async function buildHubStations(
-  originLat: number,
-  originLng: number,
-  radiusKm: number,
-  includeAllCanada = false
-) {
-  const hubs = await loadCityHubs();
-  if (hubs.length === 0) return [];
-
-  const regions = Array.from(
-    new Set(hubs.map((h) => h.region || detectRegionKey(h.lat, h.lng)))
-  );
-  const priceEntries = await Promise.all(
-    regions.map(
-      async (r) => [r, await getLatestOfficialPriceForRegion(r)] as const
-    )
-  );
-  const priceByRegion = new Map<RegionCode, AreaPriceRef>(priceEntries);
-
-  const searchRadius = Math.max(radiusKm, 250);
-  const fallbackRef = getFallbackPriceByRegion("QC");
-
-  return hubs
-    .map((hub) => {
-      const dist = haversineKm(originLat, originLng, hub.lat, hub.lng);
-      const region = hub.region || detectRegionKey(hub.lat, hub.lng);
-      const areaRef = priceByRegion.get(region) ?? fallbackRef;
-      return {
-        id: hub.id,
-        brand: hub.brand,
-        name: hub.name,
-        address: hub.address,
-        lat: hub.lat,
-        lng: hub.lng,
-        prices: {},
-        referencePrices: areaRef,
-        priceAsOf: areaRef.date,
-        distance: Number(dist.toFixed(2)),
-        source: "canada-city-hubs",
-      };
-    })
-    .filter((s) => includeAllCanada || radiusKm >= 150 || s.distance <= searchRadius)
-    .sort((a, b) => a.distance - b.distance);
 }
 
 async function getLatestOfficialPriceForRegion(
@@ -229,34 +255,26 @@ function normalizeElement(
 }
 
 async function queryOverpass(query: string) {
-  let lastError: unknown;
+  const attempts = OVERPASS_ENDPOINTS.map(async (endpoint) => {
+    const res = await fetch(endpoint, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
+        "User-Agent": "CanadaGasPriceApp/1.0 (https://xiaoqi.com)",
+      },
+      body: `data=${encodeURIComponent(query)}`,
+      signal: AbortSignal.timeout(4500),
+    });
 
-  for (const endpoint of OVERPASS_ENDPOINTS) {
-    try {
-      const res = await fetch(endpoint, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
-          "User-Agent": "CanadaGasPriceApp/1.0 (https://xiaoqi.com)",
-        },
-        body: `data=${encodeURIComponent(query)}`,
-        signal: AbortSignal.timeout(9000),
-      });
-
-      if (!res.ok) {
-        const text = await res.text().catch(() => "");
-        throw new Error(`Overpass ${res.status}: ${text.slice(0, 120)}`);
-      }
-
-      return await res.json();
-    } catch (err) {
-      lastError = err;
+    if (!res.ok) {
+      const text = await res.text().catch(() => "");
+      throw new Error(`Overpass ${res.status}: ${text.slice(0, 120)}`);
     }
-  }
 
-  throw lastError instanceof Error
-    ? lastError
-    : new Error("Overpass request failed");
+    return await res.json();
+  });
+
+  return await Promise.any(attempts);
 }
 
 function mergeStationsById<T extends { id: string }>(
@@ -269,6 +287,52 @@ function mergeStationsById<T extends { id: string }>(
     if (!map.has(String(s.id))) map.set(String(s.id), s);
   }
   return Array.from(map.values());
+}
+
+async function buildHubStations(
+  originLat: number,
+  originLng: number,
+  radiusKm: number,
+  includeAllCanada = false
+) {
+  const hubs = await loadCityHubs();
+  if (hubs.length === 0) return [];
+
+  const regions = Array.from(
+    new Set(hubs.map((h) => h.region || detectRegionKey(h.lat, h.lng)))
+  );
+  const priceEntries = await Promise.all(
+    regions.map(
+      async (r) => [r, await getLatestOfficialPriceForRegion(r)] as const
+    )
+  );
+  const priceByRegion = new Map<RegionCode, AreaPriceRef>(priceEntries);
+  const fallbackRef = getFallbackPriceByRegion("QC");
+  const searchRadius = Math.max(radiusKm, 250);
+
+  return hubs
+    .map((hub) => {
+      const dist = haversineKm(originLat, originLng, hub.lat, hub.lng);
+      const region = hub.region || detectRegionKey(hub.lat, hub.lng);
+      const areaRef = priceByRegion.get(region) ?? fallbackRef;
+      return {
+        id: hub.id,
+        brand: hub.brand,
+        name: hub.name,
+        address: hub.address,
+        lat: hub.lat,
+        lng: hub.lng,
+        prices: {},
+        referencePrices: areaRef,
+        priceAsOf: areaRef.date,
+        distance: Number(dist.toFixed(2)),
+        source: "canada-city-hubs",
+      };
+    })
+    .filter(
+      (s) => includeAllCanada || radiusKm >= 150 || s.distance <= searchRadius
+    )
+    .sort((a, b) => a.distance - b.distance);
 }
 
 async function fetchRealStations(lat: number, lng: number, radiusKm: number) {
@@ -294,7 +358,7 @@ async function fetchRealStations(lat: number, lng: number, radiusKm: number) {
   const radiusMeters = Math.round(effectiveRadiusKm * 1000);
 
   const query = `
-[out:json][timeout:9];
+[out:json][timeout:4];
 (
   node["amenity"="fuel"](around:${radiusMeters},${lat},${lng});
   way["amenity"="fuel"](around:${radiusMeters},${lat},${lng});
@@ -378,10 +442,11 @@ export async function GET(req: NextRequest) {
 
   try {
     if (useMock) {
+      const mockStations = REGIONAL_FALLBACK_STATIONS.QC ?? [];
       return NextResponse.json({
-        stations: MOCK_STATIONS,
+        stations: mockStations,
         asOf: new Date().toISOString().slice(0, 10),
-        count: MOCK_STATIONS.length,
+        count: mockStations.length,
         mock: true,
       });
     }
@@ -423,9 +488,21 @@ export async function GET(req: NextRequest) {
     );
     const fallbackPayload = findNearestCachedPayload(lat, lng);
 
+    const regionalRefStations = (
+      REGIONAL_FALLBACK_STATIONS[regionKey] ??
+      REGIONAL_FALLBACK_STATIONS.QC ??
+      []
+    ).map((s) => ({
+      ...s,
+      prices: {},
+      referencePrices: areaRef,
+      priceAsOf: areaRef.date,
+      distance: Number(haversineKm(lat, lng, s.lat, s.lng).toFixed(2)),
+    }));
+
     const mergedFallback = mergeStationsById(
       Array.isArray(fallbackPayload?.stations) ? fallbackPayload.stations : [],
-      hubStations
+      hubStations.length > 0 ? hubStations : regionalRefStations
     );
 
     return NextResponse.json(
@@ -436,8 +513,8 @@ export async function GET(req: NextRequest) {
         asOf: areaRef.date,
         count: mergedFallback.length,
         degraded: true,
-        source: "canada-city-hubs-fallback",
-        error: error?.message || "Overpass temporarily unavailable",
+        source: "overpass-504-fallback",
+        error: "Overpass upstream timed out (504); showing regional reference stations.",
       },
       { status: 200 }
     );
