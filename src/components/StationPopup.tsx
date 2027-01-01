@@ -13,6 +13,16 @@ import type { Station } from "@/lib/types";
 
 const PROVIDER_STORAGE_KEY = "preferred_map_provider_v1";
 const POPUP_TREND_DAYS = 365;
+const SUPPORTED_PREFIXES = new Set([
+  "en",
+  "zh",
+  "fr",
+  "es",
+  "pt",
+  "ru",
+  "ar",
+  "hi",
+]);
 
 type PriceMap = {
   regular?: number | null;
@@ -27,13 +37,45 @@ type StationWithRef = Station & {
   priceAsOf?: string;
 };
 
+type StationPopupProps = {
+  station: StationWithRef;
+  originLat?: number | null;
+  originLng?: number | null;
+};
+
 function getCurrentLocalePrefix(): string {
   if (typeof window === "undefined") return "/en";
   const firstSegment = window.location.pathname.split("/")[1];
-  if (firstSegment === "zh" || firstSegment === "fr" || firstSegment === "en") {
+  if (firstSegment && SUPPORTED_PREFIXES.has(firstSegment)) {
     return `/${firstSegment}`;
   }
   return "/en";
+}
+
+function buildOsmDirectionsUrl(
+  destLat: number,
+  destLng: number,
+  originLat?: number | null,
+  originLng?: number | null
+): string {
+  const hasOrigin =
+    typeof originLat === "number" &&
+    typeof originLng === "number" &&
+    Number.isFinite(originLat) &&
+    Number.isFinite(originLng);
+
+  if (hasOrigin) {
+    return `https://www.openstreetmap.org/directions?engine=fossgis_osrm_car&route=${originLat},${originLng};${destLat},${destLng}`;
+  }
+  return `https://www.openstreetmap.org/directions?engine=fossgis_osrm_car&route=;${destLat},${destLng}#map=15/${destLat}/${destLng}`;
+}
+
+function openExternalUrl(url: string): boolean {
+  if (typeof window === "undefined") return false;
+  const opened = window.open(url, "_blank", "noopener,noreferrer");
+  if (opened) return true;
+  window.location.assign(url);
+  return true;
 }
 
 function inferArea(address: string, lng: number, lat: number): string {
@@ -128,7 +170,11 @@ function getRegionFallback(area: string) {
   }
 }
 
-export default function StationPopup({ station }: { station: StationWithRef }) {
+export default function StationPopup({
+  station,
+  originLat,
+  originLng,
+}: StationPopupProps) {
   const [provider, setProvider] = useState<MapProvider>("google");
   const [launchHint, setLaunchHint] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
@@ -215,6 +261,14 @@ export default function StationPopup({ station }: { station: StationWithRef }) {
     stationLabel
   );
 
+  const osmDirectionsUrl = useMemo(
+    () =>
+      buildOsmDirectionsUrl(station.lat, station.lng, originLat, originLng),
+    [station.lat, station.lng, originLat, originLng]
+  );
+
+  const navigateHref = provider === "osm" ? osmDirectionsUrl : target.primaryUrl;
+
   const detailsHref = `${getCurrentLocalePrefix()}/station/${encodeURIComponent(
     String(station.id)
   )}?lat=${station.lat}&lng=${station.lng}`;
@@ -232,6 +286,53 @@ export default function StationPopup({ station }: { station: StationWithRef }) {
 
   const handleNavigateClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     setLaunchHint(null);
+
+    if (provider === "osm") {
+      e.preventDefault();
+
+      const hasOrigin =
+        typeof originLat === "number" &&
+        typeof originLng === "number" &&
+        Number.isFinite(originLat) &&
+        Number.isFinite(originLng);
+
+      if (hasOrigin) {
+        openExternalUrl(osmDirectionsUrl);
+        return;
+      }
+
+      if (typeof navigator !== "undefined" && navigator.geolocation) {
+        const fallbackWin = window.open("", "_blank", "noopener,noreferrer");
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            const url = buildOsmDirectionsUrl(
+              station.lat,
+              station.lng,
+              pos.coords.latitude,
+              pos.coords.longitude
+            );
+            if (fallbackWin) {
+              fallbackWin.location.href = url;
+            } else {
+              window.location.assign(url);
+            }
+          },
+          () => {
+            if (fallbackWin) {
+              fallbackWin.location.href = osmDirectionsUrl;
+            } else {
+              window.location.assign(osmDirectionsUrl);
+            }
+          },
+          { enableHighAccuracy: false, timeout: 2500 }
+        );
+        return;
+      }
+
+      openExternalUrl(osmDirectionsUrl);
+      return;
+    }
+
     if (!target.isCustomScheme) return;
 
     e.preventDefault();
@@ -305,9 +406,9 @@ export default function StationPopup({ station }: { station: StationWithRef }) {
           Details
         </a>
         <a
-          href={target.primaryUrl}
-          target={target.isCustomScheme ? undefined : "_blank"}
-          rel={target.isCustomScheme ? undefined : "noopener noreferrer"}
+          href={navigateHref}
+          target={provider === "osm" || !target.isCustomScheme ? "_blank" : undefined}
+          rel={provider === "osm" || !target.isCustomScheme ? "noopener noreferrer" : undefined}
           onClick={handleNavigateClick}
           className="flex-1 text-center bg-emerald-600 !text-white px-2.5 py-1.5 rounded-md text-xs font-medium hover:bg-emerald-700 whitespace-nowrap"
         >
