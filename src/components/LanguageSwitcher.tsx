@@ -13,6 +13,7 @@ const LOCALE_OPTIONS: Array<{ code: string; label: string }> = [
   { code: "pt", label: "Português" },
   { code: "ru", label: "Русский" },
   { code: "ar", label: "العربية" },
+  { code: "hi", label: "हिन्दी" },
 ];
 
 export default function LanguageSwitcher({
