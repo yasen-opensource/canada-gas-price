@@ -8,7 +8,6 @@ import type {
   Map as LibreMap,
   Marker as LibreMarker,
   Popup as LibrePopup,
-  StyleSpecification,
 } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { QueryClientProvider, useQueryClient } from "@tanstack/react-query";
@@ -17,7 +16,6 @@ import { flushSync } from "react-dom";
 import StationPopup from "@/components/StationPopup";
 import {
   resolveMapStyle,
-  sanitizeStyleSpec,
   stripPoliticalLayers,
 } from "@/lib/maplibre-style";
 import type { Station } from "@/lib/types";
@@ -46,7 +44,6 @@ export type StationMapProps = {
 };
 
 const DEFAULT_CENTER: [number, number] = [-73.5673, 45.5017]; // Montreal [lng, lat]
-const WORKER_URL = "/maplibre-gl-worker.mjs";
 const NATIONAL_ZOOM_THRESHOLD = 4.8;
 
 type BrandTheme = {
@@ -621,7 +618,17 @@ export default function StationMap({
   };
 
   const syncClusterPieMarkers = (map: LibreMap) => {
-    if (!map.getLayer("clusters")) return;
+    if (!map.getLayer("clusters")) {
+      clearClusterMarkers();
+      return;
+    }
+
+    const isNationalZoom = map.getZoom() <= NATIONAL_ZOOM_THRESHOLD;
+    if (isNationalZoom) {
+      clearClusterMarkers();
+      return;
+    }
+
     const features = map.queryRenderedFeatures(undefined, {
       layers: ["clusters"],
     });
@@ -786,10 +793,7 @@ export default function StationMap({
     const container = containerRef.current;
     if (!container || mapRef.current) return;
 
-    if (typeof maplibregl.setWorkerUrl === "function") {
-      maplibregl.setWorkerUrl(WORKER_URL);
-    }
-
+    // 绕开外部 worker URL 校验失败，使用 maplibre-gl 内置 worker
     const resolvedStyle = resolveMapStyle();
     const map = new maplibregl.Map({
       container,
@@ -961,34 +965,20 @@ export default function StationMap({
       if (internalRef.current.loaded) stripPoliticalLayers(map);
     };
 
-    let cancelled = false;
-    let styleSanitized = false;
-
-    const sanitizeAfterLoad = () => {
-      if (cancelled || styleSanitized || typeof resolvedStyle !== "string") return;
-      fetch(resolvedStyle)
-        .then((res) => (res.ok ? res.json() : null))
-        .then((spec: StyleSpecification | null) => {
-          if (cancelled || !spec || styleSanitized) return;
-          styleSanitized = true;
-          clearClusterMarkers();
-          internalRef.current.loaded = false;
-          map.setStyle(sanitizeStyleSpec(spec));
-        })
-        .catch(() => {
-          // keep current style
-        });
+    const handleMapError = (e: { error?: { message?: string } }) => {
+      const msg = e?.error?.message || "";
+      if (msg) {
+        console.warn("MapLibre error:", msg);
+      }
     };
 
     map.on("styleimagemissing", handleStyleImageMissing);
-    map.on("load", () => {
-      syncLayers();
-      sanitizeAfterLoad();
-    });
+    map.on("load", syncLayers);
     map.on("style.load", syncLayers);
     map.on("moveend", handleMoveEnd);
     map.on("idle", handleIdle);
     map.on("styledata", handleStyleData);
+    map.on("error", handleMapError);
 
     mapRef.current = map;
     if (internalRef.current.userLocation) {
@@ -996,13 +986,14 @@ export default function StationMap({
     }
 
     return () => {
-      cancelled = true;
       if (viewportTimerRef.current) window.clearTimeout(viewportTimerRef.current);
       map.off("styleimagemissing", handleStyleImageMissing);
+      map.off("load", syncLayers);
       map.off("style.load", syncLayers);
       map.off("moveend", handleMoveEnd);
       map.off("idle", handleIdle);
       map.off("styledata", handleStyleData);
+      map.off("error", handleMapError);
       clearClusterMarkers();
       geolocateRef.current = null;
       userMarkerRef.current?.remove();
@@ -1056,5 +1047,3 @@ export default function StationMap({
 
   return <div ref={containerRef} className={className} />;
 }
-
-// update
