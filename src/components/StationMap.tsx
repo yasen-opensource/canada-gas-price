@@ -28,12 +28,17 @@ export type MapViewport = {
   radiusKm: number;
 };
 
+export type StationMapStation = Station & {
+  source?: string;
+  isHub?: boolean;
+};
+
 export type StationMapProps = {
-  stations: Station[];
+  stations: StationMapStation[];
   center?: [number, number]; // [lng, lat]
   zoom?: number;
   selectedStationId?: string | null;
-  onSelectStation?: (station: Station) => void;
+  onSelectStation?: (station: StationMapStation) => void;
   onViewportChange?: (viewport: MapViewport) => void;
   userLocation?: [number, number] | null; // [lng, lat]
   locateRequestKey?: number;
@@ -42,6 +47,7 @@ export type StationMapProps = {
 
 const DEFAULT_CENTER: [number, number] = [-73.5673, 45.5017]; // Montreal [lng, lat]
 const WORKER_URL = "/maplibre-gl-worker.mjs";
+const NATIONAL_ZOOM_THRESHOLD = 4.8;
 
 type BrandTheme = {
   key: string;
@@ -53,134 +59,22 @@ type BrandTheme = {
 };
 
 const BRAND_THEMES: Record<string, BrandTheme> = {
-  "petro-canada": {
-    key: "petro-canada",
-    label: "PC",
-    bg: "#d71920",
-    fg: "#ffffff",
-    ring: "#ffffff",
-    fontSize: 22,
-  },
-  "petro-plus": {
-    key: "petro-plus",
-    label: "P+",
-    bg: "#0f766e",
-    fg: "#ffffff",
-    ring: "#fef08a",
-    fontSize: 20,
-  },
-  "petro-t": {
-    key: "petro-t",
-    label: "PT",
-    bg: "#7c3aed",
-    fg: "#ffffff",
-    ring: "#ffffff",
-    fontSize: 21,
-  },
-  "super-gaz": {
-    key: "super-gaz",
-    label: "SG",
-    bg: "#ea580c",
-    fg: "#ffffff",
-    ring: "#ffffff",
-    fontSize: 21,
-  },
-  esso: {
-    key: "esso",
-    label: "Esso",
-    bg: "#ffffff",
-    fg: "#e11d48",
-    ring: "#1d4ed8",
-    fontSize: 18,
-  },
-  shell: {
-    key: "shell",
-    label: "Shell",
-    bg: "#fbbf24",
-    fg: "#dc2626",
-    ring: "#dc2626",
-    fontSize: 16,
-  },
-  ultramar: {
-    key: "ultramar",
-    label: "U",
-    bg: "#1e3a8a",
-    fg: "#ffffff",
-    ring: "#f97316",
-    fontSize: 24,
-  },
-  irving: {
-    key: "irving",
-    label: "IRV",
-    bg: "#1d4ed8",
-    fg: "#ffffff",
-    ring: "#dc2626",
-    fontSize: 17,
-  },
-  costco: {
-    key: "costco",
-    label: "COSTCO",
-    bg: "#e11d48",
-    fg: "#ffffff",
-    ring: "#1d4ed8",
-    fontSize: 11,
-  },
-  "canadian-tire": {
-    key: "canadian-tire",
-    label: "CT",
-    bg: "#dc2626",
-    fg: "#ffffff",
-    ring: "#16a34a",
-    fontSize: 22,
-  },
-  mobil: {
-    key: "mobil",
-    label: "Mobil",
-    bg: "#ffffff",
-    fg: "#1d4ed8",
-    ring: "#dc2626",
-    fontSize: 16,
-  },
-  chevron: {
-    key: "chevron",
-    label: "CHV",
-    bg: "#1d4ed8",
-    fg: "#ffffff",
-    ring: "#dc2626",
-    fontSize: 17,
-  },
-  husky: {
-    key: "husky",
-    label: "HSK",
-    bg: "#b91c1c",
-    fg: "#ffffff",
-    ring: "#ffffff",
-    fontSize: 17,
-  },
-  pioneer: {
-    key: "pioneer",
-    label: "PNR",
-    bg: "#eab308",
-    fg: "#111827",
-    ring: "#ffffff",
-    fontSize: 17,
-  },
-  couche: {
-    key: "couche",
-    label: "CT",
-    bg: "#dc2626",
-    fg: "#fef08a",
-    ring: "#ffffff",
-    fontSize: 21,
-  },
-  default: {
-    key: "default",
-    label: "⛽",
-    bg: "#059669",
-    fg: "#ffffff",
-    ring: "#ffffff",
-    fontSize: 22,
-  },
+  "petro-canada": { key: "petro-canada", label: "PC", bg: "#d71920", fg: "#ffffff", ring: "#ffffff", fontSize: 22 },
+  "petro-plus": { key: "petro-plus", label: "P+", bg: "#0f766e", fg: "#ffffff", ring: "#fef08a", fontSize: 20 },
+  "petro-t": { key: "petro-t", label: "PT", bg: "#7c3aed", fg: "#ffffff", ring: "#ffffff", fontSize: 21 },
+  "super-gaz": { key: "super-gaz", label: "SG", bg: "#ea580c", fg: "#ffffff", ring: "#ffffff", fontSize: 21 },
+  esso: { key: "esso", label: "Esso", bg: "#ffffff", fg: "#e11d48", ring: "#1d4ed8", fontSize: 18 },
+  shell: { key: "shell", label: "Shell", bg: "#fbbf24", fg: "#dc2626", ring: "#dc2626", fontSize: 16 },
+  ultramar: { key: "ultramar", label: "U", bg: "#1e3a8a", fg: "#ffffff", ring: "#f97316", fontSize: 24 },
+  irving: { key: "irving", label: "IRV", bg: "#1d4ed8", fg: "#ffffff", ring: "#dc2626", fontSize: 17 },
+  costco: { key: "costco", label: "COSTCO", bg: "#e11d48", fg: "#ffffff", ring: "#1d4ed8", fontSize: 11 },
+  "canadian-tire": { key: "canadian-tire", label: "CT", bg: "#dc2626", fg: "#ffffff", ring: "#16a34a", fontSize: 22 },
+  mobil: { key: "mobil", label: "Mobil", bg: "#ffffff", fg: "#1d4ed8", ring: "#dc2626", fontSize: 16 },
+  chevron: { key: "chevron", label: "CHV", bg: "#1d4ed8", fg: "#ffffff", ring: "#dc2626", fontSize: 17 },
+  husky: { key: "husky", label: "HSK", bg: "#b91c1c", fg: "#ffffff", ring: "#ffffff", fontSize: 17 },
+  pioneer: { key: "pioneer", label: "PNR", bg: "#eab308", fg: "#111827", ring: "#ffffff", fontSize: 17 },
+  couche: { key: "couche", label: "CT", bg: "#dc2626", fg: "#fef08a", ring: "#ffffff", fontSize: 21 },
+  default: { key: "default", label: "⛽", bg: "#059669", fg: "#ffffff", ring: "#ffffff", fontSize: 22 },
 };
 
 const BRAND_KEYS = Object.keys(BRAND_THEMES);
@@ -193,6 +87,14 @@ const FALLBACK_PALETTE = [
   { bg: "#be123c", fg: "#ffffff", ring: "#ffffff" },
   { bg: "#334155", fg: "#ffffff", ring: "#ffffff" },
 ];
+
+function isHubStation(station: StationMapStation): boolean {
+  return (
+    Boolean(station.isHub) ||
+    String(station.id).startsWith("hub-") ||
+    station.source === "canada-city-hubs"
+  );
+}
 
 function hashString(input: string): number {
   let hash = 0;
@@ -244,15 +146,11 @@ function buildDynamicTheme(labelSource: string): BrandTheme {
   };
 }
 
-function getStationIconId(station: Station): string {
+function getStationIconId(station: StationMapStation): string {
   const brandKey = resolveBrandKey(station.brand, station.name);
-  if (brandKey !== "default") {
-    return `brand-badge-${brandKey}`;
-  }
+  if (brandKey !== "default") return `brand-badge-${brandKey}`;
   const label = (station.brand || station.name || "").trim();
-  if (!label || label.toLowerCase() === "station") {
-    return "brand-badge-default";
-  }
+  if (!label || label.toLowerCase() === "station") return "brand-badge-default";
   return `brand-dyn-${encodeURIComponent(label)}`;
 }
 
@@ -305,8 +203,9 @@ function ensureBrandIcon(map: LibreMap, brandKey: string): string {
   const resolvedKey = BRAND_THEMES[brandKey] ? brandKey : "default";
   const iconId = `brand-badge-${resolvedKey}`;
   if (!map.hasImage(iconId)) {
-    const imgData = createCircularBrandImage(BRAND_THEMES[resolvedKey]);
-    map.addImage(iconId, imgData, { pixelRatio: 2 });
+    map.addImage(iconId, createCircularBrandImage(BRAND_THEMES[resolvedKey]), {
+      pixelRatio: 2,
+    });
   }
   return iconId;
 }
@@ -320,15 +219,15 @@ function ensureDynamicBrandIcon(map: LibreMap, iconId: string): void {
   } catch {
     decoded = encoded;
   }
-  const theme = buildDynamicTheme(decoded);
-  map.addImage(iconId, createCircularBrandImage(theme), { pixelRatio: 2 });
+  map.addImage(iconId, createCircularBrandImage(buildDynamicTheme(decoded)), {
+    pixelRatio: 2,
+  });
 }
 
-function registerAllBrandIcons(map: LibreMap, stations: Station[]) {
+function registerAllBrandIcons(map: LibreMap, stations: StationMapStation[]) {
   for (const key of BRAND_KEYS) {
     ensureBrandIcon(map, key);
   }
-  // 预先注册当前所有动态品牌图标，避免 styleimagemissing 控制台警告
   for (const s of stations) {
     const iconId = getStationIconId(s);
     if (iconId.startsWith("brand-dyn-")) {
@@ -338,7 +237,9 @@ function registerAllBrandIcons(map: LibreMap, stations: Station[]) {
 }
 
 function buildClusterPropertiesSpec(): Record<string, unknown> {
-  const props: Record<string, unknown> = {};
+  const props: Record<string, unknown> = {
+    hub_count: ["+", ["case", ["==", ["get", "isHub"], true], 1, 0]],
+  };
   for (const key of BRAND_KEYS) {
     props[`cnt_${key}`] = [
       "+",
@@ -357,15 +258,13 @@ function polarToCartesian(cx: number, cy: number, r: number, angleRad: number) {
 
 function createClusterPieElement(
   counts: Array<{ key: string; count: number }>,
-  total: number
+  total: number,
+  isHubCluster: boolean
 ): HTMLDivElement {
-  const size = total >= 20 ? 64 : total >= 6 ? 58 : 52;
+  const size = isHubCluster ? 50 : total >= 20 ? 64 : total >= 6 ? 58 : 52;
   const cx = size / 2;
   const cy = size / 2;
   const r = size / 2 - 3;
-
-  const sorted = [...counts].sort((a, b) => b.count - a.count);
-  const sum = Math.max(1, sorted.reduce((acc, item) => acc + item.count, 0));
 
   const ns = "http://www.w3.org/2000/svg";
   const svg = document.createElementNS(ns, "svg");
@@ -375,90 +274,115 @@ function createClusterPieElement(
   svg.style.display = "block";
   svg.style.filter = "drop-shadow(0 2px 5px rgba(15, 23, 42, 0.28))";
 
-  let startAngle = -Math.PI / 2;
-  for (const item of sorted) {
-    if (item.count <= 0) continue;
-    const theme = BRAND_THEMES[item.key] || BRAND_THEMES.default;
-    const slice = (item.count / sum) * Math.PI * 2;
-    const endAngle = startAngle + slice;
+  if (isHubCluster) {
+    const ring = document.createElementNS(ns, "circle");
+    ring.setAttribute("cx", String(cx));
+    ring.setAttribute("cy", String(cy));
+    ring.setAttribute("r", String(r));
+    ring.setAttribute("fill", "#0f172a");
+    ring.setAttribute("stroke", "#f59e0b");
+    ring.setAttribute("stroke-width", "3");
+    svg.appendChild(ring);
 
-    if (sorted.length === 1) {
-      const circle = document.createElementNS(ns, "circle");
-      circle.setAttribute("cx", String(cx));
-      circle.setAttribute("cy", String(cy));
-      circle.setAttribute("r", String(r));
-      circle.setAttribute("fill", theme.bg);
-      circle.setAttribute("stroke", "#ffffff");
-      circle.setAttribute("stroke-width", "2.5");
-      svg.appendChild(circle);
-    } else {
-      const p1 = polarToCartesian(cx, cy, r, startAngle);
-      const p2 = polarToCartesian(cx, cy, r, endAngle);
-      const largeArc = slice > Math.PI ? 1 : 0;
-      const d = [
-        `M ${cx} ${cy}`,
-        `L ${p1.x} ${p1.y}`,
-        `A ${r} ${r} 0 ${largeArc} 1 ${p2.x} ${p2.y}`,
-        "Z",
-      ].join(" ");
+    const txt = document.createElementNS(ns, "text");
+    txt.setAttribute("x", String(cx));
+    txt.setAttribute("y", String(cy + 0.5));
+    txt.setAttribute("text-anchor", "middle");
+    txt.setAttribute("dominant-baseline", "central");
+    txt.setAttribute("fill", "#fef3c7");
+    txt.setAttribute("font-size", "11");
+    txt.setAttribute("font-weight", "800");
+    txt.textContent = "REF";
+    svg.appendChild(txt);
+  } else {
+    const sorted = [...counts].sort((a, b) => b.count - a.count);
+    const sum = Math.max(1, sorted.reduce((acc, item) => acc + item.count, 0));
 
-      const path = document.createElementNS(ns, "path");
-      path.setAttribute("d", d);
-      path.setAttribute("fill", theme.bg);
-      path.setAttribute("stroke", "#ffffff");
-      path.setAttribute("stroke-width", "1.6");
-      svg.appendChild(path);
+    let startAngle = -Math.PI / 2;
+    for (const item of sorted) {
+      if (item.count <= 0) continue;
+      const theme = BRAND_THEMES[item.key] || BRAND_THEMES.default;
+      const slice = (item.count / sum) * Math.PI * 2;
+      const endAngle = startAngle + slice;
+
+      if (sorted.length === 1) {
+        const circle = document.createElementNS(ns, "circle");
+        circle.setAttribute("cx", String(cx));
+        circle.setAttribute("cy", String(cy));
+        circle.setAttribute("r", String(r));
+        circle.setAttribute("fill", theme.bg);
+        circle.setAttribute("stroke", "#ffffff");
+        circle.setAttribute("stroke-width", "2.5");
+        svg.appendChild(circle);
+      } else {
+        const p1 = polarToCartesian(cx, cy, r, startAngle);
+        const p2 = polarToCartesian(cx, cy, r, endAngle);
+        const largeArc = slice > Math.PI ? 1 : 0;
+        const d = [
+          `M ${cx} ${cy}`,
+          `L ${p1.x} ${p1.y}`,
+          `A ${r} ${r} 0 ${largeArc} 1 ${p2.x} ${p2.y}`,
+          "Z",
+        ].join(" ");
+
+        const path = document.createElementNS(ns, "path");
+        path.setAttribute("d", d);
+        path.setAttribute("fill", theme.bg);
+        path.setAttribute("stroke", "#ffffff");
+        path.setAttribute("stroke-width", "1.6");
+        svg.appendChild(path);
+      }
+
+      if (slice >= 0.55 || sorted.length <= 3) {
+        const mid = startAngle + slice / 2;
+        const badgePos = polarToCartesian(cx, cy, r * 0.68, mid);
+        const badgeR = slice < 0.75 ? 7.5 : 9.5;
+
+        const badge = document.createElementNS(ns, "circle");
+        badge.setAttribute("cx", String(badgePos.x));
+        badge.setAttribute("cy", String(badgePos.y));
+        badge.setAttribute("r", String(badgeR));
+        badge.setAttribute("fill", theme.bg);
+        badge.setAttribute("stroke", theme.ring);
+        badge.setAttribute("stroke-width", "1.4");
+        svg.appendChild(badge);
+
+        const label = document.createElementNS(ns, "text");
+        label.setAttribute("x", String(badgePos.x));
+        label.setAttribute("y", String(badgePos.y + 0.5));
+        label.setAttribute("text-anchor", "middle");
+        label.setAttribute("dominant-baseline", "central");
+        label.setAttribute("fill", theme.fg);
+        label.setAttribute("font-size", theme.label.length > 3 ? "5.5" : "7");
+        label.setAttribute("font-weight", "800");
+        label.textContent = theme.label;
+        svg.appendChild(label);
+      }
+
+      startAngle = endAngle;
     }
 
-    if (slice >= 0.55 || sorted.length <= 3) {
-      const mid = startAngle + slice / 2;
-      const badgePos = polarToCartesian(cx, cy, r * 0.68, mid);
-      const badgeR = slice < 0.75 ? 7.5 : 9.5;
+    const centerR = size * 0.24;
+    const centerCircle = document.createElementNS(ns, "circle");
+    centerCircle.setAttribute("cx", String(cx));
+    centerCircle.setAttribute("cy", String(cy));
+    centerCircle.setAttribute("r", String(centerR));
+    centerCircle.setAttribute("fill", "#0f172a");
+    centerCircle.setAttribute("stroke", "#ffffff");
+    centerCircle.setAttribute("stroke-width", "2");
+    svg.appendChild(centerCircle);
 
-      const badge = document.createElementNS(ns, "circle");
-      badge.setAttribute("cx", String(badgePos.x));
-      badge.setAttribute("cy", String(badgePos.y));
-      badge.setAttribute("r", String(badgeR));
-      badge.setAttribute("fill", theme.bg);
-      badge.setAttribute("stroke", theme.ring);
-      badge.setAttribute("stroke-width", "1.4");
-      svg.appendChild(badge);
-
-      const label = document.createElementNS(ns, "text");
-      label.setAttribute("x", String(badgePos.x));
-      label.setAttribute("y", String(badgePos.y + 0.5));
-      label.setAttribute("text-anchor", "middle");
-      label.setAttribute("dominant-baseline", "central");
-      label.setAttribute("fill", theme.fg);
-      label.setAttribute("font-size", theme.label.length > 3 ? "5.5" : "7");
-      label.setAttribute("font-weight", "800");
-      label.textContent = theme.label;
-      svg.appendChild(label);
-    }
-
-    startAngle = endAngle;
+    const countText = document.createElementNS(ns, "text");
+    countText.setAttribute("x", String(cx));
+    countText.setAttribute("y", String(cy + 0.5));
+    countText.setAttribute("text-anchor", "middle");
+    countText.setAttribute("dominant-baseline", "central");
+    countText.setAttribute("fill", "#ffffff");
+    countText.setAttribute("font-size", total >= 100 ? "10" : "12");
+    countText.setAttribute("font-weight", "800");
+    countText.textContent = total >= 1000 ? `${Math.round(total / 1000)}k` : String(total);
+    svg.appendChild(countText);
   }
-
-  const centerR = size * 0.24;
-  const centerCircle = document.createElementNS(ns, "circle");
-  centerCircle.setAttribute("cx", String(cx));
-  centerCircle.setAttribute("cy", String(cy));
-  centerCircle.setAttribute("r", String(centerR));
-  centerCircle.setAttribute("fill", "#0f172a");
-  centerCircle.setAttribute("stroke", "#ffffff");
-  centerCircle.setAttribute("stroke-width", "2");
-  svg.appendChild(centerCircle);
-
-  const countText = document.createElementNS(ns, "text");
-  countText.setAttribute("x", String(cx));
-  countText.setAttribute("y", String(cy + 0.5));
-  countText.setAttribute("text-anchor", "middle");
-  countText.setAttribute("dominant-baseline", "central");
-  countText.setAttribute("fill", "#ffffff");
-  countText.setAttribute("font-size", total >= 100 ? "10" : "12");
-  countText.setAttribute("font-weight", "800");
-  countText.textContent = total >= 1000 ? `${Math.round(total / 1000)}k` : String(total);
-  svg.appendChild(countText);
 
   const wrapper = document.createElement("div");
   wrapper.style.width = `${size}px`;
@@ -470,13 +394,19 @@ function createClusterPieElement(
 }
 
 class PopupErrorBoundary extends React.Component<
-  { children: React.ReactNode },
+  { children: React.ReactNode; resetKey?: string },
   { error: Error | null }
 > {
   state = { error: null as Error | null };
 
   static getDerivedStateFromError(error: Error) {
     return { error };
+  }
+
+  componentDidUpdate(prevProps: { resetKey?: string }) {
+    if (prevProps.resetKey !== this.props.resetKey && this.state.error) {
+      this.setState({ error: null });
+    }
   }
 
   componentDidCatch(error: Error) {
@@ -521,7 +451,7 @@ function haversineKm(lat1: number, lng1: number, lat2: number, lng2: number): nu
 }
 
 function toGeoJson(
-  stations: Station[]
+  stations: StationMapStation[]
 ): GeoJSON.FeatureCollection<GeoJSON.Point, Record<string, unknown>> {
   return {
     type: "FeatureCollection",
@@ -529,6 +459,7 @@ function toGeoJson(
       .filter((s) => Number.isFinite(s.lat) && Number.isFinite(s.lng))
       .map((s) => {
         const brandKey = resolveBrandKey(s.brand, s.name);
+        const hub = isHubStation(s);
         return {
           type: "Feature",
           geometry: {
@@ -543,6 +474,7 @@ function toGeoJson(
             lat: s.lat,
             lng: s.lng,
             brandKey,
+            isHub: hub,
             iconId: getStationIconId(s),
           },
         };
@@ -628,11 +560,11 @@ export default function StationMap({
   const internalRef = useRef<{
     loaded: boolean;
     clusterMarkers: Map<string, LibreMarker>;
-    stations: Station[];
-    onSelectStation?: (station: Station) => void;
+    stations: StationMapStation[];
+    onSelectStation?: (station: StationMapStation) => void;
     onViewportChange?: (viewport: MapViewport) => void;
     userLocation: [number, number] | null;
-    stationById: Map<string, Station>;
+    stationById: Map<string, StationMapStation>;
     lastPropCenter: [number, number];
     lastPropZoom: number;
   }>({
@@ -642,13 +574,13 @@ export default function StationMap({
     onSelectStation,
     onViewportChange,
     userLocation: isValidCoords(userLocation) ? userLocation : null,
-    stationById: new Map<string, Station>(),
+    stationById: new Map<string, StationMapStation>(),
     lastPropCenter: center,
     lastPropZoom: zoom,
   });
 
   const stationById = useMemo(() => {
-    const lookup = new Map<string, Station>();
+    const lookup = new Map<string, StationMapStation>();
     for (const s of stations) lookup.set(String(s.id), s);
     return lookup;
   }, [stations]);
@@ -704,15 +636,19 @@ export default function StationMap({
       const props = feat.properties || {};
       const clusterId = Number(props.cluster_id);
       const total = Number(props.point_count || 0);
+      const hubCount = Number(props.hub_count || 0);
       if (!Number.isFinite(clusterId) || total <= 0) continue;
 
+      const isHubCluster = hubCount > 0 && hubCount === total;
       const counts: Array<{ key: string; count: number }> = [];
       for (const key of BRAND_KEYS) {
         const c = Number(props[`cnt_${key}`] || 0);
         if (c > 0) counts.push({ key, count: c });
       }
 
-      const sig = `${clusterId}:${total}:${counts.map((x) => `${x.key}:${x.count}`).join(",")}`;
+      const sig = `${clusterId}:${total}:${isHubCluster ? "hub" : "stn"}:${counts
+        .map((x) => `${x.key}:${x.count}`)
+        .join(",")}`;
       const keyId = String(clusterId);
       nextKeys.add(keyId);
 
@@ -723,7 +659,7 @@ export default function StationMap({
       }
       existing?.remove();
 
-      const el = createClusterPieElement(counts, total);
+      const el = createClusterPieElement(counts, total, isHubCluster);
       el.dataset.sig = sig;
       el.addEventListener("click", (ev) => {
         ev.stopPropagation();
@@ -799,13 +735,14 @@ export default function StationMap({
     }
   };
 
-  const openStationPopup = (station: Station) => {
+  const openStationPopup = (station: StationMapStation) => {
     const map = mapRef.current;
     if (!map) return;
 
     unmountPopupRoot();
     popupRef.current?.remove();
 
+    const origin = internalRef.current.userLocation;
     const mountNode = document.createElement("div");
     mountNode.style.minWidth = "220px";
     mountNode.style.padding = "4px 2px";
@@ -815,8 +752,12 @@ export default function StationMap({
     flushSync(() => {
       root.render(
         <QueryClientProvider client={queryClient}>
-          <PopupErrorBoundary>
-            <StationPopup station={station} />
+          <PopupErrorBoundary resetKey={String(station.id)}>
+            <StationPopup
+              station={station}
+              originLat={origin ? origin[1] : null}
+              originLng={origin ? origin[0] : null}
+            />
           </PopupErrorBoundary>
         </QueryClientProvider>
       );
@@ -903,7 +844,7 @@ export default function StationMap({
       const zoomNow = map.getZoom();
       const rawRadius = Math.round(haversineKm(c.lat, c.lng, ne.lat, ne.lng));
       const radiusKm =
-        zoomNow <= 5.5
+        zoomNow <= NATIONAL_ZOOM_THRESHOLD
           ? 2800
           : Math.min(2800, Math.max(10, rawRadius));
 
@@ -953,6 +894,8 @@ export default function StationMap({
               "interpolate",
               ["linear"],
               ["zoom"],
+              4,
+              0.55,
               9,
               0.72,
               12,
@@ -1028,6 +971,8 @@ export default function StationMap({
         .then((spec: StyleSpecification | null) => {
           if (cancelled || !spec || styleSanitized) return;
           styleSanitized = true;
+          clearClusterMarkers();
+          internalRef.current.loaded = false;
           map.setStyle(sanitizeStyleSpec(spec));
         })
         .catch(() => {

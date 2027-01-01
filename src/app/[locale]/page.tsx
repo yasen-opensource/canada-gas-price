@@ -15,7 +15,7 @@ const DEFAULT_CENTER: [number, number] = [45.5017, -73.5673];
 const DEFAULT_ZOOM = 12;
 const DEFAULT_RADIUS_KM = 15;
 const NATIONAL_RADIUS_THRESHOLD_KM = 1000;
-const NATIONAL_ZOOM_THRESHOLD = 5.5;
+const NATIONAL_ZOOM_THRESHOLD = 4.8;
 
 type PriceMap = {
   regular?: number | null;
@@ -29,19 +29,20 @@ type StationWithRef = Station & {
   referencePrices?: PriceMap;
   priceAsOf?: string;
   source?: string;
+  isHub?: boolean;
 };
 
 const FALLBACK_CANADA_HUBS: StationWithRef[] = [
-  { id: "hub-bc-van", brand: "Chevron", name: "Vancouver", address: "Vancouver, BC", lat: 49.2827, lng: -123.1207, prices: {}, source: "canada-city-hubs" },
-  { id: "hub-ab-cal", brand: "Petro-Canada", name: "Calgary", address: "Calgary, AB", lat: 51.0447, lng: -114.0719, prices: {}, source: "canada-city-hubs" },
-  { id: "hub-ab-edm", brand: "Esso", name: "Edmonton", address: "Edmonton, AB", lat: 53.5461, lng: -113.4938, prices: {}, source: "canada-city-hubs" },
-  { id: "hub-sk-reg", brand: "Costco", name: "Regina", address: "Regina, SK", lat: 50.4452, lng: -104.6189, prices: {}, source: "canada-city-hubs" },
-  { id: "hub-mb-wpg", brand: "Shell", name: "Winnipeg", address: "Winnipeg, MB", lat: 49.8951, lng: -97.1384, prices: {}, source: "canada-city-hubs" },
-  { id: "hub-on-tor", brand: "Esso", name: "Toronto", address: "Toronto, ON", lat: 43.6532, lng: -79.3832, prices: {}, source: "canada-city-hubs" },
-  { id: "hub-on-ott", brand: "Petro-Canada", name: "Ottawa", address: "Ottawa, ON", lat: 45.4215, lng: -75.6972, prices: {}, source: "canada-city-hubs" },
-  { id: "hub-qc-mtl", brand: "Petro-Canada", name: "Montreal", address: "Montreal, QC", lat: 45.5017, lng: -73.5673, prices: {}, source: "canada-city-hubs" },
-  { id: "hub-qc-que", brand: "Shell", name: "Quebec City", address: "Quebec City, QC", lat: 46.8139, lng: -71.208, prices: {}, source: "canada-city-hubs" },
-  { id: "hub-ns-hfx", brand: "Esso", name: "Halifax", address: "Halifax, NS", lat: 44.6488, lng: -63.5752, prices: {}, source: "canada-city-hubs" },
+  { id: "hub-bc-vancouver-chevron", brand: "Chevron", name: "Chevron Vancouver", address: "Vancouver, BC", lat: 49.2827, lng: -123.1207, prices: {}, source: "canada-city-hubs", isHub: true },
+  { id: "hub-ab-calgary-pc", brand: "Petro-Canada", name: "Petro-Canada Calgary", address: "Calgary, AB", lat: 51.0447, lng: -114.0719, prices: {}, source: "canada-city-hubs", isHub: true },
+  { id: "hub-ab-edmonton-esso", brand: "Esso", name: "Esso Edmonton", address: "Edmonton, AB", lat: 53.5461, lng: -113.4938, prices: {}, source: "canada-city-hubs", isHub: true },
+  { id: "hub-sk-regina-costco", brand: "Costco", name: "Costco Gas Regina", address: "Regina, SK", lat: 50.4452, lng: -104.6189, prices: {}, source: "canada-city-hubs", isHub: true },
+  { id: "hub-mb-winnipeg-shell", brand: "Shell", name: "Shell Winnipeg", address: "Winnipeg, MB", lat: 49.8951, lng: -97.1384, prices: {}, source: "canada-city-hubs", isHub: true },
+  { id: "hub-on-toronto-esso", brand: "Esso", name: "Esso Toronto", address: "Toronto, ON", lat: 43.6532, lng: -79.3832, prices: {}, source: "canada-city-hubs", isHub: true },
+  { id: "hub-on-ottawa-pc", brand: "Petro-Canada", name: "Petro-Canada Ottawa", address: "Ottawa, ON", lat: 45.4215, lng: -75.6972, prices: {}, source: "canada-city-hubs", isHub: true },
+  { id: "hub-qc-montreal-pc", brand: "Petro-Canada", name: "Petro-Canada Montreal", address: "Montreal, QC", lat: 45.5017, lng: -73.5673, prices: {}, source: "canada-city-hubs", isHub: true },
+  { id: "hub-qc-quebec-shell", brand: "Shell", name: "Shell Quebec City", address: "Quebec City, QC", lat: 46.8139, lng: -71.208, prices: {}, source: "canada-city-hubs", isHub: true },
+  { id: "hub-ns-halifax-esso", brand: "Esso", name: "Esso Halifax", address: "Halifax, NS", lat: 44.6488, lng: -63.5752, prices: {}, source: "canada-city-hubs", isHub: true },
 ];
 
 const StationMap = dynamic(() => import("@/components/StationMap"), {
@@ -52,6 +53,14 @@ const StationMap = dynamic(() => import("@/components/StationMap"), {
     </div>
   ),
 });
+
+function isHubStation(s: StationWithRef): boolean {
+  return (
+    Boolean(s.isHub) ||
+    String(s.id).startsWith("hub-") ||
+    s.source === "canada-city-hubs"
+  );
+}
 
 function readStoredStations(): StationWithRef[] {
   if (typeof window === "undefined") return [];
@@ -102,24 +111,32 @@ function extractPriceValue(val: unknown): number | undefined {
 function normalizeStations(rawList: unknown): StationWithRef[] {
   const list = Array.isArray(rawList) ? rawList : [];
   return list
-    .map((s: any) => ({
-      id: String(s.id || `${s.lat}-${s.lng}`),
-      brand: s.brand || s.name || "Station",
-      name: s.name || s.brand || "Station",
-      address: s.address || "",
-      lat: Number(s.lat ?? s.latitude),
-      lng: Number(s.lng ?? s.longitude),
-      prices: {
-        regular: extractPriceValue(s.prices?.regular),
-        midgrade: extractPriceValue(s.prices?.midgrade),
-        premium: extractPriceValue(s.prices?.premium),
-        diesel: extractPriceValue(s.prices?.diesel),
-      },
-      referencePrices: s.referencePrices,
-      priceAsOf: s.priceAsOf,
-      postedAt: s.postedAt,
-      source: s.source,
-    }))
+    .map((s: any) => {
+      const id = String(s.id || `${s.lat}-${s.lng}`);
+      const source = s.source;
+      return {
+        id,
+        brand: s.brand || s.name || "Station",
+        name: s.name || s.brand || "Station",
+        address: s.address || "",
+        lat: Number(s.lat ?? s.latitude),
+        lng: Number(s.lng ?? s.longitude),
+        prices: {
+          regular: extractPriceValue(s.prices?.regular),
+          midgrade: extractPriceValue(s.prices?.midgrade),
+          premium: extractPriceValue(s.prices?.premium),
+          diesel: extractPriceValue(s.prices?.diesel),
+        },
+        referencePrices: s.referencePrices,
+        priceAsOf: s.priceAsOf,
+        postedAt: s.postedAt,
+        source,
+        isHub:
+          Boolean(s.isHub) ||
+          id.startsWith("hub-") ||
+          source === "canada-city-hubs",
+      };
+    })
     .filter((s) => Number.isFinite(s.lat) && Number.isFinite(s.lng));
 }
 
@@ -216,15 +233,17 @@ export default function HomePage() {
   }, [data]);
 
   const visibleStations = useMemo(() => {
-    if (zoom <= 5.5) {
-      const hubs = stations.filter(
-        (s) =>
-          String(s.id).startsWith("hub-") || s.source === "canada-city-hubs"
-      );
+    if (zoom <= NATIONAL_ZOOM_THRESHOLD) {
+      const hubs = stations.filter(isHubStation);
       return hubs.length > 0 ? hubs : FALLBACK_CANADA_HUBS;
     }
-    return stations;
+    return stations.filter((s) => !isHubStation(s));
   }, [zoom, stations]);
+
+  const nearbyStations = useMemo(
+    () => visibleStations.filter((s) => !isHubStation(s)),
+    [visibleStations]
+  );
 
   const handleViewportChange = useCallback((vp: MapViewport) => {
     const nextCenter: [number, number] = [vp.center[1], vp.center[0]]; // [lat, lng]
@@ -295,6 +314,16 @@ export default function HomePage() {
     <div className="space-y-4">
       <SearchBar onSearch={handleSearch} onUseLocation={handleUseLocation} />
 
+      {zoom <= NATIONAL_ZOOM_THRESHOLD && (
+        <div className="flex items-center justify-between rounded-lg border border-amber-200 bg-amber-50 px-3 py-1.5 text-xs text-amber-900">
+          <span>
+            National overview: regional reference hubs only (not live station
+            counts).
+          </span>
+          <span className="font-medium">Zoom in for stations</span>
+        </div>
+      )}
+
       {isLoading && visibleStations.length === 0 && (
         <p className="text-sm text-gray-500">{t("loading")}</p>
       )}
@@ -315,27 +344,33 @@ export default function HomePage() {
 
       <div className="md:hidden space-y-2">
         <h2 className="font-semibold">{t("nearby")}</h2>
-        {visibleStations.slice(0, 8).map((s) => (
-          <button
-            key={s.id}
-            type="button"
-            onClick={() => {
-              setCenter([s.lat, s.lng]);
-              setZoom(DEFAULT_ZOOM);
-              setRadiusKm(DEFAULT_RADIUS_KM);
-              setSelectedStationId(String(s.id));
-            }}
-            className="w-full text-left bg-white p-3 rounded-lg shadow-sm border"
-          >
-            <div className="font-medium">{s.brand}</div>
-            <div className="text-sm text-gray-600">{s.address}</div>
-            <div className="text-blue-600 font-bold">
-              {s.prices?.regular
-                ? `${Number(s.prices.regular).toFixed(1)}¢`
-                : "—"}
-            </div>
-          </button>
-        ))}
+        {nearbyStations.length === 0 ? (
+          <p className="text-sm text-gray-500">
+            Zoom in to load nearby stations.
+          </p>
+        ) : (
+          nearbyStations.slice(0, 8).map((s) => (
+            <button
+              key={s.id}
+              type="button"
+              onClick={() => {
+                setCenter([s.lat, s.lng]);
+                setZoom(DEFAULT_ZOOM);
+                setRadiusKm(DEFAULT_RADIUS_KM);
+                setSelectedStationId(String(s.id));
+              }}
+              className="w-full text-left bg-white p-3 rounded-lg shadow-sm border"
+            >
+              <div className="font-medium">{s.brand}</div>
+              <div className="text-sm text-gray-600">{s.address}</div>
+              <div className="text-blue-600 font-bold">
+                {s.prices?.regular
+                  ? `${Number(s.prices.regular).toFixed(1)}¢`
+                  : "—"}
+              </div>
+            </button>
+          ))
+        )}
       </div>
     </div>
   );
