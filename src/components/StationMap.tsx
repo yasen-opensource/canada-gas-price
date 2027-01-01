@@ -4,7 +4,6 @@ import React, { useEffect, useMemo, useRef } from "react";
 import * as maplibregl from "maplibre-gl";
 import type {
   GeoJSONSource,
-  LayerSpecification,
   Map as LibreMap,
   Popup as LibrePopup,
   StyleSpecification,
@@ -14,7 +13,11 @@ import { QueryClientProvider, useQueryClient } from "@tanstack/react-query";
 import { createRoot, type Root } from "react-dom/client";
 import { flushSync } from "react-dom";
 import StationPopup from "@/components/StationPopup";
-import { resolveMapStyle, stripPoliticalLayers } from "@/lib/maplibre-style";
+import {
+  resolveMapStyle,
+  sanitizeStyleSpec,
+  stripPoliticalLayers,
+} from "@/lib/maplibre-style";
 import type { Station } from "@/lib/types";
 
 export type StationMapProps = {
@@ -23,12 +26,12 @@ export type StationMapProps = {
   zoom?: number;
   selectedStationId?: string | null;
   onSelectStation?: (station: Station) => void;
+  userLocation?: [number, number] | null; // [lng, lat]
   className?: string;
 };
 
 const DEFAULT_CENTER: [number, number] = [-73.5673, 45.5017]; // Montreal [lng, lat]
 const WORKER_URL = "/maplibre-gl-worker.mjs";
-const SAFE_FONT_STACK = ["Noto Sans Regular"];
 
 class PopupErrorBoundary extends React.Component<
   { children: React.ReactNode },
@@ -50,64 +53,6 @@ class PopupErrorBoundary extends React.Component<
     }
     return this.props.children;
   }
-}
-
-function hasNullComparison(filter: unknown): boolean {
-  if (!Array.isArray(filter)) return false;
-  const [op, a, b] = filter;
-  if (
-    typeof op === "string" &&
-    ["==", "!=", "<", "<=", ">", ">="].includes(op) &&
-    (a === null || b === null)
-  ) {
-    return true;
-  }
-  return filter.some((item) => hasNullComparison(item));
-}
-
-function sanitizeStyleSpec(spec: StyleSpecification): StyleSpecification {
-  const glyphs =
-    typeof spec.glyphs === "string"
-      ? spec.glyphs.replace(
-          /Open Sans Regular,Arial Unicode MS Regular/gi,
-          "Noto Sans Regular"
-        )
-      : spec.glyphs;
-
-  const layers: LayerSpecification[] = (spec.layers ?? [])
-    .filter((layer) => {
-      const id = layer.id.toLowerCase();
-      if (id.includes("shield") && hasNullComparison(layer.filter)) {
-        return false;
-      }
-      return true;
-    })
-    .map((layer) => {
-      if (layer.type === "symbol" && layer.layout) {
-        const currentFont = layer.layout["text-font"];
-        const needsFontFix =
-          Array.isArray(currentFont) &&
-          currentFont.some((f) =>
-            String(f).toLowerCase().includes("arial unicode ms")
-          );
-        if (needsFontFix) {
-          return {
-            ...layer,
-            layout: {
-              ...layer.layout,
-              "text-font": SAFE_FONT_STACK,
-            },
-          } as LayerSpecification;
-        }
-      }
-      return layer;
-    });
-
-  return {
-    ...spec,
-    glyphs,
-    layers,
-  };
 }
 
 function toGeoJson(
@@ -135,12 +80,68 @@ function toGeoJson(
   };
 }
 
+function syncUserLocationLayer(
+  map: LibreMap,
+  coords: [number, number] | null
+) {
+  const valid =
+    Array.isArray(coords) &&
+    coords.length === 2 &&
+    Number.isFinite(coords[0]) &&
+    Number.isFinite(coords[1]);
+
+  const data: GeoJSON.FeatureCollection<GeoJSON.Point> = {
+    type: "FeatureCollection",
+    features: valid
+      ? [
+          {
+            type: "Feature",
+            geometry: { type: "Point", coordinates: coords },
+            properties: {},
+          },
+        ]
+      : [],
+  };
+
+  const existing = map.getSource("user-location") as GeoJSONSource | undefined;
+  if (existing) {
+    existing.setData(data);
+    return;
+  }
+
+  map.addSource("user-location", { type: "geojson", data });
+
+  map.addLayer({
+    id: "user-location-halo",
+    type: "circle",
+    source: "user-location",
+    paint: {
+      "circle-radius": 16,
+      "circle-color": "#2563eb",
+      "circle-opacity": 0.2,
+    },
+  });
+
+  map.addLayer({
+    id: "user-location-dot",
+    type: "circle",
+    source: "user-location",
+    paint: {
+      "circle-radius": 7,
+      "circle-color": "#2563eb",
+      "circle-stroke-width": 2.5,
+      "circle-stroke-color": "#ffffff",
+    },
+  });
+}
+
 export default function StationMap({
   stations,
   center = DEFAULT_CENTER,
   zoom = 11,
   selectedStationId,
   onSelectStation,
+  userLocation = null,
   className = "h-[520px] w-full rounded-xl overflow-hidden",
 }: StationMapProps) {
   const queryClient = useQueryClient();
@@ -152,6 +153,7 @@ export default function StationMap({
 
   const stationsRef = useRef<Station[]>(stations);
   const onSelectStationRef = useRef(onSelectStation);
+  const userLocationRef = useRef<[number, number] | null>(userLocation);
 
   const stationById = useMemo(() => {
     const map = new Map<string, Station>();
@@ -169,6 +171,13 @@ export default function StationMap({
   useEffect(() => {
     onSelectStationRef.current = onSelectStation;
   }, [onSelectStation]);
+
+  useEffect(() => {
+    userLocationRef.current = userLocation ?? null;
+    const map = mapRef.current;
+    if (!map || !loadedRef.current) return;
+    syncUserLocationLayer(map, userLocationRef.current);
+  }, [userLocation]);
 
   const unmountPopupRoot = () => {
     const root = popupRootRef.current;
@@ -241,13 +250,27 @@ export default function StationMap({
       new maplibregl.NavigationControl({ showCompass: true }),
       "top-left"
     );
-    map.addControl(
-      new maplibregl.GeolocateControl({
-        positionOptions: { enableHighAccuracy: true },
-        trackUserLocation: false,
-      }),
-      "top-left"
-    );
+
+    const geolocate = new maplibregl.GeolocateControl({
+      positionOptions: { enableHighAccuracy: true },
+      trackUserLocation: true,
+      showUserLocation: true,
+      showAccuracyCircle: true,
+    });
+
+    geolocate.on("geolocate", (e) => {
+      const coords: [number, number] = [e.coords.longitude, e.coords.latitude];
+      userLocationRef.current = coords;
+      if (loadedRef.current) {
+        syncUserLocationLayer(map, coords);
+      }
+    });
+
+    geolocate.on("error", (e) => {
+      console.warn("Geolocation failed:", e.message);
+    });
+
+    map.addControl(geolocate, "top-left");
 
     const syncLayers = () => {
       stripPoliticalLayers(map);
@@ -364,6 +387,7 @@ export default function StationMap({
       loadedRef.current = true;
       const source = map.getSource("stations") as GeoJSONSource | undefined;
       source?.setData(toGeoJson(stationsRef.current));
+      syncUserLocationLayer(map, userLocationRef.current);
     };
 
     let cancelled = false;
@@ -383,6 +407,7 @@ export default function StationMap({
     }
 
     map.on("load", syncLayers);
+    map.on("style.load", syncLayers);
     map.on("styledata", () => {
       if (loadedRef.current) stripPoliticalLayers(map);
     });
