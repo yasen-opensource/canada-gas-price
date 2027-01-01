@@ -140,20 +140,24 @@ export default function HomePage() {
     setHydrated(true);
   }, []);
 
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError } = useQuery({
     queryKey: [
       "stations",
       center[0].toFixed(2),
       center[1].toFixed(2),
-      Math.round(radiusKm / 5) * 5,
+      Math.min(80, Math.max(10, Math.round(radiusKm / 5) * 5)),
     ],
     enabled: hydrated,
     staleTime: 10 * 60 * 1000,
+    retry: 1,
     queryFn: async () => {
+      const safeRadius = Math.min(80, Math.max(10, radiusKm));
       const res = await fetch(
-        `/api/stations?lat=${center[0]}&lng=${center[1]}&radius=${radiusKm}`
+        `/api/stations?lat=${center[0]}&lng=${center[1]}&radius=${safeRadius}`
       );
-      if (!res.ok) throw new Error("Failed to fetch stations");
+      if (!res.ok) {
+        throw new Error(`Stations API ${res.status}`);
+      }
       return res.json();
     },
   });

@@ -1,0 +1,182 @@
+[
+  {
+    "id": "hub-qc-montreal-pc",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada Montreal",
+    "address": "Montreal, QC",
+    "lat": 45.5017,
+    "lng": -73.5673,
+    "region": "QC"
+  },
+  {
+    "id": "hub-qc-quebec-shell",
+    "brand": "Shell",
+    "name": "Shell Quebec City",
+    "address": "Quebec City, QC",
+    "lat": 46.8139,
+    "lng": -71.208,
+    "region": "QC"
+  },
+  {
+    "id": "hub-qc-gatineau-esso",
+    "brand": "Esso",
+    "name": "Esso Gatineau",
+    "address": "Gatineau, QC",
+    "lat": 45.4765,
+    "lng": -75.7013,
+    "region": "QC"
+  },
+  {
+    "id": "hub-on-ottawa-pc",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada Ottawa",
+    "address": "Ottawa, ON",
+    "lat": 45.4215,
+    "lng": -75.6972,
+    "region": "ON"
+  },
+  {
+    "id": "hub-on-toronto-esso",
+    "brand": "Esso",
+    "name": "Esso Toronto",
+    "address": "Toronto, ON",
+    "lat": 43.6532,
+    "lng": -79.3832,
+    "region": "ON"
+  },
+  {
+    "id": "hub-on-kingston-shell",
+    "brand": "Shell",
+    "name": "Shell Kingston",
+    "address": "Kingston, ON",
+    "lat": 44.2312,
+    "lng": -76.486,
+    "region": "ON"
+  },
+  {
+    "id": "hub-on-london-ct",
+    "brand": "Canadian Tire",
+    "name": "Canadian Tire Gas+ London",
+    "address": "London, ON",
+    "lat": 42.9849,
+    "lng": -81.2453,
+    "region": "ON"
+  },
+  {
+    "id": "hub-on-sudbury-pc",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada Sudbury",
+    "address": "Sudbury, ON",
+    "lat": 46.4917,
+    "lng": -80.993,
+    "region": "ON"
+  },
+  {
+    "id": "hub-on-thunderbay-esso",
+    "brand": "Esso",
+    "name": "Esso Thunder Bay",
+    "address": "Thunder Bay, ON",
+    "lat": 48.3809,
+    "lng": -89.2477,
+    "region": "ON"
+  },
+  {
+    "id": "hub-mb-winnipeg-shell",
+    "brand": "Shell",
+    "name": "Shell Winnipeg",
+    "address": "Winnipeg, MB",
+    "lat": 49.8951,
+    "lng": -97.1384,
+    "region": "ON"
+  },
+  {
+    "id": "hub-sk-saskatoon-husky",
+    "brand": "Husky",
+    "name": "Husky Saskatoon",
+    "address": "Saskatoon, SK",
+    "lat": 52.1332,
+    "lng": -106.67,
+    "region": "AB"
+  },
+  {
+    "id": "hub-sk-regina-costco",
+    "brand": "Costco",
+    "name": "Costco Gas Regina",
+    "address": "Regina, SK",
+    "lat": 50.4452,
+    "lng": -104.6189,
+    "region": "AB"
+  },
+  {
+    "id": "hub-ab-calgary-pc",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada Calgary",
+    "address": "Calgary, AB",
+    "lat": 51.0447,
+    "lng": -114.0719,
+    "region": "AB"
+  },
+  {
+    "id": "hub-ab-edmonton-esso",
+    "brand": "Esso",
+    "name": "Esso Edmonton",
+    "address": "Edmonton, AB",
+    "lat": 53.5461,
+    "lng": -113.4938,
+    "region": "AB"
+  },
+  {
+    "id": "hub-bc-vancouver-chevron",
+    "brand": "Chevron",
+    "name": "Chevron Vancouver",
+    "address": "Vancouver, BC",
+    "lat": 49.2827,
+    "lng": -123.1207,
+    "region": "BC"
+  },
+  {
+    "id": "hub-bc-victoria-shell",
+    "brand": "Shell",
+    "name": "Shell Victoria",
+    "address": "Victoria, BC",
+    "lat": 48.4284,
+    "lng": -123.3656,
+    "region": "BC"
+  },
+  {
+    "id": "hub-bc-kelowna-pc",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada Kelowna",
+    "address": "Kelowna, BC",
+    "lat": 49.888,
+    "lng": -119.496,
+    "region": "BC"
+  },
+  {
+    "id": "hub-nb-moncton-irving",
+    "brand": "Irving",
+    "name": "Irving Moncton",
+    "address": "Moncton, NB",
+    "lat": 46.0878,
+    "lng": -64.7782,
+    "region": "QC"
+  },
+  {
+    "id": "hub-ns-halifax-esso",
+    "brand": "Esso",
+    "name": "Esso Halifax",
+    "address": "Halifax, NS",
+    "lat": 44.6488,
+    "lng": -63.5752,
+    "region": "QC"
+  },
+  {
+    "id": "hub-nl-stjohns-pc",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada St. John's",
+    "address": "St. John's, NL",
+    "lat": 47.5615,
+    "lng": -52.7126,
+    "region": "QC"
+  }
+]
