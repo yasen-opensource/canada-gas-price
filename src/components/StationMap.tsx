@@ -22,12 +22,19 @@ import {
 } from "@/lib/maplibre-style";
 import type { Station } from "@/lib/types";
 
+export type MapViewport = {
+  center: [number, number]; // [lng, lat]
+  zoom: number;
+  radiusKm: number;
+};
+
 export type StationMapProps = {
   stations: Station[];
   center?: [number, number]; // [lng, lat]
   zoom?: number;
   selectedStationId?: string | null;
   onSelectStation?: (station: Station) => void;
+  onViewportChange?: (viewport: MapViewport) => void;
   userLocation?: [number, number] | null; // [lng, lat]
   locateRequestKey?: number;
   className?: string;
@@ -317,9 +324,16 @@ function ensureDynamicBrandIcon(map: LibreMap, iconId: string): void {
   map.addImage(iconId, createCircularBrandImage(theme), { pixelRatio: 2 });
 }
 
-function registerAllBrandIcons(map: LibreMap) {
+function registerAllBrandIcons(map: LibreMap, stations: Station[]) {
   for (const key of BRAND_KEYS) {
     ensureBrandIcon(map, key);
+  }
+  // 预先注册当前所有动态品牌图标，避免 styleimagemissing 控制台警告
+  for (const s of stations) {
+    const iconId = getStationIconId(s);
+    if (iconId.startsWith("brand-dyn-")) {
+      ensureDynamicBrandIcon(map, iconId);
+    }
   }
 }
 
@@ -492,6 +506,20 @@ function isValidCoords(
   );
 }
 
+function haversineKm(lat1: number, lng1: number, lat2: number, lng2: number): number {
+  const toRad = (d: number) => (d * Math.PI) / 180;
+  const R = 6371;
+  const dLat = toRad(lat2 - lat1);
+  const dLng = toRad(lng2 - lng1);
+  const a =
+    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+    Math.cos(toRad(lat1)) *
+      Math.cos(toRad(lat2)) *
+      Math.sin(dLng / 2) *
+      Math.sin(dLng / 2);
+  return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
 function toGeoJson(
   stations: Station[]
 ): GeoJSON.FeatureCollection<GeoJSON.Point, Record<string, unknown>> {
@@ -583,6 +611,7 @@ export default function StationMap({
   zoom = 11,
   selectedStationId,
   onSelectStation,
+  onViewportChange,
   userLocation = null,
   locateRequestKey = 0,
   className = "h-[520px] w-full rounded-xl overflow-hidden",
@@ -594,21 +623,28 @@ export default function StationMap({
   const userMarkerRef = useRef<LibreMarker | null>(null);
   const popupRef = useRef<LibrePopup | null>(null);
   const popupRootRef = useRef<Root | null>(null);
+  const viewportTimerRef = useRef<number | null>(null);
 
   const internalRef = useRef<{
     loaded: boolean;
     clusterMarkers: Map<string, LibreMarker>;
     stations: Station[];
     onSelectStation?: (station: Station) => void;
+    onViewportChange?: (viewport: MapViewport) => void;
     userLocation: [number, number] | null;
     stationById: Map<string, Station>;
+    lastPropCenter: [number, number];
+    lastPropZoom: number;
   }>({
     loaded: false,
     clusterMarkers: new Map<string, LibreMarker>(),
     stations,
     onSelectStation,
+    onViewportChange,
     userLocation: isValidCoords(userLocation) ? userLocation : null,
     stationById: new Map<string, Station>(),
+    lastPropCenter: center,
+    lastPropZoom: zoom,
   });
 
   const stationById = useMemo(() => {
@@ -719,6 +755,10 @@ export default function StationMap({
   useEffect(() => {
     internalRef.current.onSelectStation = onSelectStation;
   }, [onSelectStation]);
+
+  useEffect(() => {
+    internalRef.current.onViewportChange = onViewportChange;
+  }, [onViewportChange]);
 
   useEffect(() => {
     const next = isValidCoords(userLocation) ? userLocation : null;
@@ -854,9 +894,25 @@ export default function StationMap({
       }
     };
 
+    const emitViewport = () => {
+      if (!internalRef.current.onViewportChange) return;
+      const c = map.getCenter();
+      const b = map.getBounds();
+      const ne = b.getNorthEast();
+      const radiusKm = Math.min(
+        250,
+        Math.max(10, Math.round(haversineKm(c.lat, c.lng, ne.lat, ne.lng)))
+      );
+      internalRef.current.onViewportChange({
+        center: [c.lng, c.lat],
+        zoom: map.getZoom(),
+        radiusKm,
+      });
+    };
+
     const syncLayers = () => {
       stripPoliticalLayers(map);
-      registerAllBrandIcons(map);
+      registerAllBrandIcons(map, internalRef.current.stations);
 
       if (!map.getSource("stations")) {
         const sourceSpec: GeoJSONSourceSpecification = {
@@ -940,7 +996,15 @@ export default function StationMap({
       requestAnimationFrame(() => syncClusterPieMarkers(map));
     };
 
-    const handleViewportSync = () => {
+    const handleMoveEnd = () => {
+      if (!internalRef.current.loaded) return;
+      syncClusterPieMarkers(map);
+
+      if (viewportTimerRef.current) window.clearTimeout(viewportTimerRef.current);
+      viewportTimerRef.current = window.setTimeout(emitViewport, 350);
+    };
+
+    const handleIdle = () => {
       if (internalRef.current.loaded) {
         syncClusterPieMarkers(map);
       }
@@ -953,7 +1017,8 @@ export default function StationMap({
     let cancelled = false;
     let styleSanitized = false;
 
-    if (typeof resolvedStyle === "string") {
+    const sanitizeAfterLoad = () => {
+      if (cancelled || styleSanitized || typeof resolvedStyle !== "string") return;
       fetch(resolvedStyle)
         .then((res) => (res.ok ? res.json() : null))
         .then((spec: StyleSpecification | null) => {
@@ -962,15 +1027,18 @@ export default function StationMap({
           map.setStyle(sanitizeStyleSpec(spec));
         })
         .catch(() => {
-          // Keep initial style URL if fetch fails
+          // keep current style
         });
-    }
+    };
 
     map.on("styleimagemissing", handleStyleImageMissing);
-    map.on("load", syncLayers);
+    map.on("load", () => {
+      syncLayers();
+      sanitizeAfterLoad();
+    });
     map.on("style.load", syncLayers);
-    map.on("moveend", handleViewportSync);
-    map.on("idle", handleViewportSync);
+    map.on("moveend", handleMoveEnd);
+    map.on("idle", handleIdle);
     map.on("styledata", handleStyleData);
 
     mapRef.current = map;
@@ -980,11 +1048,11 @@ export default function StationMap({
 
     return () => {
       cancelled = true;
+      if (viewportTimerRef.current) window.clearTimeout(viewportTimerRef.current);
       map.off("styleimagemissing", handleStyleImageMissing);
-      map.off("load", syncLayers);
       map.off("style.load", syncLayers);
-      map.off("moveend", handleViewportSync);
-      map.off("idle", handleViewportSync);
+      map.off("moveend", handleMoveEnd);
+      map.off("idle", handleIdle);
       map.off("styledata", handleStyleData);
       clearClusterMarkers();
       geolocateRef.current = null;
@@ -1003,6 +1071,7 @@ export default function StationMap({
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !internalRef.current.loaded) return;
+    registerAllBrandIcons(map, stations);
     const source = map.getSource("stations") as GeoJSONSource | undefined;
     source?.setData(toGeoJson(stations));
     requestAnimationFrame(() => syncClusterPieMarkers(map));
@@ -1011,6 +1080,15 @@ export default function StationMap({
   useEffect(() => {
     const map = mapRef.current;
     if (!map) return;
+    const prevCenter = internalRef.current.lastPropCenter;
+    const changedCenter =
+      Math.abs(prevCenter[0] - center[0]) > 1e-4 ||
+      Math.abs(prevCenter[1] - center[1]) > 1e-4;
+    const changedZoom = Math.abs(internalRef.current.lastPropZoom - zoom) > 0.1;
+    if (!changedCenter && !changedZoom) return;
+
+    internalRef.current.lastPropCenter = center;
+    internalRef.current.lastPropZoom = zoom;
     map.easeTo({ center, zoom, duration: 500 });
   }, [center, zoom]);
 

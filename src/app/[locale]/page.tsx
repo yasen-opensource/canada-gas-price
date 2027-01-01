@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback, useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import dynamic from "next/dynamic";
 import SearchBar from "@/components/SearchBar";
+import type { MapViewport } from "@/components/StationMap";
 import type { Station } from "@/lib/types";
 import { useTranslations } from "next-intl";
 
@@ -11,6 +12,8 @@ const STATIONS_STORAGE_KEY = "gas_stations_cache_v1";
 const MAP_VIEW_STORAGE_KEY = "gas_map_view_v1";
 // [lat, lng] in app state; converted to [lng, lat] for MapLibre GL JS
 const DEFAULT_CENTER: [number, number] = [45.5017, -73.5673];
+const DEFAULT_ZOOM = 12;
+const DEFAULT_RADIUS_KM = 15;
 
 type PriceMap = {
   regular?: number | null;
@@ -98,9 +101,21 @@ function normalizeStations(rawList: unknown): StationWithRef[] {
   }));
 }
 
+function mergeStations(
+  prev: StationWithRef[],
+  incoming: StationWithRef[]
+): StationWithRef[] {
+  const byId = new Map<string, StationWithRef>();
+  for (const s of prev) byId.set(String(s.id), s);
+  for (const s of incoming) byId.set(String(s.id), s);
+  return Array.from(byId.values());
+}
+
 export default function HomePage() {
   const t = useTranslations("Home");
   const [center, setCenter] = useState<[number, number]>(DEFAULT_CENTER);
+  const [zoom, setZoom] = useState<number>(DEFAULT_ZOOM);
+  const [radiusKm, setRadiusKm] = useState<number>(DEFAULT_RADIUS_KM);
   // [lat, lng] in app state; converted to [lng, lat] for StationMap
   const [userLocation, setUserLocation] = useState<[number, number] | null>(
     null
@@ -112,7 +127,7 @@ export default function HomePage() {
   );
   const [hydrated, setHydrated] = useState(false);
 
-  // Restore saved viewport & stations on mount so "Back to map" has data immediately
+  // 初始从 sessionStorage 恢复视口与站点，保证“返回地图”时立即可见
   useEffect(() => {
     const savedCenter = readStoredCenter();
     if (savedCenter) {
@@ -126,12 +141,17 @@ export default function HomePage() {
   }, []);
 
   const { data, isLoading } = useQuery({
-    queryKey: ["stations", center[0].toFixed(2), center[1].toFixed(2)],
+    queryKey: [
+      "stations",
+      center[0].toFixed(2),
+      center[1].toFixed(2),
+      Math.round(radiusKm / 5) * 5,
+    ],
     enabled: hydrated,
     staleTime: 10 * 60 * 1000,
     queryFn: async () => {
       const res = await fetch(
-        `/api/stations?lat=${center[0]}&lng=${center[1]}&radius=10`
+        `/api/stations?lat=${center[0]}&lng=${center[1]}&radius=${radiusKm}`
       );
       if (!res.ok) throw new Error("Failed to fetch stations");
       return res.json();
@@ -144,25 +164,29 @@ export default function HomePage() {
     const mapped = normalizeStations(rawList);
     if (mapped.length === 0) return;
 
-    setStations(mapped);
-    try {
-      window.sessionStorage.setItem(
-        STATIONS_STORAGE_KEY,
-        JSON.stringify(mapped)
-      );
-    } catch {
-      // ignore quota errors
-    }
+    setStations((prev) => {
+      const merged = mergeStations(prev, mapped);
+      try {
+        window.sessionStorage.setItem(
+          STATIONS_STORAGE_KEY,
+          JSON.stringify(merged.slice(0, 1500))
+        );
+      } catch {
+        // ignore quota errors
+      }
+      return merged;
+    });
   }, [data]);
 
-  const handleStationsLoaded = useCallback((loaded: Station[]) => {
-    if (!Array.isArray(loaded) || loaded.length === 0) return;
-    const mapped = normalizeStations(loaded);
-    setStations(mapped);
+  const handleViewportChange = useCallback((vp: MapViewport) => {
+    const nextCenter: [number, number] = [vp.center[1], vp.center[0]]; // [lat, lng]
+    setCenter(nextCenter);
+    setZoom(vp.zoom);
+    setRadiusKm(vp.radiusKm);
     try {
       window.sessionStorage.setItem(
-        STATIONS_STORAGE_KEY,
-        JSON.stringify(mapped)
+        MAP_VIEW_STORAGE_KEY,
+        JSON.stringify({ center: nextCenter, zoom: vp.zoom })
       );
     } catch {
       // ignore quota errors
@@ -172,11 +196,13 @@ export default function HomePage() {
   const handleSearch = useCallback((lat: number, lng: number) => {
     const next: [number, number] = [lat, lng];
     setCenter(next);
+    setZoom(DEFAULT_ZOOM);
+    setRadiusKm(DEFAULT_RADIUS_KM);
     setSelectedStationId(null);
     try {
       window.sessionStorage.setItem(
         MAP_VIEW_STORAGE_KEY,
-        JSON.stringify({ center: next, zoom: 12 })
+        JSON.stringify({ center: next, zoom: DEFAULT_ZOOM })
       );
     } catch {
       // ignore quota errors
@@ -230,11 +256,12 @@ export default function HomePage() {
         <StationMap
           stations={stations}
           center={mapCenterLngLat}
-          zoom={12}
+          zoom={zoom}
           userLocation={userLocationLngLat}
           locateRequestKey={locateRequestKey}
           selectedStationId={selectedStationId}
           onSelectStation={(st) => setSelectedStationId(String(st.id))}
+          onViewportChange={handleViewportChange}
           className="h-full w-full"
         />
       </div>

@@ -1,0 +1,29 @@
+{
+  "Home": {
+    "title": "أسعار الوقود في كندا",
+    "searchPlaceholder": "العنوان أو الرمز البريدي...",
+    "useLocation": "استخدام موقعي",
+    "nearby": "المحطات القريبة",
+    "details": "التفاصيل",
+    "navigate": "الملاحة",
+    "noStations": "لم يتم العثور على محطات في هذه المنطقة",
+    "loading": "جارٍ التحميل..."
+  },
+  "Station": {
+    "currentPrices": "الأسعار الحالية",
+    "priceTrends": "اتجاهات الأسعار",
+    "day": "يوم",
+    "week": "أسبوع",
+    "month": "شهر",
+    "year": "سنة",
+    "regular": "عادي",
+    "midgrade": "متوسط",
+    "premium": "ممتاز",
+    "diesel": "ديزل",
+    "updated": "آخر تحديث",
+    "back": "العودة إلى الخريطة"
+  },
+  "Common": {
+    "language": "اللغة"
+  }
+}

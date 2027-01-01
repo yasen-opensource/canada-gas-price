@@ -1,0 +1,29 @@
+{
+  "Home": {
+    "title": "Цены на бензин в Канаде",
+    "searchPlaceholder": "Адрес или почтовый индекс...",
+    "useLocation": "Моё местоположение",
+    "nearby": "АЗС поблизости",
+    "details": "Подробнее",
+    "navigate": "Маршрут",
+    "noStations": "В этом районе АЗС не найдены",
+    "loading": "Загрузка..."
+  },
+  "Station": {
+    "currentPrices": "Текущие цены",
+    "priceTrends": "Динамика цен",
+    "day": "День",
+    "week": "Неделя",
+    "month": "Месяц",
+    "year": "Год",
+    "regular": "Регулярный",
+    "midgrade": "Средний",
+    "premium": "Премиум",
+    "diesel": "Дизель",
+    "updated": "Обновлено",
+    "back": "Назад к карте"
+  },
+  "Common": {
+    "language": "Язык"
+  }
+}

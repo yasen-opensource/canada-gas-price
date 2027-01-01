@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Canada Gas Prices",
+  title: {
+    default: "Canada Gas Prices",
+    template: "%s",
+  },
   description: "Real-time Canadian gas station prices, by Yasen",
 };
 

@@ -1,0 +1,29 @@
+{
+  "Home": {
+    "title": "Preços da gasolina no Canadá",
+    "searchPlaceholder": "Endereço ou código postal...",
+    "useLocation": "Usar minha localização",
+    "nearby": "Postos próximos",
+    "details": "Detalhes",
+    "navigate": "Navegar",
+    "noStations": "Nenhum posto encontrado nesta área",
+    "loading": "Carregando..."
+  },
+  "Station": {
+    "currentPrices": "Preços atuais",
+    "priceTrends": "Tendências de preços",
+    "day": "Dia",
+    "week": "Semana",
+    "month": "Mês",
+    "year": "Ano",
+    "regular": "Comum",
+    "midgrade": "Intermediária",
+    "premium": "Aditivada",
+    "diesel": "Diesel",
+    "updated": "Atualizado",
+    "back": "Voltar ao mapa"
+  },
+  "Common": {
+    "language": "Idioma"
+  }
+}

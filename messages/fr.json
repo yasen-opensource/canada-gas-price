@@ -1,0 +1,29 @@
+{
+  "Home": {
+    "title": "Prix de l'essence au Canada",
+    "searchPlaceholder": "Adresse ou code postal...",
+    "useLocation": "Utiliser ma position",
+    "nearby": "Stations à proximité",
+    "details": "Détails",
+    "navigate": "Itinéraire",
+    "noStations": "Aucune station trouvée dans cette zone",
+    "loading": "Chargement..."
+  },
+  "Station": {
+    "currentPrices": "Prix actuels",
+    "priceTrends": "Tendances des prix",
+    "day": "Jour",
+    "week": "Semaine",
+    "month": "Mois",
+    "year": "Année",
+    "regular": "Ordinaire",
+    "midgrade": "Intermédiaire",
+    "premium": "Supérieur",
+    "diesel": "Diesel",
+    "updated": "Mis à jour",
+    "back": "Retour à la carte"
+  },
+  "Common": {
+    "language": "Langue"
+  }
+}
