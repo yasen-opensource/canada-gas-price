@@ -56,5 +56,5 @@ export function stripPoliticalLayers(map: import("maplibre-gl").Map): void {
 export function resolveMapStyle(): string | StyleSpecification {
   const envUrl = process.env.NEXT_PUBLIC_MAPLIBRE_STYLE_URL?.trim();
   if (envUrl) return envUrl;
-  return BORDERLESS_FALLBACK_STYLE;
+  return "https://tiles.openfreemap.org/styles/bright";
 }
