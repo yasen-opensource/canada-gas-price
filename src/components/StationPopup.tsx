@@ -12,6 +12,7 @@ import {
 import type { Station } from "@/lib/types";
 
 const PROVIDER_STORAGE_KEY = "preferred_map_provider_v1";
+const POPUP_TREND_DAYS = 365;
 
 type PriceMap = {
   regular?: number | null;
@@ -152,13 +153,15 @@ export default function StationPopup({ station }: { station: StationWithRef }) {
   );
 
   const { data: trendData } = useQuery({
-    queryKey: ["prices", area],
+    queryKey: ["prices", area, POPUP_TREND_DAYS],
     staleTime: 10 * 60 * 1000,
     retry: false,
     refetchOnWindowFocus: false,
     queryFn: async () => {
       try {
-        const res = await fetch(`/api/prices?area=${area}&fuel=regular&days=90`);
+        const res = await fetch(
+          `/api/prices?area=${area}&fuel=regular&days=${POPUP_TREND_DAYS}`
+        );
         if (!res.ok) return { series: [], latest: null };
         return await res.json();
       } catch {

@@ -25,6 +25,12 @@ function round1(val: number) {
   return Number(val.toFixed(1));
 }
 
+function formatMonthTick(dateStr: string) {
+  return typeof dateStr === "string" && dateStr.length >= 7
+    ? dateStr.slice(0, 7)
+    : dateStr;
+}
+
 export default function PriceChart({ data }: { data: PriceTrendPoint[] }) {
   if (!data || data.length === 0) {
     return (
@@ -34,8 +40,10 @@ export default function PriceChart({ data }: { data: PriceTrendPoint[] }) {
     );
   }
 
-  // 按日期去重并升序排列，补齐四种油品曲线
-  const byDate = new Map<string, { date: string; regular: number; midgrade: number; premium: number; diesel: number }>();
+  const byDate = new Map<
+    string,
+    { date: string; regular: number; midgrade: number; premium: number; diesel: number }
+  >();
 
   for (const item of data) {
     if (!item?.date) continue;
@@ -82,8 +90,9 @@ export default function PriceChart({ data }: { data: PriceTrendPoint[] }) {
           <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
           <XAxis
             dataKey="date"
+            tickFormatter={formatMonthTick}
             tick={{ fontSize: 12, fill: "#6b7280" }}
-            minTickGap={28}
+            minTickGap={36}
           />
           <YAxis
             domain={["auto", "auto"]}

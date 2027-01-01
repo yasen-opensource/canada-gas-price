@@ -101,9 +101,11 @@ function normalizeStations(rawList: unknown): StationWithRef[] {
 export default function HomePage() {
   const t = useTranslations("Home");
   const [center, setCenter] = useState<[number, number]>(DEFAULT_CENTER);
+  // [lat, lng] in app state; converted to [lng, lat] for StationMap
   const [userLocation, setUserLocation] = useState<[number, number] | null>(
     null
   );
+  const [locateRequestKey, setLocateRequestKey] = useState(0);
   const [stations, setStations] = useState<StationWithRef[]>([]);
   const [selectedStationId, setSelectedStationId] = useState<string | null>(
     null
@@ -182,6 +184,8 @@ export default function HomePage() {
   }, []);
 
   function handleUseLocation() {
+    setLocateRequestKey((k) => k + 1);
+
     if (typeof navigator === "undefined" || !navigator.geolocation) {
       alert("Geolocation is not supported in this browser");
       return;
@@ -208,6 +212,11 @@ export default function HomePage() {
     [center]
   );
 
+  const userLocationLngLat = useMemo<[number, number] | null>(
+    () => (userLocation ? [userLocation[1], userLocation[0]] : null),
+    [userLocation]
+  );
+
   return (
     <div className="space-y-4">
       <SearchBar onSearch={handleSearch} onUseLocation={handleUseLocation} />
@@ -222,6 +231,8 @@ export default function HomePage() {
           stations={stations}
           center={mapCenterLngLat}
           zoom={12}
+          userLocation={userLocationLngLat}
+          locateRequestKey={locateRequestKey}
           selectedStationId={selectedStationId}
           onSelectStation={(st) => setSelectedStationId(String(st.id))}
           className="h-full w-full"

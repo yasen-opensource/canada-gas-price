@@ -5,6 +5,7 @@ import * as maplibregl from "maplibre-gl";
 import type {
   GeoJSONSource,
   Map as LibreMap,
+  Marker as LibreMarker,
   Popup as LibrePopup,
   StyleSpecification,
 } from "maplibre-gl";
@@ -60,6 +61,17 @@ class PopupErrorBoundary extends React.Component<
   }
 }
 
+function isValidCoords(
+  coords: [number, number] | null | undefined
+): coords is [number, number] {
+  return (
+    Array.isArray(coords) &&
+    coords.length === 2 &&
+    Number.isFinite(coords[0]) &&
+    Number.isFinite(coords[1])
+  );
+}
+
 function toGeoJson(
   stations: Station[]
 ): GeoJSON.FeatureCollection<GeoJSON.Point, Record<string, unknown>> {
@@ -89,11 +101,7 @@ function syncUserLocationLayer(
   map: LibreMap,
   coords: [number, number] | null
 ) {
-  const valid =
-    Array.isArray(coords) &&
-    coords.length === 2 &&
-    Number.isFinite(coords[0]) &&
-    Number.isFinite(coords[1]);
+  const valid = isValidCoords(coords);
 
   const data: GeoJSON.FeatureCollection<GeoJSON.Point> = {
     type: "FeatureCollection",
@@ -161,6 +169,7 @@ export default function StationMap({
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<LibreMap | null>(null);
   const geolocateRef = useRef<maplibregl.GeolocateControl | null>(null);
+  const userMarkerRef = useRef<LibreMarker | null>(null);
   const popupRef = useRef<LibrePopup | null>(null);
   const popupRootRef = useRef<Root | null>(null);
   const loadedRef = useRef(false);
@@ -177,6 +186,35 @@ export default function StationMap({
 
   const stationByIdRef = useRef(stationById);
 
+  const syncUserMarker = (coords: [number, number] | null) => {
+    const map = mapRef.current;
+    if (!map) return;
+
+    if (!isValidCoords(coords)) {
+      userMarkerRef.current?.remove();
+      userMarkerRef.current = null;
+      return;
+    }
+
+    if (!userMarkerRef.current) {
+      const el = document.createElement("div");
+      el.setAttribute("aria-label", "Your location");
+      el.style.width = "18px";
+      el.style.height = "18px";
+      el.style.borderRadius = "9999px";
+      el.style.backgroundColor = "#2563eb";
+      el.style.border = "3px solid #ffffff";
+      el.style.boxShadow = "0 0 0 6px rgba(37, 99, 235, 0.28)";
+      el.style.pointerEvents = "none";
+
+      userMarkerRef.current = new maplibregl.Marker({ element: el })
+        .setLngLat(coords)
+        .addTo(map);
+    } else {
+      userMarkerRef.current.setLngLat(coords);
+    }
+  };
+
   useEffect(() => {
     stationsRef.current = stations;
     stationByIdRef.current = stationById;
@@ -187,10 +225,13 @@ export default function StationMap({
   }, [onSelectStation]);
 
   useEffect(() => {
-    userLocationRef.current = userLocation ?? null;
+    const next = isValidCoords(userLocation) ? userLocation : null;
+    userLocationRef.current = next;
+    syncUserMarker(next);
+
     const map = mapRef.current;
     if (!map || !loadedRef.current) return;
-    syncUserLocationLayer(map, userLocationRef.current);
+    syncUserLocationLayer(map, next);
   }, [userLocation]);
 
   useEffect(() => {
@@ -200,6 +241,7 @@ export default function StationMap({
 
     if (userLocationRef.current) {
       map.easeTo({ center: userLocationRef.current, zoom: 13, duration: 500 });
+      syncUserMarker(userLocationRef.current);
       if (loadedRef.current) {
         syncUserLocationLayer(map, userLocationRef.current);
       }
@@ -291,6 +333,7 @@ export default function StationMap({
     geolocate.on("geolocate", (e) => {
       const coords: [number, number] = [e.coords.longitude, e.coords.latitude];
       userLocationRef.current = coords;
+      syncUserMarker(coords);
       if (loadedRef.current) {
         syncUserLocationLayer(map, coords);
       }
@@ -419,6 +462,11 @@ export default function StationMap({
       const source = map.getSource("stations") as GeoJSONSource | undefined;
       source?.setData(toGeoJson(stationsRef.current));
       syncUserLocationLayer(map, userLocationRef.current);
+      syncUserMarker(userLocationRef.current);
+    };
+
+    const handleStyleData = () => {
+      if (loadedRef.current) stripPoliticalLayers(map);
     };
 
     let cancelled = false;
@@ -439,15 +487,21 @@ export default function StationMap({
 
     map.on("load", syncLayers);
     map.on("style.load", syncLayers);
-    map.on("styledata", () => {
-      if (loadedRef.current) stripPoliticalLayers(map);
-    });
+    map.on("styledata", handleStyleData);
 
     mapRef.current = map;
+    if (userLocationRef.current) {
+      syncUserMarker(userLocationRef.current);
+    }
 
     return () => {
       cancelled = true;
+      map.off("load", syncLayers);
+      map.off("style.load", syncLayers);
+      map.off("styledata", handleStyleData);
       geolocateRef.current = null;
+      userMarkerRef.current?.remove();
+      userMarkerRef.current = null;
       unmountPopupRoot();
       popupRef.current?.remove();
       popupRef.current = null;

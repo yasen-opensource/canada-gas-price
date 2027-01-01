@@ -9,6 +9,7 @@ import { formatPrice } from "@/lib/utils";
 import type { Station } from "@/lib/types";
 
 const STATIONS_CACHE_KEY = "gas_stations_cache_v1";
+const TREND_DAYS = 365;
 
 function inferAreaFromCoords(address: string, lng: number, lat: number): string {
   const upper = (address || "").toUpperCase();
@@ -106,10 +107,10 @@ export default function StationDetailPage() {
       : areaToLocationLabel(area);
 
   const { data: priceData } = useQuery({
-    queryKey: ["station-prices", area, stationId],
+    queryKey: ["station-prices", area, stationId, TREND_DAYS],
     staleTime: 10 * 60 * 1000,
     queryFn: async () => {
-      const res = await fetch(`/api/prices?area=${area}&days=90`);
+      const res = await fetch(`/api/prices?area=${area}&days=${TREND_DAYS}`);
       if (!res.ok) return { series: [], latest: null };
       return res.json();
     },
@@ -154,7 +155,9 @@ export default function StationDetailPage() {
       </section>
 
       <section className="rounded-2xl border border-slate-300 bg-white p-6 space-y-3">
-        <h2 className="text-lg font-semibold text-slate-900">Price Trends ({area})</h2>
+        <h2 className="text-lg font-semibold text-slate-900">
+          Price Trends ({area}) — Last 12 Months
+        </h2>
         <PriceChart data={series} />
       </section>
     </main>

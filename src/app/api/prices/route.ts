@@ -7,6 +7,7 @@ import {
 
 const CACHE_TTL_MS = 6 * 60 * 60 * 1000;
 const ALLOWED_FUELS = new Set(["regular", "midgrade", "premium", "diesel"]);
+const DEFAULT_DAYS = 365;
 
 // 加拿大全部 10 个省 + 3 个地区
 const ALLOWED_AREAS = new Set<RegionCode>([
@@ -56,8 +57,8 @@ function sanitizeFuel(raw: string | null): "regular" | "midgrade" | "premium" | 
 }
 
 function sanitizeDays(raw: string | null): number {
-  const parsed = Number.parseInt(raw || "90", 10);
-  if (!Number.isFinite(parsed)) return 90;
+  const parsed = Number.parseInt(raw || String(DEFAULT_DAYS), 10);
+  if (!Number.isFinite(parsed)) return DEFAULT_DAYS;
   return Math.min(365, Math.max(7, parsed));
 }
 
@@ -73,13 +74,16 @@ function buildFallbackSeries(region: RegionCode, fuel: string, days: number) {
           : ref.regular;
 
   const series = [];
-  const today = new Date();
+  const now = new Date();
+  const todayUtc = new Date(
+    Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate())
+  );
   let cur = base;
 
   for (let i = days - 1; i >= 0; i--) {
-    const d = new Date(today);
-    d.setDate(d.getDate() - i);
-    cur = Math.max(115, Math.min(230, cur + Math.sin(i / 5) * 1.1));
+    const d = new Date(todayUtc);
+    d.setUTCDate(todayUtc.getUTCDate() - i);
+    cur = Math.max(115, Math.min(230, cur + Math.sin(i / 14) * 1.6));
     series.push({
       date: d.toISOString().slice(0, 10),
       medianCentsPerLitre: Number(cur.toFixed(1)),
@@ -109,9 +113,19 @@ async function fetchOpenDataSeries(
     points = [];
   }
 
+  const now = new Date();
+  const cutoff = new Date(
+    Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() - days)
+  );
+  const cutoffIso = cutoff.toISOString().slice(0, 10);
+
+  const filteredPoints = points
+    .filter((p) => typeof p.date === "string" && p.date >= cutoffIso)
+    .sort((a, b) => a.date.localeCompare(b.date));
+
   const series =
-    points.length > 0
-      ? points.map((p) => {
+    filteredPoints.length >= 2
+      ? filteredPoints.map((p) => {
           const val = p[fuel];
           return {
             date: p.date,
@@ -134,7 +148,7 @@ async function fetchOpenDataSeries(
     days,
     series,
     latest: series[series.length - 1] ?? null,
-    source: points.length > 0 ? "open-data+regie-qc" : "fallback",
+    source: filteredPoints.length >= 2 ? "open-data+regie-qc" : "fallback",
     mock: false,
   };
 }
