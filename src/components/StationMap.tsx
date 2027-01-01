@@ -1,11 +1,13 @@
 "use client";
 
-import { useEffect, useMemo, useRef } from "react";
+import React, { useEffect, useMemo, useRef } from "react";
 import * as maplibregl from "maplibre-gl";
 import type {
+  GeoJSONSource,
+  LayerSpecification,
   Map as LibreMap,
   Popup as LibrePopup,
-  GeoJSONSource,
+  StyleSpecification,
 } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { QueryClientProvider, useQueryClient } from "@tanstack/react-query";
@@ -26,6 +28,87 @@ export type StationMapProps = {
 
 const DEFAULT_CENTER: [number, number] = [-73.5673, 45.5017]; // Montreal [lng, lat]
 const WORKER_URL = "/maplibre-gl-worker.mjs";
+const SAFE_FONT_STACK = ["Noto Sans Regular"];
+
+class PopupErrorBoundary extends React.Component<
+  { children: React.ReactNode },
+  { error: Error | null }
+> {
+  state = { error: null as Error | null };
+
+  static getDerivedStateFromError(error: Error) {
+    return { error };
+  }
+
+  render() {
+    if (this.state.error) {
+      return (
+        <div className="text-xs text-red-600">
+          {this.state.error.message || "Failed to render station popup."}
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
+
+function hasNullComparison(filter: unknown): boolean {
+  if (!Array.isArray(filter)) return false;
+  const [op, a, b] = filter;
+  if (
+    typeof op === "string" &&
+    ["==", "!=", "<", "<=", ">", ">="].includes(op) &&
+    (a === null || b === null)
+  ) {
+    return true;
+  }
+  return filter.some((item) => hasNullComparison(item));
+}
+
+function sanitizeStyleSpec(spec: StyleSpecification): StyleSpecification {
+  const glyphs =
+    typeof spec.glyphs === "string"
+      ? spec.glyphs.replace(
+          /Open Sans Regular,Arial Unicode MS Regular/gi,
+          "Noto Sans Regular"
+        )
+      : spec.glyphs;
+
+  const layers: LayerSpecification[] = (spec.layers ?? [])
+    .filter((layer) => {
+      const id = layer.id.toLowerCase();
+      if (id.includes("shield") && hasNullComparison(layer.filter)) {
+        return false;
+      }
+      return true;
+    })
+    .map((layer) => {
+      if (layer.type === "symbol" && layer.layout) {
+        const currentFont = layer.layout["text-font"];
+        const needsFontFix =
+          Array.isArray(currentFont) &&
+          currentFont.some((f) =>
+            String(f).toLowerCase().includes("arial unicode ms")
+          );
+        if (needsFontFix) {
+          return {
+            ...layer,
+            layout: {
+              ...layer.layout,
+              "text-font": SAFE_FONT_STACK,
+            },
+          } as LayerSpecification;
+        }
+      }
+      return layer;
+    });
+
+  return {
+    ...spec,
+    glyphs,
+    layers,
+  };
+}
 
 function toGeoJson(
   stations: Station[]
@@ -111,7 +194,9 @@ export default function StationMap({
     flushSync(() => {
       root.render(
         <QueryClientProvider client={queryClient}>
-          <StationPopup station={station} />
+          <PopupErrorBoundary>
+            <StationPopup station={station} />
+          </PopupErrorBoundary>
         </QueryClientProvider>
       );
     });
@@ -135,19 +220,18 @@ export default function StationMap({
     onSelectStationRef.current?.(station);
   };
 
-  // Initialize MapLibre GL JS once
   useEffect(() => {
     const container = containerRef.current;
     if (!container || mapRef.current) return;
 
-    // Point worker explicitly to /public/maplibre-gl-worker.mjs for Turbopack
     if (typeof maplibregl.setWorkerUrl === "function") {
       maplibregl.setWorkerUrl(WORKER_URL);
     }
 
+    const resolvedStyle = resolveMapStyle();
     const map = new maplibregl.Map({
       container,
-      style: resolveMapStyle(),
+      style: resolvedStyle,
       center,
       zoom,
       attributionControl: { compact: true },
@@ -251,7 +335,6 @@ export default function StationMap({
           const id = String(feat.properties?.id ?? feat.id ?? "");
           let match = stationByIdRef.current.get(id);
 
-          // Fallback by coordinate proximity if feature id/property didn't match
           if (!match && feat.geometry?.type === "Point") {
             const [lng, lat] = feat.geometry.coordinates as [number, number];
             match = stationsRef.current.find(
@@ -283,6 +366,22 @@ export default function StationMap({
       source?.setData(toGeoJson(stationsRef.current));
     };
 
+    let cancelled = false;
+    let styleSanitized = false;
+
+    if (typeof resolvedStyle === "string") {
+      fetch(resolvedStyle)
+        .then((res) => (res.ok ? res.json() : null))
+        .then((spec: StyleSpecification | null) => {
+          if (cancelled || !spec || styleSanitized) return;
+          styleSanitized = true;
+          map.setStyle(sanitizeStyleSpec(spec));
+        })
+        .catch(() => {
+          // Keep initial style URL if fetch fails
+        });
+    }
+
     map.on("load", syncLayers);
     map.on("styledata", () => {
       if (loadedRef.current) stripPoliticalLayers(map);
@@ -291,6 +390,7 @@ export default function StationMap({
     mapRef.current = map;
 
     return () => {
+      cancelled = true;
       unmountPopupRoot();
       popupRef.current?.remove();
       popupRef.current = null;
@@ -301,7 +401,6 @@ export default function StationMap({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Update GeoJSON source whenever stations change
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !loadedRef.current) return;
@@ -309,14 +408,12 @@ export default function StationMap({
     source?.setData(toGeoJson(stations));
   }, [stations]);
 
-  // Center updates
   useEffect(() => {
     const map = mapRef.current;
     if (!map) return;
     map.easeTo({ center, zoom, duration: 500 });
   }, [center, zoom]);
 
-  // Programmatic selection (e.g. from "Nearby stations" list)
   useEffect(() => {
     if (!selectedStationId) return;
     const station = stationByIdRef.current.get(String(selectedStationId));

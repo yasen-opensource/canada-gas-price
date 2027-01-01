@@ -27,11 +27,9 @@ type StationWithRef = Station & {
   priceAsOf?: string;
 };
 
-// 全加拿大 10 省 + 3 地区识别（优先匹配地址，其次用经纬度粗略兜底）
 function inferArea(address: string, lng: number, lat: number): string {
   const upper = (address || "").toUpperCase();
 
-  // 1. 优先通过地址中的省/地区全称或缩写识别
   if (/(,\s*|\b)BC(\b|,)/.test(upper) || upper.includes("BRITISH COLUMBIA")) return "CA-BC";
   if (/(,\s*|\b)AB(\b|,)/.test(upper) || upper.includes("ALBERTA")) return "CA-AB";
   if (/(,\s*|\b)SK(\b|,)/.test(upper) || upper.includes("SASKATCHEWAN")) return "CA-SK";
@@ -69,7 +67,6 @@ function inferArea(address: string, lng: number, lat: number): string {
   }
   if (/(,\s*|\b)NU(\b|,)/.test(upper) || upper.includes("NUNAVUT")) return "CA-NU";
 
-  // 2. 经纬度粗略兜底（按北纬 60° 以上地区 -> 西向东省份顺序）
   if (lat >= 60) {
     if (lng < -123.8) return "CA-YT";
     if (lng < -102.0) return "CA-NT";
@@ -82,7 +79,6 @@ function inferArea(address: string, lng: number, lat: number): string {
   if (lng < -95.15) return "CA-MB";
   if (lng < -74.6 && lat < 56.9) return "CA-ON";
 
-  // 大西洋四省粗略划分
   if (lng >= -60.0 || (lat >= 51.5 && lng >= -67.8)) return "CA-NL";
   if (lat >= 45.9 && lat <= 47.1 && lng >= -64.5 && lng <= -61.9) return "CA-PE";
   if (lat < 46.0 && lng >= -66.4 && lng < -59.7) return "CA-NS";
@@ -150,10 +146,16 @@ export default function StationPopup({ station }: { station: StationWithRef }) {
   const { data: trendData } = useQuery({
     queryKey: ["prices", area],
     staleTime: 10 * 60 * 1000,
+    retry: false,
+    refetchOnWindowFocus: false,
     queryFn: async () => {
-      const res = await fetch(`/api/prices?area=${area}&fuel=regular&days=90`);
-      if (!res.ok) return { series: [], latest: null };
-      return res.json();
+      try {
+        const res = await fetch(`/api/prices?area=${area}&fuel=regular&days=90`);
+        if (!res.ok) return { series: [], latest: null };
+        return await res.json();
+      } catch {
+        return { series: [], latest: null };
+      }
     },
   });
 

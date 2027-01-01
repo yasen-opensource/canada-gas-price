@@ -1,60 +1,61 @@
-import type { StyleSpecification } from "maplibre-gl";
+import type { FilterSpecification, LayerSpecification, StyleSpecification } from "maplibre-gl";
 
-/**
- * Fallback style using a minimal blank/landmass vector-ready specification.
- * Set NEXT_PUBLIC_MAPLIBRE_STYLE_URL to a vector style JSON (or PMTiles/self-hosted
- * style) for detailed roads without political boundaries.
- */
-export const BORDERLESS_FALLBACK_STYLE: StyleSpecification = {
-  version: 8,
-  sources: {
-    "canada-backdrop": {
-      type: "geojson",
-      data: {
-        type: "FeatureCollection",
-        features: [],
-      },
-    },
-  },
-  layers: [
-    {
-      id: "ocean-backdrop",
-      type: "background",
-      paint: {
-        "background-color": "#eef3f7",
-      },
-    },
-  ],
-};
+const SAFE_FONT_STACK = ["Noto Sans Regular"];
 
-const POLITICAL_LAYER_PATTERN =
-  /(boundary|border|admin|disputed|country|state|province|sovereignty|line-admin)/i;
-
-/**
- * Strips political border lines and sovereignty/admin labels from a loaded vector style.
- */
-export function stripPoliticalLayers(map: import("maplibre-gl").Map): void {
-  const style = map.getStyle();
-  if (!style?.layers) return;
-
-  for (const layer of style.layers) {
-    const id = layer.id ?? "";
-    const sourceLayer =
-      "source-layer" in layer && typeof layer["source-layer"] === "string"
-        ? layer["source-layer"]
-        : "";
-
-    const isPolitical =
-      POLITICAL_LAYER_PATTERN.test(id) || POLITICAL_LAYER_PATTERN.test(sourceLayer);
-
-    if (isPolitical && map.getLayer(id)) {
-      map.setLayoutProperty(id, "visibility", "none");
-    }
+function hasNullNumericFilter(filter: unknown): boolean {
+  if (!Array.isArray(filter)) return false;
+  const [op, a, b] = filter;
+  if (
+    (op === "==" || op === "!=" || op === "<" || op === "<=" || op === ">" || op === ">=") &&
+    (a === null || b === null)
+  ) {
+    return true;
   }
+  return filter.some((item) => hasNullNumericFilter(item));
 }
 
-export function resolveMapStyle(): string | StyleSpecification {
-  const envUrl = process.env.NEXT_PUBLIC_MAPLIBRE_STYLE_URL?.trim();
-  if (envUrl) return envUrl;
-  return "https://tiles.openfreemap.org/styles/bright";
+export function sanitizeStyleSpec(style: StyleSpecification): StyleSpecification {
+  const glyphs =
+    typeof style.glyphs === "string"
+      ? style.glyphs.replace("{fontstack}", SAFE_FONT_STACK[0])
+      : style.glyphs;
+
+  const layers: LayerSpecification[] = (style.layers ?? [])
+    .filter((layer) => {
+      const id = layer.id.toLowerCase();
+      if (id.includes("shield") && hasNullNumericFilter(layer.filter)) {
+        return false;
+      }
+      return true;
+    })
+    .map((layer) => {
+      if (layer.type === "symbol" && layer.layout && "text-font" in layer.layout) {
+        return {
+          ...layer,
+          layout: {
+            ...layer.layout,
+            "text-font": SAFE_FONT_STACK,
+          },
+        } as LayerSpecification;
+      }
+      return layer;
+    });
+
+  return {
+    ...style,
+    glyphs,
+    layers,
+  };
+}
+
+export async function loadSanitizedStyle(styleUrl: string | StyleSpecification): Promise<StyleSpecification> {
+  if (typeof styleUrl !== "string") {
+    return sanitizeStyleSpec(styleUrl);
+  }
+  const res = await fetch(styleUrl);
+  if (!res.ok) {
+    throw new Error(`Failed to fetch map style: ${res.status}`);
+  }
+  const spec = (await res.json()) as StyleSpecification;
+  return sanitizeStyleSpec(spec);
 }
