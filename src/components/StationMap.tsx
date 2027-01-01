@@ -12,6 +12,7 @@ import { createRoot, type Root } from "react-dom/client";
 import StationPopup from "@/components/StationPopup";
 import { resolveMapStyle, stripPoliticalLayers } from "@/lib/maplibre-style";
 import type { Station } from "@/lib/types";
+import { flushSync } from "react-dom";
 
 export type StationMapProps = {
   stations: Station[];
@@ -100,27 +101,33 @@ export default function StationMap({
     popupRef.current?.remove();
 
     const mountNode = document.createElement("div");
+    mountNode.style.minWidth = "220px";
+    mountNode.style.padding = "4px 2px";
+    mountNode.style.color = "#111827";
+
     const root = createRoot(mountNode);
-    root.render(<StationPopup station={station} />);
+    flushSync(() => {
+        root.render(<StationPopup station={station} />);
+    });
     popupRootRef.current = root;
 
     const popup = new maplibregl.Popup({
-      closeButton: true,
-      closeOnClick: true,
-      maxWidth: "320px",
-      offset: 14,
+        closeButton: true,
+        closeOnClick: true,
+        maxWidth: "320px",
+        offset: 14,
     })
-      .setLngLat([station.lng, station.lat])
-      .setDOMContent(mountNode)
-      .addTo(map);
+        .setLngLat([station.lng, station.lat])
+        .setDOMContent(mountNode)
+        .addTo(map);
 
     popup.on("close", () => {
-      unmountPopupRoot();
+        unmountPopupRoot();
     });
 
     popupRef.current = popup;
     onSelectStationRef.current?.(station);
-  };
+};
 
   // Initialize MapLibre GL JS once
   useEffect(() => {
