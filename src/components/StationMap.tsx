@@ -16,6 +16,7 @@ import { flushSync } from "react-dom";
 import StationPopup from "@/components/StationPopup";
 import {
   resolveMapStyle,
+  stripMapStyleNoise,
   stripPoliticalLayers,
 } from "@/lib/maplibre-style";
 import type { Station } from "@/lib/types";
@@ -259,18 +260,30 @@ function createClusterPieElement(
   total: number,
   isHubCluster: boolean
 ): HTMLDivElement {
-  const size = isHubCluster ? 50 : total >= 20 ? 64 : total >= 6 ? 58 : 52;
+  const size = isHubCluster ? 52 : total >= 20 ? 66 : total >= 6 ? 60 : 54;
   const cx = size / 2;
   const cy = size / 2;
   const r = size / 2 - 3;
 
+  const wrapper = document.createElement("div");
+  wrapper.style.position = "relative";
+  wrapper.style.width = `${size}px`;
+  wrapper.style.height = `${size}px`;
+  wrapper.style.cursor = "pointer";
+  wrapper.style.userSelect = "none";
+  wrapper.style.borderRadius = "9999px";
+  wrapper.style.boxShadow = "0 2px 6px rgba(15, 23, 42, 0.3)";
+
   const ns = "http://www.w3.org/2000/svg";
   const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("xmlns", ns);
   svg.setAttribute("width", String(size));
   svg.setAttribute("height", String(size));
   svg.setAttribute("viewBox", `0 0 ${size} ${size}`);
   svg.style.display = "block";
-  svg.style.filter = "drop-shadow(0 2px 5px rgba(15, 23, 42, 0.28))";
+  svg.style.width = "100%";
+  svg.style.height = "100%";
+  svg.style.pointerEvents = "none";
 
   if (isHubCluster) {
     const ring = document.createElementNS(ns, "circle");
@@ -281,113 +294,124 @@ function createClusterPieElement(
     ring.setAttribute("stroke", "#f59e0b");
     ring.setAttribute("stroke-width", "3");
     svg.appendChild(ring);
+    wrapper.appendChild(svg);
 
-    const txt = document.createElementNS(ns, "text");
-    txt.setAttribute("x", String(cx));
-    txt.setAttribute("y", String(cy + 0.5));
-    txt.setAttribute("text-anchor", "middle");
-    txt.setAttribute("dominant-baseline", "central");
-    txt.setAttribute("fill", "#fef3c7");
-    txt.setAttribute("font-size", "11");
-    txt.setAttribute("font-weight", "800");
-    txt.textContent = "REF";
-    svg.appendChild(txt);
-  } else {
-    const sorted = [...counts].sort((a, b) => b.count - a.count);
-    const sum = Math.max(1, sorted.reduce((acc, item) => acc + item.count, 0));
-
-    let startAngle = -Math.PI / 2;
-    for (const item of sorted) {
-      if (item.count <= 0) continue;
-      const theme = BRAND_THEMES[item.key] || BRAND_THEMES.default;
-      const slice = (item.count / sum) * Math.PI * 2;
-      const endAngle = startAngle + slice;
-
-      if (sorted.length === 1) {
-        const circle = document.createElementNS(ns, "circle");
-        circle.setAttribute("cx", String(cx));
-        circle.setAttribute("cy", String(cy));
-        circle.setAttribute("r", String(r));
-        circle.setAttribute("fill", theme.bg);
-        circle.setAttribute("stroke", "#ffffff");
-        circle.setAttribute("stroke-width", "2.5");
-        svg.appendChild(circle);
-      } else {
-        const p1 = polarToCartesian(cx, cy, r, startAngle);
-        const p2 = polarToCartesian(cx, cy, r, endAngle);
-        const largeArc = slice > Math.PI ? 1 : 0;
-        const d = [
-          `M ${cx} ${cy}`,
-          `L ${p1.x} ${p1.y}`,
-          `A ${r} ${r} 0 ${largeArc} 1 ${p2.x} ${p2.y}`,
-          "Z",
-        ].join(" ");
-
-        const path = document.createElementNS(ns, "path");
-        path.setAttribute("d", d);
-        path.setAttribute("fill", theme.bg);
-        path.setAttribute("stroke", "#ffffff");
-        path.setAttribute("stroke-width", "1.6");
-        svg.appendChild(path);
-      }
-
-      if (slice >= 0.55 || sorted.length <= 3) {
-        const mid = startAngle + slice / 2;
-        const badgePos = polarToCartesian(cx, cy, r * 0.68, mid);
-        const badgeR = slice < 0.75 ? 7.5 : 9.5;
-
-        const badge = document.createElementNS(ns, "circle");
-        badge.setAttribute("cx", String(badgePos.x));
-        badge.setAttribute("cy", String(badgePos.y));
-        badge.setAttribute("r", String(badgeR));
-        badge.setAttribute("fill", theme.bg);
-        badge.setAttribute("stroke", theme.ring);
-        badge.setAttribute("stroke-width", "1.4");
-        svg.appendChild(badge);
-
-        const label = document.createElementNS(ns, "text");
-        label.setAttribute("x", String(badgePos.x));
-        label.setAttribute("y", String(badgePos.y + 0.5));
-        label.setAttribute("text-anchor", "middle");
-        label.setAttribute("dominant-baseline", "central");
-        label.setAttribute("fill", theme.fg);
-        label.setAttribute("font-size", theme.label.length > 3 ? "5.5" : "7");
-        label.setAttribute("font-weight", "800");
-        label.textContent = theme.label;
-        svg.appendChild(label);
-      }
-
-      startAngle = endAngle;
-    }
-
-    const centerR = size * 0.24;
-    const centerCircle = document.createElementNS(ns, "circle");
-    centerCircle.setAttribute("cx", String(cx));
-    centerCircle.setAttribute("cy", String(cy));
-    centerCircle.setAttribute("r", String(centerR));
-    centerCircle.setAttribute("fill", "#0f172a");
-    centerCircle.setAttribute("stroke", "#ffffff");
-    centerCircle.setAttribute("stroke-width", "2");
-    svg.appendChild(centerCircle);
-
-    const countText = document.createElementNS(ns, "text");
-    countText.setAttribute("x", String(cx));
-    countText.setAttribute("y", String(cy + 0.5));
-    countText.setAttribute("text-anchor", "middle");
-    countText.setAttribute("dominant-baseline", "central");
-    countText.setAttribute("fill", "#ffffff");
-    countText.setAttribute("font-size", total >= 100 ? "10" : "12");
-    countText.setAttribute("font-weight", "800");
-    countText.textContent = total >= 1000 ? `${Math.round(total / 1000)}k` : String(total);
-    svg.appendChild(countText);
+    const badge = document.createElement("span");
+    badge.textContent = "REF";
+    Object.assign(badge.style, {
+      position: "absolute",
+      left: "50%",
+      top: "50%",
+      transform: "translate(-50%, -50%)",
+      color: "#fef3c7",
+      fontSize: "11px",
+      fontWeight: "800",
+      lineHeight: "1",
+      letterSpacing: "0.02em",
+      pointerEvents: "none",
+    });
+    wrapper.appendChild(badge);
+    return wrapper;
   }
 
-  const wrapper = document.createElement("div");
-  wrapper.style.width = `${size}px`;
-  wrapper.style.height = `${size}px`;
-  wrapper.style.cursor = "pointer";
-  wrapper.style.userSelect = "none";
+  const sorted = [...counts].sort((a, b) => b.count - a.count);
+  const sum = Math.max(1, sorted.reduce((acc, item) => acc + item.count, 0));
+
+  let startAngle = -Math.PI / 2;
+  for (const item of sorted) {
+    if (item.count <= 0) continue;
+    const theme = BRAND_THEMES[item.key] || BRAND_THEMES.default;
+    const slice = (item.count / sum) * Math.PI * 2;
+    const endAngle = startAngle + slice;
+
+    if (sorted.length === 1) {
+      const circle = document.createElementNS(ns, "circle");
+      circle.setAttribute("cx", String(cx));
+      circle.setAttribute("cy", String(cy));
+      circle.setAttribute("r", String(r));
+      circle.setAttribute("fill", theme.bg);
+      circle.setAttribute("stroke", "#ffffff");
+      circle.setAttribute("stroke-width", "2.5");
+      svg.appendChild(circle);
+    } else {
+      const p1 = polarToCartesian(cx, cy, r, startAngle);
+      const p2 = polarToCartesian(cx, cy, r, endAngle);
+      const largeArc = slice > Math.PI ? 1 : 0;
+      const d = [
+        `M ${cx} ${cy}`,
+        `L ${p1.x} ${p1.y}`,
+        `A ${r} ${r} 0 ${largeArc} 1 ${p2.x} ${p2.y}`,
+        "Z",
+      ].join(" ");
+
+      const path = document.createElementNS(ns, "path");
+      path.setAttribute("d", d);
+      path.setAttribute("fill", theme.bg);
+      path.setAttribute("stroke", "#ffffff");
+      path.setAttribute("stroke-width", "1.6");
+      svg.appendChild(path);
+    }
+
+    if (slice >= 0.55 || sorted.length <= 3) {
+      const mid = startAngle + slice / 2;
+      const badgePos = polarToCartesian(cx, cy, r * 0.7, mid);
+      const badgeR = slice < 0.75 ? 8 : 9.5;
+
+      const badge = document.createElementNS(ns, "circle");
+      badge.setAttribute("cx", String(badgePos.x));
+      badge.setAttribute("cy", String(badgePos.y));
+      badge.setAttribute("r", String(badgeR));
+      badge.setAttribute("fill", theme.bg);
+      badge.setAttribute("stroke", theme.ring);
+      badge.setAttribute("stroke-width", "1.4");
+      svg.appendChild(badge);
+
+      const label = document.createElementNS(ns, "text");
+      label.setAttribute("x", String(badgePos.x));
+      label.setAttribute("y", String(badgePos.y + 0.5));
+      label.setAttribute("text-anchor", "middle");
+      label.setAttribute("dominant-baseline", "central");
+      label.setAttribute("fill", theme.fg);
+      label.setAttribute("font-size", theme.label.length > 3 ? "5.5" : "7");
+      label.setAttribute("font-weight", "800");
+      label.textContent = theme.label;
+      svg.appendChild(label);
+    }
+
+    startAngle = endAngle;
+  }
+
   wrapper.appendChild(svg);
+
+  // Render center count with DOM so mobile WebViews never drop the number.
+  const centerSize = Math.round(size * 0.48);
+  const centerBadge = document.createElement("span");
+  centerBadge.textContent =
+    total >= 1000 ? `${Math.round(total / 1000)}k` : String(total);
+  Object.assign(centerBadge.style, {
+    position: "absolute",
+    left: "50%",
+    top: "50%",
+    transform: "translate(-50%, -50%)",
+    width: `${centerSize}px`,
+    height: `${centerSize}px`,
+    borderRadius: "9999px",
+    backgroundColor: "#0f172a",
+    color: "#ffffff",
+    border: "2px solid #ffffff",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    fontSize: total >= 100 ? "10px" : "12px",
+    fontWeight: "800",
+    lineHeight: "1",
+    fontFamily:
+      '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+    pointerEvents: "none",
+    zIndex: "2",
+  });
+  wrapper.appendChild(centerBadge);
+
   return wrapper;
 }
 
@@ -833,6 +857,9 @@ export default function StationMap({
 
     let isMounted = true;
 
+    // Register the proxy worker upfront so first load avoids gateway MIME failures.
+    trySetMapLibreWorkerUrl(WORKER_PROXY_URL);
+
     const resolvedStyle = resolveMapStyle();
     const map = new maplibregl.Map({
       container,
@@ -900,6 +927,7 @@ export default function StationMap({
 
     const syncLayers = () => {
       stripPoliticalLayers(map);
+      stripMapStyleNoise(map);
       registerAllBrandIcons(map, internalRef.current.stations);
 
       if (!map.getSource("stations")) {
@@ -1002,7 +1030,9 @@ export default function StationMap({
     };
 
     const handleStyleData = () => {
-      if (internalRef.current.loaded) stripPoliticalLayers(map);
+      if (!internalRef.current.loaded) return;
+      stripPoliticalLayers(map);
+      stripMapStyleNoise(map);
     };
 
     const handleMapError = (e: { error?: { message?: string } }) => {

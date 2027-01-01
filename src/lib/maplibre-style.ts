@@ -20,9 +20,36 @@ const POLITICAL_LAYER_PATTERNS = [
   "place_region",
 ];
 
+const SHIELD_NOISE_PATTERNS = ["shield", "highway-shield", "road_shield"];
+
 export function resolveMapStyle(): string {
   const envUrl = process.env.NEXT_PUBLIC_MAPLIBRE_STYLE_URL?.trim();
   return envUrl && envUrl.length > 0 ? envUrl : DEFAULT_STYLE_URL;
+}
+
+function hasNullFilterOperand(filter: unknown): boolean {
+  if (filter === null || filter === undefined) return false;
+  if (!Array.isArray(filter) || filter.length === 0) return false;
+
+  const [op, ...args] = filter;
+  if (typeof op === "string") {
+    if (["==", "!=", "<", "<=", ">", ">="].includes(op)) {
+      if (args.some((arg) => arg === null)) return true;
+    }
+    if (op === "in" || op === "!in") {
+      if (args.slice(1).some((arg) => arg === null)) return true;
+    }
+  }
+
+  return filter.some((item) => hasNullFilterOperand(item));
+}
+
+function isNoisyShieldLayer(layer: LayerSpecification): boolean {
+  const id = String(layer.id || "").toLowerCase();
+  const filter =
+    "filter" in layer ? (layer.filter as FilterSpecification | unknown) : undefined;
+  const matchesShield = SHIELD_NOISE_PATTERNS.some((token) => id.includes(token));
+  return matchesShield && hasNullFilterOperand(filter);
 }
 
 export function stripPoliticalLayers(map: LibreMap): void {
@@ -40,23 +67,44 @@ export function stripPoliticalLayers(map: LibreMap): void {
       (token) => id.includes(token) || sourceLayer.includes(token)
     );
 
-    if (isPolitical && map.getLayer(layer.id)) {
-      map.removeLayer(layer.id);
+    if (!isPolitical) continue;
+
+    try {
+      if (map.getLayer(layer.id)) {
+        map.removeLayer(layer.id);
+      }
+    } catch {
+      // Ignore layers already removed during style transitions.
     }
   }
 }
 
-function hasNullComparison(filter: FilterSpecification | unknown): boolean {
-  if (!Array.isArray(filter)) return false;
-  const [op, a, b] = filter;
-  if (
-    typeof op === "string" &&
-    ["==", "!=", "<", "<=", ">", ">="].includes(op) &&
-    (a === null || b === null)
-  ) {
-    return true;
+export function stripMapStyleNoise(map: LibreMap): void {
+  const style = map.getStyle();
+  if (!style?.layers) return;
+
+  for (const layer of style.layers) {
+    if (!isNoisyShieldLayer(layer)) continue;
+
+    try {
+      if (map.getLayer(layer.id)) {
+        map.removeLayer(layer.id);
+      }
+    } catch {
+      // Ignore layers already removed during style transitions.
+    }
   }
-  return filter.some((item) => hasNullComparison(item));
+}
+
+export function sanitizeStyleFilterNoise(
+  spec: StyleSpecification
+): StyleSpecification {
+  if (!Array.isArray(spec.layers)) return spec;
+
+  return {
+    ...spec,
+    layers: spec.layers.filter((layer) => !isNoisyShieldLayer(layer)),
+  };
 }
 
 export function sanitizeStyleSpec(spec: StyleSpecification): StyleSpecification {
@@ -68,16 +116,13 @@ export function sanitizeStyleSpec(spec: StyleSpecification): StyleSpecification 
         )
       : spec.glyphs;
 
-  const layers: LayerSpecification[] = (spec.layers ?? [])
-    .filter((layer) => {
-        const id = layer.id.toLowerCase();
-        const filter = "filter" in layer ? layer.filter : undefined;
-        if (id.includes("shield") && hasNullComparison(filter)) {
-        return false;
-        }
-        return true;
-    })
-    .map((layer) => {
+  const filteredSpec = sanitizeStyleFilterNoise({
+    ...spec,
+    glyphs,
+  });
+
+  const layers: LayerSpecification[] = (filteredSpec.layers ?? []).map(
+    (layer) => {
       if (layer.type === "symbol" && layer.layout) {
         const currentFont = layer.layout["text-font"];
         const needsFontFix =
@@ -96,11 +141,11 @@ export function sanitizeStyleSpec(spec: StyleSpecification): StyleSpecification 
         }
       }
       return layer;
-    });
+    }
+  );
 
   return {
-    ...spec,
-    glyphs,
+    ...filteredSpec,
     layers,
   };
 }
