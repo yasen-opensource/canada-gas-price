@@ -1,23 +1,23 @@
 # ⛽ Canada Gas Price
 
-A high-performance, persistent, bilingual (EN / 中文) gas price tracker for Canada covering **Québec (QC)**, **Ontario (ON)**, **British Columbia (BC)**, and **Alberta (AB)**.
+A high-performance, persistent, bilingual (EN / 中文) gas price tracker for Canada covering all **10 provinces and 3 territories** (`CA-BC`, `CA-AB`, `CA-SK`, `CA-MB`, `CA-ON`, `CA-QC`, `CA-NB`, `CA-NS`, `CA-PE`, `CA-NL`, `CA-YT`, `CA-NT`, and `CA-NU`).
 
-Built with **Next.js (App Router)**, **Leaflet**, **Recharts**, and **TanStack React Query**, it combines interactive map exploration with real-time/official price synchronization and smooth navigation state persistence.
+Built with **Next.js 16.5 (App Router & Turbopack)**, **MapLibre GL JS v6**, **Recharts**, and **TanStack React Query**, it combines a borderless interactive map experience with regional/official price synchronization, multi-provider navigation, and smooth state persistence.
 
 ---
 
 ## ✨ Key Features
 
-- **Cross-Province Coverage**: Supports `CA-QC`, `CA-ON`, `CA-BC`, and `CA-AB` with automatic region inference from station address or coordinates.
-- **Interactive Map Exploration**: Built with **Leaflet** and **OpenStreetMap** via Overpass API, featuring address/postal code search, browser geolocation, and instant marker popups.
-- **Seamless State Persistence**: Uses `sessionStorage` hydration (`gas_stations_cache_v1` & `gas_map_view_v1`) in both the map view and station detail pages so navigating **Map → Station Details → Back to Map** restores viewport and markers instantly with zero flicker.
-- **Synchronized Pricing & Fallbacks**: Map popups (`StationPopup`) and detail pages (`station/[id]`) share the same **React Query** cache (`["prices", area]`) and hierarchical fallback logic:
+- **Nationwide Canadian Coverage**: Supports all 10 provinces and 3 territories with address-first region inference and coordinate-based fallback.
+- **Interactive Map Exploration**: Built with **MapLibre GL JS v6** (local worker serving via `/maplibre-gl-worker.mjs`), **OpenFreeMap** tiles (with political layer stripping and style/font sanitization), station clustering, interactive popups with `QueryClientProvider` context isolation, and user-location indicators.
+- **Seamless State Persistence**: Uses `sessionStorage` hydration (`gas_stations_cache_v1` & `gas_map_view_v1`) across map and detail views so navigating **Map → Station Details → Back to Map** restores viewport and markers cleanly.
+- **Synchronized Pricing & Fallbacks**: Map popups (`StationPopup`) and detail pages (`station/[id]`) share React Query caching (`["prices", area]`) and hierarchical fallbacks:
   1. Direct Station Price (`station.prices`)
   2. Newest Official / Trend Data (`referencePrices` vs. `/api/prices` `latest`)
-  3. Regional Baseline Fallback (e.g., `169.1¢` / `178.1¢` / `187.1¢` / `181.1¢` for QC)
-- **Multi-Fuel Trend Visualization**: Responsive **Recharts** line charts displaying historical trends across 4 fuel types (**Regular**, **Midgrade**, **Premium**, **Diesel**) with formatted tooltips and legends.
-- **Bilingual UI**: Powered by `next-intl` with full English and Simplified Chinese (`EN | 中文`) support.
-- **One-Click Navigation**: Direct Google Maps turn-by-turn directions from both map popups and station detail pages.
+  3. Regional Baseline Fallback (per-province/territory reference baselines)
+- **Multi-Fuel Trend Visualization**: Responsive **Recharts** line charts displaying historical trends across fuel types (**Regular**, **Midgrade**, **Premium**, **Diesel**) with formatted tooltips and legends.
+- **Bilingual UI**: Powered by `next-intl` with English and Simplified Chinese (`EN | 中文`) support.
+- **Multi-Provider Navigation**: Launch directions in Google Maps, Apple Maps, Waze, Petal Maps, Amap, Baidu Maps, Tencent Maps, or OSM, with coordinate copy fallbacks.
 
 ---
 
@@ -25,13 +25,13 @@ Built with **Next.js (App Router)**, **Leaflet**, **Recharts**, and **TanStack R
 
 | Layer | Technology |
 | :--- | :--- |
-| **Framework** | Next.js (App Router, Turbopack), React, TypeScript |
+| **Framework** | Next.js 16.5 (App Router, Turbopack), React, TypeScript |
 | **Styling** | Tailwind CSS |
-| **Maps & Geo** | Leaflet, React Leaflet, Overpass API (OpenStreetMap) |
+| **Maps & Geo** | MapLibre GL JS v6, OpenFreeMap tiles, OpenStreetMap / Overpass API |
 | **Charts** | Recharts |
 | **State & Caching** | TanStack React Query + `sessionStorage` hydration |
 | **i18n** | `next-intl` (`en` / `zh`) |
-| **Data Feeds** | Régie de l'énergie (Québec) & Provincial Open Data CSVs |
+| **Hosting** | Azure Web App |
 
 ---
 
@@ -41,23 +41,27 @@ Built with **Next.js (App Router)**, **Leaflet**, **Recharts**, and **TanStack R
 src/
 ├── app/
 │   ├── [locale]/
-│   │   ├── page.tsx                  # Home page: SearchBar, MapView, mobile station list
+│   │   ├── page.tsx                  # Home page: SearchBar, StationMap, station list
 │   │   └── station/[id]/page.tsx     # Station detail page: prices, reference date, trend chart
 │   └── api/
 │       ├── geocode/route.ts          # Address & postal code geocoding
 │       ├── prices/route.ts           # Regional price trends & latest official data
-│       └── stations/route.ts         # Overpass API / live station lookup
+│       └── stations/route.ts         # Station lookup & clustering inputs
 ├── components/
-│   ├── MapView.tsx                   # Leaflet map with sessionStorage persistence
-│   ├── StationPopup.tsx              # Synchronized map popup with Details & Navigate buttons
-│   ├── PriceChart.tsx                # 4-fuel-type Recharts trend visualization
+│   ├── StationMap.tsx                # MapLibre GL JS v6 map, clustering, user location & popups
+│   ├── StationPopup.tsx              # Synchronized map popup with Details & multi-provider Navigate
+│   ├── PriceChart.tsx                # Multi-fuel Recharts trend visualization
 │   ├── SearchBar.tsx                 # Search input + geolocation trigger
-│   └── NavigationButton.tsx          # Google Maps directions button
+│   └── NavigationButton.tsx          # Directions launch helper
 └── lib/
+    ├── maplibre-style.ts             # Style resolution, political layer removal & sanitization
+    ├── map-provider.ts               # Directions URL/scheme builders & platform detection
     ├── gas-open-data.ts              # Open Data CSV & official price parsing + fallbacks
-    ├── quebec-live-api.ts            # Live Québec stations.geojson.gz helper (in progress)
+    ├── quebec-live-api.ts            # Live Québec stations.geojson.gz helper
     ├── types.ts                      # Shared TypeScript interfaces
     └── utils.ts                      # Formatting helpers (formatPrice, etc.)
+docs/
+└── open_data_sources_api_reference.md # Detailed open data feeds, schemas & API reference
 ```
 
 ---
@@ -76,6 +80,10 @@ cd canada-gas-price
 npm install
 ```
 
+### Environment Variables
+
+- `NEXT_PUBLIC_MAPLIBRE_STYLE_URL` (optional): Custom MapLibre style JSON URL for production/Azure Web App builds.
+
 ### Run Locally
 
 ```bash
@@ -86,7 +94,7 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ### Troubleshooting Local TLS (`SELF_SIGNED_CERT_IN_CHAIN`)
 
-If you are behind a corporate proxy, VPN, or antivirus SSL inspection and see `SELF_SIGNED_CERT_IN_CHAIN` when fetching Overpass API or Open Data feeds in **local development**:
+If you are behind a corporate proxy, VPN, or antivirus SSL inspection and see `SELF_SIGNED_CERT_IN_CHAIN` when fetching external feeds in **local development**:
 
 **PowerShell (temporary for current session):**
 ```powershell
@@ -101,23 +109,25 @@ npm run dev
 
 ---
 
-## 📊 Data Sources
+## 📊 Data Sources & API Reference
 
-- **Station Locations**: [OpenStreetMap](https://www.openstreetmap.org/) via Overpass API.
-- **Québec Real-Time Prices**: [Régie essence Québec](https://regieessencequebec.ca/) (`https://regieessencequebec.ca/stations.geojson.gz`, gzipped GeoJSON updated frequently) & [Données Québec](https://www.donneesquebec.ca/recherche/dataset/reqc-prix) (CC-BY 4.0).
-- **Historical / Provincial Trends**: Open Data pump price CSV feeds (used as baseline/trend series where live station-level feeds are unavailable).
+For full endpoint specifications, dataset schemas, licensing notes, and fallback behavior, see [`docs/open_data_sources_api_reference.md`](docs/open_data_sources_api_reference.md).
+
+- **Station Locations**: OpenStreetMap via Overpass API.
+- **Québec Real-Time & Official Feeds**: Régie essence Québec (`stations.geojson.gz`) and Données Québec.
+- **Provincial / Territorial Trends**: Open Data pump price CSV feeds and regional baseline fallbacks.
 
 ---
 
 ## 🗺️ Roadmap
 
-- [x] Cross-province support (`QC`, `ON`, `BC`, `AB`)
+- [x] Nationwide Canadian coverage (10 provinces + 3 territories)
+- [x] Migration to MapLibre GL JS v6 with Turbopack worker serving & style sanitization
+- [x] `QueryClientProvider` context isolation and error boundaries for map popups
 - [x] `sessionStorage` hydration to prevent marker loss on navigation
 - [x] Synchronized React Query caching (`["prices", area]`) between Map Popups & Detail Pages
-- [x] 4-fuel-type Recharts trend chart with legends and tooltip formatting
-- [x] Leaflet popup button styling fix (`!text-white` override)
-- [ ] Complete migration from Ontario monthly CSV to live Québec `stations.geojson.gz` feed for real-time pump prices
-- [ ] Integrate daily historical CSV from Données Québec for 90-day QC trend charts
+- [ ] Expand live station-level price feeds beyond baseline/regional fallbacks where available
+- [ ] Harden upstream server fetches against TLS interception in restricted environments
 
 ---
 
