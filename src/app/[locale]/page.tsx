@@ -31,6 +31,19 @@ type StationWithRef = Station & {
   source?: string;
 };
 
+const FALLBACK_CANADA_HUBS: StationWithRef[] = [
+  { id: "hub-bc-van", brand: "Chevron", name: "Vancouver", address: "Vancouver, BC", lat: 49.2827, lng: -123.1207, prices: {}, source: "canada-city-hubs" },
+  { id: "hub-ab-cal", brand: "Petro-Canada", name: "Calgary", address: "Calgary, AB", lat: 51.0447, lng: -114.0719, prices: {}, source: "canada-city-hubs" },
+  { id: "hub-ab-edm", brand: "Esso", name: "Edmonton", address: "Edmonton, AB", lat: 53.5461, lng: -113.4938, prices: {}, source: "canada-city-hubs" },
+  { id: "hub-sk-reg", brand: "Costco", name: "Regina", address: "Regina, SK", lat: 50.4452, lng: -104.6189, prices: {}, source: "canada-city-hubs" },
+  { id: "hub-mb-wpg", brand: "Shell", name: "Winnipeg", address: "Winnipeg, MB", lat: 49.8951, lng: -97.1384, prices: {}, source: "canada-city-hubs" },
+  { id: "hub-on-tor", brand: "Esso", name: "Toronto", address: "Toronto, ON", lat: 43.6532, lng: -79.3832, prices: {}, source: "canada-city-hubs" },
+  { id: "hub-on-ott", brand: "Petro-Canada", name: "Ottawa", address: "Ottawa, ON", lat: 45.4215, lng: -75.6972, prices: {}, source: "canada-city-hubs" },
+  { id: "hub-qc-mtl", brand: "Petro-Canada", name: "Montreal", address: "Montreal, QC", lat: 45.5017, lng: -73.5673, prices: {}, source: "canada-city-hubs" },
+  { id: "hub-qc-que", brand: "Shell", name: "Quebec City", address: "Quebec City, QC", lat: 46.8139, lng: -71.208, prices: {}, source: "canada-city-hubs" },
+  { id: "hub-ns-hfx", brand: "Esso", name: "Halifax", address: "Halifax, NS", lat: 44.6488, lng: -63.5752, prices: {}, source: "canada-city-hubs" },
+];
+
 const StationMap = dynamic(() => import("@/components/StationMap"), {
   ssr: false,
   loading: () => (
@@ -204,10 +217,11 @@ export default function HomePage() {
 
   const visibleStations = useMemo(() => {
     if (zoom <= 5.5) {
-      return stations.filter(
+      const hubs = stations.filter(
         (s) =>
           String(s.id).startsWith("hub-") || s.source === "canada-city-hubs"
       );
+      return hubs.length > 0 ? hubs : FALLBACK_CANADA_HUBS;
     }
     return stations;
   }, [zoom, stations]);
