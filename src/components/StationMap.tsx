@@ -535,15 +535,19 @@ function syncUserLocationLayer(map: LibreMap, coords: [number, number] | null) {
   }
 }
 
-function applyMapLibreWorkerUrl(url: string) {
-  const libre = maplibregl as unknown as {
-    workerUrl?: string;
-    setWorkerUrl?: (u: string) => void;
-  };
-  if (typeof libre.setWorkerUrl === "function") {
-    libre.setWorkerUrl(url);
+function trySetMapLibreWorkerUrl(url: string): boolean {
+  try {
+    const libre = maplibregl as unknown as {
+      setWorkerUrl?: (u: string) => void;
+    };
+    if (typeof libre.setWorkerUrl === "function") {
+      libre.setWorkerUrl(url);
+      return true;
+    }
+  } catch {
+    // ESM namespace object is non-extensible; ignore and rely on UI notice.
   }
-  libre.workerUrl = url;
+  return false;
 }
 
 export default function StationMap({
@@ -565,6 +569,7 @@ export default function StationMap({
   const popupRef = useRef<LibrePopup | null>(null);
   const popupRootRef = useRef<Root | null>(null);
   const viewportTimerRef = useRef<number | null>(null);
+  const retryTimerRef = useRef<number | null>(null);
   const workerRetryAttemptedRef = useRef(false);
   const [mapInstanceKey, setMapInstanceKey] = useState(0);
   const [workerNotice, setWorkerNotice] = useState<{
@@ -807,11 +812,17 @@ export default function StationMap({
   };
 
   const triggerManualWorkerRetry = () => {
+    if (retryTimerRef.current !== null) {
+      window.clearTimeout(retryTimerRef.current);
+      retryTimerRef.current = null;
+    }
     workerRetryAttemptedRef.current = false;
-    applyMapLibreWorkerUrl(WORKER_PROXY_URL);
+    const applied = trySetMapLibreWorkerUrl(WORKER_PROXY_URL);
     setWorkerNotice({
       severity: "info",
-      message: "Retrying map worker via /api/map-worker...",
+      message: applied
+        ? "Retrying map worker via /api/map-worker..."
+        : "Reloading map view...",
     });
     setMapInstanceKey((k) => k + 1);
   };
@@ -819,6 +830,8 @@ export default function StationMap({
   useEffect(() => {
     const container = containerRef.current;
     if (!container || mapRef.current) return;
+
+    let isMounted = true;
 
     const resolvedStyle = resolveMapStyle();
     const map = new maplibregl.Map({
@@ -966,7 +979,7 @@ export default function StationMap({
       }
 
       internalRef.current.loaded = true;
-      setWorkerNotice(null);
+      if (isMounted) setWorkerNotice(null);
       const source = map.getSource("stations") as GeoJSONSource | undefined;
       source?.setData(toGeoJson(internalRef.current.stations));
       syncUserLocationLayer(map, internalRef.current.userLocation);
@@ -993,34 +1006,44 @@ export default function StationMap({
     };
 
     const handleMapError = (e: { error?: { message?: string } }) => {
-      const msg = e?.error?.message || "";
+      if (!isMounted) return;
+      const msg = e?.error?.message ?? "";
       if (!msg) return;
+
+      const lower = msg.toLowerCase();
+      if (lower.includes("workerurl") || lower.includes("not extensible")) {
+        workerRetryAttemptedRef.current = true;
+        setWorkerNotice({
+          severity: "error",
+          message:
+            "MapLibre worker URL cannot be overridden in this bundle. Station list remains available below.",
+        });
+        return;
+      }
+
       console.warn("MapLibre error:", msg);
 
       const isWorkerFailure =
-        msg.toLowerCase().includes("worker") ||
-        msg.toLowerCase().includes("module script");
+        lower.includes("worker") || lower.includes("module script");
 
-      if (isWorkerFailure) {
-        if (!workerRetryAttemptedRef.current) {
-          workerRetryAttemptedRef.current = true;
-          applyMapLibreWorkerUrl(WORKER_PROXY_URL);
-          setWorkerNotice({
-            severity: "info",
-            message:
-              "Map worker blocked by gateway; switching to /api/map-worker fallback...",
-          });
-          window.setTimeout(() => {
-            setMapInstanceKey((k) => k + 1);
-          }, 50);
-        } else {
-          setWorkerNotice({
-            severity: "error",
-            message:
-              "Map tile worker failed to load. Station list remains available below.",
-          });
-        }
+      if (!isWorkerFailure) return;
+
+      if (!workerRetryAttemptedRef.current) {
+        workerRetryAttemptedRef.current = true;
+        const applied = trySetMapLibreWorkerUrl(WORKER_PROXY_URL);
+        setWorkerNotice({
+          severity: "info",
+          message: applied
+            ? "Map worker blocked by gateway; /api/map-worker fallback registered. Click Retry Map to reinitialize."
+            : "Map worker blocked by gateway; verify /api/map-worker on Azure Web App.",
+        });
+        return;
       }
+
+      setWorkerNotice({
+        severity: "error",
+        message: "Map tile worker failed to load. Station list remains available below.",
+      });
     };
 
     map.on("styleimagemissing", handleStyleImageMissing);
@@ -1037,7 +1060,12 @@ export default function StationMap({
     }
 
     return () => {
+      isMounted = false;
       if (viewportTimerRef.current) window.clearTimeout(viewportTimerRef.current);
+      if (retryTimerRef.current !== null) {
+        window.clearTimeout(retryTimerRef.current);
+        retryTimerRef.current = null;
+      }
       map.off("styleimagemissing", handleStyleImageMissing);
       map.off("load", syncLayers);
       map.off("style.load", syncLayers);
