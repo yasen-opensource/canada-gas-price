@@ -3,7 +3,9 @@
 import React, { useEffect, useMemo, useRef } from "react";
 import * as maplibregl from "maplibre-gl";
 import type {
+  ExpressionSpecification,
   GeoJSONSource,
+  GeoJSONSourceSpecification,
   Map as LibreMap,
   Marker as LibreMarker,
   Popup as LibrePopup,
@@ -244,6 +246,58 @@ function buildClusterPropertiesSpec(): Record<string, unknown> {
   return props;
 }
 
+/**
+ * 与 buildClusterPieExpression 保持完全一致的规范化签名（按 BRAND_KEYS 顺序，无尾逗号）
+ */
+function buildCanonicalClusterSig(
+  props: Record<string, unknown>,
+  pointCount: number
+): string {
+  const parts: string[] = [];
+  for (const key of BRAND_KEYS) {
+    const c = Number(props[`cnt_${key}`] || 0);
+    if (c > 0) parts.push(`${key}:${c}`);
+  }
+  return `${pointCount}|${parts.join(",")}`;
+}
+
+function buildClusterPieExpression(): ExpressionSpecification {
+  const parts: ExpressionSpecification[] = [];
+  for (let i = 0; i < BRAND_KEYS.length; i++) {
+    const key = BRAND_KEYS[i];
+    const prop = `cnt_${key}`;
+    const hasPrev =
+      i === 0
+        ? (false as unknown as ExpressionSpecification)
+        : ([
+            "any",
+            ...BRAND_KEYS.slice(0, i).map(
+              (prevKey) => [">", ["coalesce", ["get", `cnt_${prevKey}`], 0], 0]
+            ),
+          ] as ExpressionSpecification);
+
+    const prefix: ExpressionSpecification =
+      i === 0
+        ? ("" as unknown as ExpressionSpecification)
+        : (["case", hasPrev, ",", ""] as ExpressionSpecification);
+
+    parts.push([
+      "case",
+      [">", ["coalesce", ["get", prop], 0], 0],
+      ["concat", prefix, key, ":", ["to-string", ["get", prop]]],
+      "",
+    ] as ExpressionSpecification);
+  }
+
+  return [
+    "concat",
+    "cluster-pie-",
+    ["to-string", ["get", "point_count"]],
+    "|",
+    ["concat", ...parts],
+  ] as ExpressionSpecification;
+}
+
 function createClusterPieImage(
   counts: Array<{ key: string; count: number }>,
   total: number
@@ -271,9 +325,11 @@ function createClusterPieImage(
   ctx.fill();
   ctx.restore();
 
-  // 按品牌数量比例绘制扇面
+  // 扇面绘制按数量降序，使主品牌更醒目
+  const drawList = [...counts].sort((a, b) => b.count - a.count);
+
   let startAngle = -Math.PI / 2;
-  for (const item of counts) {
+  for (const item of drawList) {
     if (item.count <= 0) continue;
     const theme = BRAND_THEMES[item.key] || BRAND_THEMES.default;
     const sliceAngle = (item.count / safeTotal) * Math.PI * 2;
@@ -286,35 +342,36 @@ function createClusterPieImage(
     ctx.fillStyle = theme.bg;
     ctx.fill();
 
-    // 扇面分隔线
-    if (counts.length > 1) {
+    if (drawList.length > 1) {
       ctx.lineWidth = 2.5;
       ctx.strokeStyle = "#ffffff";
       ctx.stroke();
     }
 
-    // 在扇面外环中点绘制对应品牌小徽标
-    const midAngle = startAngle + sliceAngle / 2;
-    const badgeR = outerR * 0.69;
-    const bx = cx + Math.cos(midAngle) * badgeR;
-    const by = cy + Math.sin(midAngle) * badgeR;
-    const miniR = sliceAngle < 0.65 ? 11 : 15;
+    // 扇面足够宽时绘制品牌徽标，避免多品牌拥挤重叠
+    if (sliceAngle >= 0.42 || drawList.length <= 4) {
+      const midAngle = startAngle + sliceAngle / 2;
+      const badgeR = outerR * 0.69;
+      const bx = cx + Math.cos(midAngle) * badgeR;
+      const by = cy + Math.sin(midAngle) * badgeR;
+      const miniR = sliceAngle < 0.7 ? 11 : 15;
 
-    ctx.beginPath();
-    ctx.arc(bx, by, miniR, 0, Math.PI * 2);
-    ctx.fillStyle = theme.bg;
-    ctx.fill();
-    ctx.lineWidth = 2;
-    ctx.strokeStyle = theme.ring;
-    ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(bx, by, miniR, 0, Math.PI * 2);
+      ctx.fillStyle = theme.bg;
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = theme.ring;
+      ctx.stroke();
 
-    ctx.fillStyle = theme.fg;
-    const miniFont =
-      theme.label.length > 4 ? 7 : theme.label.length > 2 ? 9 : 12;
-    ctx.font = `800 ${miniFont}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`;
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.fillText(theme.label, bx, by + 0.5);
+      ctx.fillStyle = theme.fg;
+      const miniFont =
+        theme.label.length > 4 ? 7 : theme.label.length > 2 ? 9 : 12;
+      ctx.font = `800 ${miniFont}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(theme.label, bx, by + 0.5);
+    }
 
     startAngle = endAngle;
   }
@@ -326,7 +383,7 @@ function createClusterPieImage(
   ctx.strokeStyle = "#ffffff";
   ctx.stroke();
 
-  // 中心总数圆章（同时显示聚合数量）
+  // 中心总数圆章
   const centerR = 23;
   ctx.beginPath();
   ctx.arc(cx, cy, centerR, 0, Math.PI * 2);
@@ -489,7 +546,7 @@ export default function StationMap({
   const popupRef = useRef<LibrePopup | null>(null);
   const popupRootRef = useRef<Root | null>(null);
   const loadedRef = useRef(false);
-  const pieSignatureRef = useRef<string>("");
+  const pieExprAppliedRef = useRef(false);
 
   const stationsRef = useRef<Station[]>(stations);
   const onSelectStationRef = useRef(onSelectStation);
@@ -533,130 +590,45 @@ export default function StationMap({
   };
 
   const syncClusterPieIcons = (map: LibreMap) => {
-    if (!map.getLayer("clusters")) return;
+    if (!map.getLayer("clusters") || !map.getLayer("cluster-pie")) return;
+
+    if (!pieExprAppliedRef.current) {
+      map.setLayoutProperty(
+        "cluster-pie",
+        "icon-image",
+        buildClusterPieExpression()
+      );
+      pieExprAppliedRef.current = true;
+    }
+
     const features = map.queryRenderedFeatures(undefined, {
       layers: ["clusters"],
     });
     if (!features || features.length === 0) return;
 
-    let changed = false;
-    const nextSignatureParts: string[] = [];
+    const seen = new Set<string>();
+    const limit = Math.min(features.length, 80);
 
-    for (const feat of features) {
-      const props = feat.properties || {};
+    for (let i = 0; i < limit; i++) {
+      const props = features[i].properties || {};
       const pointCount = Number(props.point_count || 0);
       if (pointCount <= 0) continue;
+
+      const sig = buildCanonicalClusterSig(props, pointCount);
+      if (seen.has(sig)) continue;
+      seen.add(sig);
+
+      const iconId = `cluster-pie-${sig}`;
+      if (map.hasImage(iconId)) continue;
 
       const counts: Array<{ key: string; count: number }> = [];
       for (const key of BRAND_KEYS) {
         const c = Number(props[`cnt_${key}`] || 0);
         if (c > 0) counts.push({ key, count: c });
       }
-      counts.sort((a, b) => b.count - a.count);
 
-      const sig = `${pointCount}|${counts.map((x) => `${x.key}:${x.count}`).join(",")}`;
-      const iconId = `cluster-pie-${sig}`;
-      nextSignatureParts.push(iconId);
-
-      if (!map.hasImage(iconId)) {
-        const imgData = createClusterPieImage(counts, pointCount);
-        map.addImage(iconId, imgData, { pixelRatio: 2 });
-        changed = true;
-      }
-    }
-
-    const joined = nextSignatureParts.sort().join(";");
-    if (changed || joined !== pieSignatureRef.current) {
-      pieSignatureRef.current = joined;
-      if (map.getLayer("cluster-pie")) {
-        map.setLayoutProperty("cluster-pie", "icon-image", [
-          "concat",
-          "cluster-pie-",
-          ["to-string", ["get", "point_count"]],
-          "|",
-          [
-            "concat",
-            [
-              "case",
-              [">", ["coalesce", ["get", "cnt_petro-canada"], 0], 0],
-              ["concat", "petro-canada:", ["to-string", ["get", "cnt_petro-canada"]], ","],
-              "",
-            ],
-            [
-              "case",
-              [">", ["coalesce", ["get", "cnt_esso"], 0], 0],
-              ["concat", "esso:", ["to-string", ["get", "cnt_esso"]], ","],
-              "",
-            ],
-            [
-              "case",
-              [">", ["coalesce", ["get", "cnt_shell"], 0], 0],
-              ["concat", "shell:", ["to-string", ["get", "cnt_shell"]], ","],
-              "",
-            ],
-            [
-              "case",
-              [">", ["coalesce", ["get", "cnt_ultramar"], 0], 0],
-              ["concat", "ultramar:", ["to-string", ["get", "cnt_ultramar"]], ","],
-              "",
-            ],
-            [
-              "case",
-              [">", ["coalesce", ["get", "cnt_irving"], 0], 0],
-              ["concat", "irving:", ["to-string", ["get", "cnt_irving"]], ","],
-              "",
-            ],
-            [
-              "case",
-              [">", ["coalesce", ["get", "cnt_costco"], 0], 0],
-              ["concat", "costco:", ["to-string", ["get", "cnt_costco"]], ","],
-              "",
-            ],
-            [
-              "case",
-              [">", ["coalesce", ["get", "cnt_canadian-tire"], 0], 0],
-              ["concat", "canadian-tire:", ["to-string", ["get", "cnt_canadian-tire"]], ","],
-              "",
-            ],
-            [
-              "case",
-              [">", ["coalesce", ["get", "cnt_mobil"], 0], 0],
-              ["concat", "mobil:", ["to-string", ["get", "cnt_mobil"]], ","],
-              "",
-            ],
-            [
-              "case",
-              [">", ["coalesce", ["get", "cnt_chevron"], 0], 0],
-              ["concat", "chevron:", ["to-string", ["get", "cnt_chevron"]], ","],
-              "",
-            ],
-            [
-              "case",
-              [">", ["coalesce", ["get", "cnt_husky"], 0], 0],
-              ["concat", "husky:", ["to-string", ["get", "cnt_husky"]], ","],
-              "",
-            ],
-            [
-              "case",
-              [">", ["coalesce", ["get", "cnt_pioneer"], 0], 0],
-              ["concat", "pioneer:", ["to-string", ["get", "cnt_pioneer"]], ","],
-              "",
-            ],
-            [
-              "case",
-              [">", ["coalesce", ["get", "cnt_couche"], 0], 0],
-              ["concat", "couche:", ["to-string", ["get", "cnt_couche"]], ","],
-              "",
-            ],
-            [
-              "case",
-              [">", ["coalesce", ["get", "cnt_default"], 0], 0],
-              ["concat", "default:", ["to-string", ["get", "cnt_default"]], ","],
-              "",
-            ],
-          ],
-        ]);
-      }
+      const imgData = createClusterPieImage(counts, pointCount);
+      map.addImage(iconId, imgData, { pixelRatio: 2 });
     }
   };
 
@@ -794,20 +766,25 @@ export default function StationMap({
     const handleStyleImageMissing = (e: { id: string }) => {
       if (e.id.startsWith("brand-badge-")) {
         ensureBrandIcon(map, e.id.replace("brand-badge-", ""));
-      } else if (e.id.startsWith("cluster-pie-")) {
+        return;
+      }
+      if (e.id.startsWith("cluster-pie-")) {
         const rest = e.id.replace("cluster-pie-", "");
         const [countPart, listPart = ""] = rest.split("|");
         const total = Number(countPart) || 1;
         const counts = listPart
           .split(",")
+          .map((s) => s.trim())
           .filter(Boolean)
           .map((pair) => {
             const [key, num] = pair.split(":");
             return { key: key || "default", count: Number(num) || 1 };
           });
-        map.addImage(e.id, createClusterPieImage(counts, total), {
-          pixelRatio: 2,
-        });
+        if (!map.hasImage(e.id)) {
+          map.addImage(e.id, createClusterPieImage(counts, total), {
+            pixelRatio: 2,
+          });
+        }
       }
     };
 
@@ -831,20 +808,23 @@ export default function StationMap({
     };
 
     const syncLayers = () => {
+      pieExprAppliedRef.current = false;
       stripPoliticalLayers(map);
       registerAllBrandIcons(map);
 
       if (!map.getSource("stations")) {
-        map.addSource("stations", {
+        const sourceSpec: GeoJSONSourceSpecification = {
           type: "geojson",
           data: toGeoJson(stationsRef.current),
           cluster: true,
           clusterMaxZoom: 13,
           clusterRadius: 52,
-          clusterProperties: buildClusterPropertiesSpec(),
-        } as maplibregl.GeoJSONSourceSpecification);
+          clusterProperties:
+            buildClusterPropertiesSpec() as GeoJSONSourceSpecification["clusterProperties"],
+        };
+        map.addSource("stations", sourceSpec);
 
-        // 兜底圆圈（在扇面图标尚未生成前显示）
+        // 极低透明度兜底圆圈（避免遮挡扇面边缘）
         map.addLayer({
           id: "clusters",
           type: "circle",
@@ -853,7 +833,8 @@ export default function StationMap({
           paint: {
             "circle-color": "#0f766e",
             "circle-radius": 24,
-            "circle-stroke-width": 2,
+            "circle-opacity": 0.14,
+            "circle-stroke-width": 1.5,
             "circle-stroke-color": "#ffffff",
           },
         });
@@ -952,6 +933,12 @@ export default function StationMap({
       }
     };
 
+    const handleIdle = () => {
+      if (loadedRef.current) {
+        syncClusterPieIcons(map);
+      }
+    };
+
     const handleStyleData = () => {
       if (loadedRef.current) stripPoliticalLayers(map);
     };
@@ -976,6 +963,7 @@ export default function StationMap({
     map.on("load", syncLayers);
     map.on("style.load", syncLayers);
     map.on("moveend", handleMoveEnd);
+    map.on("idle", handleIdle);
     map.on("styledata", handleStyleData);
 
     mapRef.current = map;
@@ -989,6 +977,7 @@ export default function StationMap({
       map.off("load", syncLayers);
       map.off("style.load", syncLayers);
       map.off("moveend", handleMoveEnd);
+      map.off("idle", handleIdle);
       map.off("styledata", handleStyleData);
       geolocateRef.current = null;
       userMarkerRef.current?.remove();
@@ -999,6 +988,7 @@ export default function StationMap({
       map.remove();
       mapRef.current = null;
       loadedRef.current = false;
+      pieExprAppliedRef.current = false;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
