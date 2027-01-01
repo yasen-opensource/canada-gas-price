@@ -1,0 +1,212 @@
+[
+  {
+    "id": "osm-node-2130144288",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "NT-3, Fort Providence",
+    "lat": 61.308184,
+    "lng": -117.598972,
+    "region": "NT",
+    "source": "osm-seed-nt"
+  },
+  {
+    "id": "osm-node-2193374605",
+    "brand": "Petro-Canada",
+    "name": "Matonabee",
+    "address": "",
+    "lat": 62.452586,
+    "lng": -114.402471,
+    "region": "NT",
+    "source": "osm-seed-nt"
+  },
+  {
+    "id": "osm-node-2193374606",
+    "brand": "Matonabee",
+    "name": "Matonabee",
+    "address": "",
+    "lat": 62.453168,
+    "lng": -114.403442,
+    "region": "NT",
+    "source": "osm-seed-nt"
+  },
+  {
+    "id": "osm-node-3014749421",
+    "brand": "Fort Liard Fuel Centre",
+    "name": "Fort Liard Fuel Centre",
+    "address": "Poplar Road, Fort Liard",
+    "lat": 60.23948,
+    "lng": -123.473058,
+    "region": "NT",
+    "source": "osm-seed-nt"
+  },
+  {
+    "id": "osm-node-4947606925",
+    "brand": "Cherdon Enterprises Ltd",
+    "name": "Cherdon Enterprises Ltd",
+    "address": "NT-3 32km, Fort Providence",
+    "lat": 61.307211,
+    "lng": -117.59907,
+    "region": "NT",
+    "source": "osm-seed-nt"
+  },
+  {
+    "id": "osm-node-4947609871",
+    "brand": "Northern",
+    "name": "Northern",
+    "address": "DehCho Dr, Fort Providence",
+    "lat": 61.352194,
+    "lng": -117.652164,
+    "region": "NT",
+    "source": "osm-seed-nt"
+  },
+  {
+    "id": "osm-node-5161690281",
+    "brand": "Fort of the Forks",
+    "name": "Fort of the Forks",
+    "address": "Mackenzie Highway, Fort Simpson",
+    "lat": 61.833712,
+    "lng": -121.327815,
+    "region": "NT",
+    "source": "osm-seed-nt"
+  },
+  {
+    "id": "osm-node-5166476621",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "890 MacKenzie Highway, Hay River",
+    "lat": 60.817748,
+    "lng": -115.783493,
+    "region": "NT",
+    "source": "osm-seed-nt"
+  },
+  {
+    "id": "osm-node-5167272982",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "5000 Forrest Drive, Yellowknife",
+    "lat": 62.446165,
+    "lng": -114.389863,
+    "region": "NT",
+    "source": "osm-seed-nt"
+  },
+  {
+    "id": "osm-way-167648112",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "482 Range Lake Road, Yellowknife",
+    "lat": 62.44638,
+    "lng": -114.410814,
+    "region": "NT",
+    "source": "osm-seed-nt"
+  },
+  {
+    "id": "osm-way-167654189",
+    "brand": "Circle K",
+    "name": "Circle K",
+    "address": "5000 Forrest Drive, Yellowknife",
+    "lat": 62.445991,
+    "lng": -114.389905,
+    "region": "NT",
+    "source": "osm-seed-nt"
+  },
+  {
+    "id": "osm-way-169651174",
+    "brand": "Federated Co-operatives",
+    "name": "Co-op",
+    "address": "321 Old Airport Road, Yellowknife",
+    "lat": 62.450812,
+    "lng": -114.404042,
+    "region": "NT",
+    "source": "osm-seed-nt"
+  },
+  {
+    "id": "osm-way-248770523",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 62.825726,
+    "lng": -116.061537,
+    "region": "NT",
+    "source": "osm-seed-nt"
+  },
+  {
+    "id": "osm-way-407696817",
+    "brand": "Northern",
+    "name": "Northern",
+    "address": "9879 97 Avenue, Fort Simpson",
+    "lat": 61.861518,
+    "lng": -121.352851,
+    "region": "NT",
+    "source": "osm-seed-nt"
+  },
+  {
+    "id": "osm-way-504606825",
+    "brand": "Gastown",
+    "name": "Gastown",
+    "address": "356 Old Airport Road, Yellowknife",
+    "lat": 62.45985,
+    "lng": -114.412748,
+    "region": "NT",
+    "source": "osm-seed-nt"
+  },
+  {
+    "id": "osm-way-532421459",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "Main Street, Hay River",
+    "lat": 60.834698,
+    "lng": -115.75902,
+    "region": "NT",
+    "source": "osm-seed-nt"
+  },
+  {
+    "id": "osm-way-532421479",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "921 MacKenzie Highway, Hay River",
+    "lat": 60.813886,
+    "lng": -115.786653,
+    "region": "NT",
+    "source": "osm-seed-nt"
+  },
+  {
+    "id": "osm-way-1008177685",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 63.142893,
+    "lng": -117.264715,
+    "region": "NT",
+    "source": "osm-seed-nt"
+  },
+  {
+    "id": "osm-way-1346500424",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 63.225132,
+    "lng": -123.464957,
+    "region": "NT",
+    "source": "osm-seed-nt"
+  },
+  {
+    "id": "osm-way-1442258082",
+    "brand": "Twin Falls Motel",
+    "name": "Twin Falls Motel",
+    "address": "30 Northern Lights Rd, Enterprise",
+    "lat": 60.557896,
+    "lng": -116.142598,
+    "region": "NT",
+    "source": "osm-seed-nt"
+  },
+  {
+    "id": "osm-way-1532015278",
+    "brand": "Independent",
+    "name": "Monkey Tree Gas Bar Car Wash",
+    "address": "485 Range Lake Road, Yellowknife",
+    "lat": 62.445488,
+    "lng": -114.410046,
+    "region": "NT",
+    "source": "osm-seed-nt"
+  }
+]

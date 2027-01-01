@@ -1,0 +1,4482 @@
+[
+  {
+    "id": "osm-node-577808620",
+    "brand": "Scholtens",
+    "name": "Shell",
+    "address": "2049 Hanwell Road, Fredericton, New Brunswick",
+    "lat": 45.905765,
+    "lng": -66.750834,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-731383756",
+    "brand": "Canadian Tire",
+    "name": "Canadian Tire",
+    "address": "564 Rothesay Avenue, Saint John",
+    "lat": 45.313175,
+    "lng": -66.026134,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-731383761",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "570 Rothesay Avenue, Saint John",
+    "lat": 45.314139,
+    "lng": -66.025649,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-806886092",
+    "brand": "Irving Oil",
+    "name": "Irving Oil",
+    "address": "",
+    "lat": 45.27964,
+    "lng": -66.059786,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-833420459",
+    "brand": "Petro",
+    "name": "Petro-Pass",
+    "address": "",
+    "lat": 47.037718,
+    "lng": -67.770694,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-1376413292",
+    "brand": "Circle K",
+    "name": "Circle K",
+    "address": "414 Coverdale Road, Riverview, New Brunswick",
+    "lat": 46.065201,
+    "lng": -64.799386,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-1376623204",
+    "brand": "Sally's Convenience",
+    "name": "Sally's Convenience",
+    "address": "",
+    "lat": 46.162551,
+    "lng": -64.562411,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-1377283412",
+    "brand": "Irving",
+    "name": "Irving Fuels",
+    "address": "",
+    "lat": 46.086517,
+    "lng": -64.806499,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-1385392637",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "",
+    "lat": 46.230899,
+    "lng": -64.566525,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-1517331355",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "7552 Route 102, Browns Flat, New Brunswick",
+    "lat": 45.471981,
+    "lng": -66.134662,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-2272599773",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "32 Houlton Road",
+    "lat": 45.123217,
+    "lng": -67.348549,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-2840952884",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "1930 Mountain Road, Moncton",
+    "lat": 46.122372,
+    "lng": -64.852628,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-2841036950",
+    "brand": "RaceTrac",
+    "name": "RaceTrac",
+    "address": "1574 Mountain Road, Moncton, New Brunswick",
+    "lat": 46.115773,
+    "lng": -64.839264,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-2902771652",
+    "brand": "Coast Gas",
+    "name": "Betts General Store",
+    "address": "",
+    "lat": 45.752811,
+    "lng": -64.727272,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-3261519699",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "369 McLaughlin Drive, Moncton, New Brunswick",
+    "lat": 46.116616,
+    "lng": -64.784046,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-3468517618",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 45.664977,
+    "lng": -67.863065,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-3468526112",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 46.145015,
+    "lng": -67.839949,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-3472253461",
+    "brand": "Gas",
+    "name": "Gas",
+    "address": "",
+    "lat": 45.021176,
+    "lng": -67.559518,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-3863096690",
+    "brand": "Irving",
+    "name": "Irving Circle-K",
+    "address": "",
+    "lat": 47.019769,
+    "lng": -65.445031,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-3879287206",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "",
+    "lat": 46.096253,
+    "lng": -64.803836,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-3918811669",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "",
+    "lat": 46.096752,
+    "lng": -64.793218,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-3940815113",
+    "brand": "Shell",
+    "name": "Maliseet Fuels II",
+    "address": "",
+    "lat": 46.110556,
+    "lng": -67.570593,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-3955208179",
+    "brand": "Federated Co-operatives",
+    "name": "Co-op",
+    "address": "",
+    "lat": 46.45307,
+    "lng": -67.606396,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-4278099100",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "201 Restigouche Road",
+    "lat": 45.839648,
+    "lng": -66.493938,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-4278099398",
+    "brand": "Scholtens",
+    "name": "Scholtens",
+    "address": "201 Restigouche Road",
+    "lat": 45.839513,
+    "lng": -66.49386,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-4281283689",
+    "brand": "XTR",
+    "name": "XTR",
+    "address": "",
+    "lat": 45.405691,
+    "lng": -66.196853,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-4289611094",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "",
+    "lat": 45.731203,
+    "lng": -66.99787,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-4909760895",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "",
+    "lat": 46.441955,
+    "lng": -67.649227,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-4952504569",
+    "brand": "Somerset Market and Gas Bar",
+    "name": "Somerset Market and Gas Bar",
+    "address": "4302 Brooklyn Street, Somerset, Nova Scotia",
+    "lat": 45.073793,
+    "lng": -64.749079,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5052178749",
+    "brand": "Shoreline",
+    "name": "Shoreline",
+    "address": "",
+    "lat": 46.240278,
+    "lng": -64.52872,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5077837429",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "26 F. Tribe Road, Perth-Andover, New Brunswick",
+    "lat": 46.746372,
+    "lng": -67.713368,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5296485235",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "4237 Highway 12, South Alton, Nova Scotia",
+    "lat": 45.022765,
+    "lng": -64.538069,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5296485236",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "3220 Highway 1, ColdBrook, Nova Scotia",
+    "lat": 45.067519,
+    "lng": -64.565983,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5296485237",
+    "brand": "Sobeys",
+    "name": "Fast Fuel",
+    "address": "7203 Highway 1, ColdBrook, Nova Scotia",
+    "lat": 45.068242,
+    "lng": -64.565524,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5296485238",
+    "brand": "Wilsons",
+    "name": "Wilsons",
+    "address": "2 Toney Boulevard, Cambridge 32, Nova Scotia",
+    "lat": 45.066371,
+    "lng": -64.652361,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5298589090",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "3554 Highway 209, Advocate Harbour, Nova Scotia",
+    "lat": 45.339053,
+    "lng": -64.786354,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5298598022",
+    "brand": "Gulf",
+    "name": "Gulf",
+    "address": "8604 Main Street, Alma, New Brunswick",
+    "lat": 45.600877,
+    "lng": -64.946096,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5299384385",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "4 Cattail Ridge, Sackville, New Brunswick",
+    "lat": 45.894315,
+    "lng": -64.351253,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5299384386",
+    "brand": "XTR",
+    "name": "XTR",
+    "address": "6 Cherry Burton Road, Dorchester, New Brunswick",
+    "lat": 45.887118,
+    "lng": -64.498294,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5299398504",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "5183 NB-113, Haut-Lamèque",
+    "lat": 47.787803,
+    "lng": -64.636675,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5299398505",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "68 Rue Principale, Lamèque, New Brunswick",
+    "lat": 47.793227,
+    "lng": -64.649456,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5299402703",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "884 NB-113, Inkerman",
+    "lat": 47.667009,
+    "lng": -64.824794,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5300882192",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "767 North Napan Road, Miramichi, New Brunswick",
+    "lat": 47.006429,
+    "lng": -65.41969,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5300882193",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "189 King Street, Miramichi, New Brunswick",
+    "lat": 47.019588,
+    "lng": -65.442552,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5300882194",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "186 King Street, Miramichi, New Brunswick",
+    "lat": 47.019881,
+    "lng": -65.444827,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5300882195",
+    "brand": "Canadian Tire",
+    "name": "Canadian Tire",
+    "address": "105 Duke Street, Miramichi, New Brunswick",
+    "lat": 47.028775,
+    "lng": -65.470619,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5300882196",
+    "brand": "Papa Joe's",
+    "name": "Papa Joe's",
+    "address": "59 Nelson Street, Miramichi, New Brunswick",
+    "lat": 46.978715,
+    "lng": -65.548629,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5300882197",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "1050 1050 Water St, Miramichi, New Brunswick",
+    "lat": 47.015287,
+    "lng": -65.50636,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5300882198",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "2325 King George Highway, Miramichi, New Brunswick",
+    "lat": 47.025333,
+    "lng": -65.502167,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5300882199",
+    "brand": "Co-op",
+    "name": "Co-op",
+    "address": "100 Coughlan Street, Miramichi, New Brunswick",
+    "lat": 46.984593,
+    "lng": -65.539949,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5300882200",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "1709 King George Highway, Miramichi, New Brunswick",
+    "lat": 47.021483,
+    "lng": -65.533573,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5300901045",
+    "brand": "XTR",
+    "name": "XTR",
+    "address": "10894 Route 430, Trout Brook, New Brunswick",
+    "lat": 47.114998,
+    "lng": -65.791889,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5300904581",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "1765 Route 425, Sunny Corner",
+    "lat": 46.945794,
+    "lng": -65.814527,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5300908847",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "101 King George Highway, Miramichi, New Brunswick",
+    "lat": 46.973909,
+    "lng": -65.586898,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5300908848",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "247 Williamstown Road, Miramichi, New Brunswick",
+    "lat": 46.922948,
+    "lng": -65.653227,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5300908849",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "35 Route 425, Eel Ground, New Brunswick",
+    "lat": 46.969026,
+    "lng": -65.627158,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5300908850",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "363 King George Highway, Miramichi, New Brunswick",
+    "lat": 46.989668,
+    "lng": -65.575163,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5300917402",
+    "brand": "Route 118 Convenience",
+    "name": "Route 118 Convenience",
+    "address": "1777 Route 118, Doyles Brook",
+    "lat": 46.829921,
+    "lng": -65.76155,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5300917403",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "3179 Route 108, Renous, New Brunswick",
+    "lat": 46.810853,
+    "lng": -65.816817,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5300948842",
+    "brand": "XTR",
+    "name": "XTR",
+    "address": "6144 Route 8, Boiestown, New Brunswick",
+    "lat": 46.456419,
+    "lng": -66.416953,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5300948843",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "6138 Route 8, Boiestown, New Brunswick",
+    "lat": 46.45633,
+    "lng": -66.417498,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5300950909",
+    "brand": "Wilsons",
+    "name": "Wilsons",
+    "address": "509 Route 8, Nashwaak, New Brunswick",
+    "lat": 46.108267,
+    "lng": -66.614697,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5300961650",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "3576 Route 10, Albrights Corner",
+    "lat": 46.021915,
+    "lng": -66.190304,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5300966046",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "3740 Rue Principale",
+    "lat": 47.506785,
+    "lng": -64.909215,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5300966047",
+    "brand": "XTR",
+    "name": "XTR",
+    "address": "1328 Route 370",
+    "lat": 47.454672,
+    "lng": -64.968414,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5300990396",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "575 Bridge Street, Bathurst, New Brunswick",
+    "lat": 47.612976,
+    "lng": -65.635452,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5300990397",
+    "brand": "Crevier",
+    "name": "Crevier",
+    "address": "560 Route 450, Bathurst, New Brunswick",
+    "lat": 47.586477,
+    "lng": -65.659825,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5300996844",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "1409 Sunset Drive, Bathurst, New Brunswick",
+    "lat": 47.640368,
+    "lng": -65.686301,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5300996850",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "315 Avenue du Moulin, Nigadoo, New Brunswick",
+    "lat": 47.732252,
+    "lng": -65.740042,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5301110731",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "1414 Route 275, Saint-Arthur",
+    "lat": 47.889798,
+    "lng": -66.722068,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5301126276",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "5912 Route 11, Janeville, New Brunswick",
+    "lat": 47.698107,
+    "lng": -65.436076,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5301127738",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "1854 Route 160, Saint-Sauveur",
+    "lat": 47.522163,
+    "lng": -65.298822,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5301128512",
+    "brand": "Co-op",
+    "name": "Co-op",
+    "address": "NB-330, Saint-Leolin",
+    "lat": 47.771634,
+    "lng": -65.168184,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5301134729",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "7651 Rue St Paul, Bas-Caraquet",
+    "lat": 47.800443,
+    "lng": -64.871693,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5301134732",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "485 Boulevard Saint-Pierre Ouest, Caraquet",
+    "lat": 47.774249,
+    "lng": -64.996904,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5301502505",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "11407 Route 11, Pokemouche, New Brunswick",
+    "lat": 47.676355,
+    "lng": -64.879492,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5301502506",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "1202 NB-350, Landry",
+    "lat": 47.677091,
+    "lng": -64.949337,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5301505121",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "1078 Rue du Parc, Paquetville",
+    "lat": 47.663687,
+    "lng": -65.105361,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5301505247",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "3995 Boulevard des Fondateurs, Saint-Isidore",
+    "lat": 47.555419,
+    "lng": -65.046382,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5301512014",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "5201 Route 160, Pont-Landry",
+    "lat": 47.575776,
+    "lng": -64.954998,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5301512825",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "11107 Rue Principale, Rogersville, New Brunswick",
+    "lat": 46.731467,
+    "lng": -65.426171,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5301512953",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "1370 Chemin Saint-Ignace, Saint-Ignace, New Brunswick",
+    "lat": 46.708459,
+    "lng": -65.047977,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5302078256",
+    "brand": "Fast Gas",
+    "name": "Fast Gas",
+    "address": "3823 Route 115, Notre-Dame, New Brunswick",
+    "lat": 46.303779,
+    "lng": -64.737003,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5302089784",
+    "brand": "Federated Co-operatives",
+    "name": "Co-Op",
+    "address": "191 Irving Boulevard, Bouctouche, New Brunswick",
+    "lat": 46.464063,
+    "lng": -64.73487,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5302089785",
+    "brand": "Wilsons",
+    "name": "Wilsons",
+    "address": "14 Reserve Road, Bouctouche, New Brunswick",
+    "lat": 46.454142,
+    "lng": -64.761745,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5302095694",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "6102 Route 134, Bouctouche, New Brunswick",
+    "lat": 46.445406,
+    "lng": -64.685063,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5302098544",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "2748 Route 515, Sainte-Marie-de-Kent, New Brunswick",
+    "lat": 46.402888,
+    "lng": -64.844398,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5302098545",
+    "brand": "XTR",
+    "name": "XTR",
+    "address": "2310 Route 515, Sainte-Marie-de-Kent, New Brunswick",
+    "lat": 46.416529,
+    "lng": -64.82727,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5302107691",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "333 Rue Main, Shediac, New Brunswick",
+    "lat": 46.218886,
+    "lng": -64.544559,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5302118139",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "2252 Acadie Road, Cap-Pele",
+    "lat": 46.221445,
+    "lng": -64.321218,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5302121134",
+    "brand": "Rite Stop",
+    "name": "Rite Stop",
+    "address": "2030 Shediac Road, Moncton, New Brunswick",
+    "lat": 46.147753,
+    "lng": -64.672815,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5302124351",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "603 Rue Centrale, Memramcook, New Brunswick",
+    "lat": 45.973348,
+    "lng": -64.565758,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5302124352",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "143 Ch La Vallee, Memramcook, New Brunswick",
+    "lat": 45.998413,
+    "lng": -64.571074,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5302126586",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "2995 Main Street, Hillsborough, New Brunswick",
+    "lat": 45.911906,
+    "lng": -64.637805,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5302139880",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "5230 Route 175, Pennfield",
+    "lat": 45.116863,
+    "lng": -66.707305,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5302139881",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "5030 NB-175, Pennfield",
+    "lat": 45.112872,
+    "lng": -66.731537,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5302139882",
+    "brand": "Wilsons",
+    "name": "Wilsons",
+    "address": "519 Route 785, Utopia",
+    "lat": 45.15085,
+    "lng": -66.772599,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5302139883",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "254 Main Street, Saint George, New Brunswick",
+    "lat": 45.132467,
+    "lng": -66.792669,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5302141041",
+    "brand": "Wilsons",
+    "name": "Wilsons",
+    "address": "927 Country Line Road, Maces Bay",
+    "lat": 45.109107,
+    "lng": -66.458029,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5302141042",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "7386 Lepreau Village Road, Lepreau",
+    "lat": 45.17288,
+    "lng": -66.464581,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5302244794",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "15 Rue Notre Dame, Kedgwick, New Brunswick",
+    "lat": 47.645481,
+    "lng": -67.344606,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5302244795",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "8040 Route 17, Kedgwick",
+    "lat": 47.658413,
+    "lng": -67.333854,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5302248447",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "3037 Route 108, New Denmark, New Brunswick",
+    "lat": 46.996251,
+    "lng": -67.597254,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5302256926",
+    "brand": "Miraco",
+    "name": "Miraco",
+    "address": "1540 Route 109, Red Rapids",
+    "lat": 46.778504,
+    "lng": -67.510434,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5302263849",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "6739 Route 107, Juniper",
+    "lat": 46.545945,
+    "lng": -67.224588,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5302334274",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "878 Route 845, Kingston",
+    "lat": 45.503032,
+    "lng": -65.975126,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5302347171",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "588 Main Street, Hampton, New Brunswick",
+    "lat": 45.523827,
+    "lng": -65.829173,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5302372242",
+    "brand": "Federated Co-operatives",
+    "name": "Co-Op",
+    "address": "25 Union Street, Sussex",
+    "lat": 45.719257,
+    "lng": -65.518188,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5302372243",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "210 Main Street, Sussex, New Brunswick",
+    "lat": 45.724844,
+    "lng": -65.526408,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5302373239",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "13502 Route 10, Berwick",
+    "lat": 45.778996,
+    "lng": -65.598392,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5302374173",
+    "brand": "Rite Stop",
+    "name": "Rite Stop",
+    "address": "1092 Route 705, Wickham",
+    "lat": 45.644926,
+    "lng": -66.072335,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5302398875",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "11 Smith Street, Petitcodiac, New Brunswick",
+    "lat": 45.931751,
+    "lng": -65.16862,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5302496811",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "5 Old Bay Road, Saint Stephen",
+    "lat": 45.208857,
+    "lng": -67.238581,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5302496812",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "691 Main Street, Calais",
+    "lat": 45.184172,
+    "lng": -67.26715,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5302496813",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "476 Main Street, Calais",
+    "lat": 45.188754,
+    "lng": -67.27523,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5302496819",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "175 North Street, Calais",
+    "lat": 45.184522,
+    "lng": -67.28257,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5302496820",
+    "brand": "Citgo",
+    "name": "Citgo",
+    "address": "14 Main Street, Calais",
+    "lat": 45.190609,
+    "lng": -67.282719,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5302497721",
+    "brand": "Valero",
+    "name": "Valero",
+    "address": "37 Main Street, Calais",
+    "lat": 45.190653,
+    "lng": -67.283181,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5302498767",
+    "brand": "Gulf",
+    "name": "Gulf",
+    "address": "1883 US-1, Perry",
+    "lat": 45.030014,
+    "lng": -67.107099,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5302509792",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "2870 Mackay Highway, Rothesay",
+    "lat": 45.375483,
+    "lng": -65.98084,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5302509796",
+    "brand": "Canadian Tire",
+    "name": "Canadian Tire",
+    "address": "162 Hampton Road, Rothesay",
+    "lat": 45.402633,
+    "lng": -65.972788,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5302509797",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "1700 Rothesay Road, Saint John",
+    "lat": 45.347452,
+    "lng": -66.017547,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5302510572",
+    "brand": "Wilsons",
+    "name": "Wilsons",
+    "address": "1385 Bridge Drive, Cambridge-Narrows",
+    "lat": 45.82644,
+    "lng": -65.939606,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5302564164",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "3915 Main Street, Millville, New Brunswick",
+    "lat": 46.130364,
+    "lng": -67.195953,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5302564165",
+    "brand": "Wilsons",
+    "name": "Wilsons",
+    "address": "3946 Main Street, Millville, New Brunswick",
+    "lat": 46.132881,
+    "lng": -67.197788,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5302570036",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "550 Main Street, Hartland, New Brunswick",
+    "lat": 46.30605,
+    "lng": -67.53021,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5302570037",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "21 Alright Court, Waterville, New Brunswick",
+    "lat": 46.284309,
+    "lng": -67.580437,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5302626652",
+    "brand": "OFN Fuels",
+    "name": "OFN Fuels",
+    "address": "2 Hiawatha Avenue, Oromocto, New Brunswick",
+    "lat": 45.852939,
+    "lng": -66.463542,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5302627006",
+    "brand": "Wulastukw Convenience",
+    "name": "Wulastukw Convenience",
+    "address": "77 French Village Road, Kingsclear First Nation, New Brunswick",
+    "lat": 45.950282,
+    "lng": -66.851779,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5303367674",
+    "brand": "Johnny's Gas Bar",
+    "name": "Johnny's Gas Bar",
+    "address": "1399 Route 105, Keswick, New Brunswick",
+    "lat": 45.994043,
+    "lng": -66.821364,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5303367675",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "1002 Route 104, Burtt's Corner, New Brunswick",
+    "lat": 46.06037,
+    "lng": -66.871272,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5303367676",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "104 Zealand Road, Zealand, New Brunswick",
+    "lat": 46.053734,
+    "lng": -66.930004,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5303379769",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "365 Tobique Road, Grand Falls, New Brunswick",
+    "lat": 47.052697,
+    "lng": -67.719172,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5303379772",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "555 Madawaska Road, Grand Falls, New Brunswick",
+    "lat": 47.059524,
+    "lng": -67.755742,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5303379774",
+    "brand": "Irving",
+    "name": "Irving Big Stop",
+    "address": "121 Route 225, Grand Falls, New Brunswick",
+    "lat": 47.077014,
+    "lng": -67.767287,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5303390680",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 46.470165,
+    "lng": -67.582203,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5303390681",
+    "brand": "Co-Op",
+    "name": "Co-Op",
+    "address": "9 Main Street, Florenceville, New Brunswick",
+    "lat": 46.44778,
+    "lng": -67.613562,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5303390683",
+    "brand": "Marks The Spot",
+    "name": "Marks The Spot",
+    "address": "9670 Route 105, Beechwood, New Brunswick",
+    "lat": 46.516781,
+    "lng": -67.602757,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5304734782",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "3295 Mountain Road, Moncton, New Brunswick",
+    "lat": 46.132619,
+    "lng": -64.909163,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5304745853",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "1535 Route 114, Lower Coverdale, New Brunswick",
+    "lat": 46.022855,
+    "lng": -64.71123,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5304745855",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "662 Salisbury Road, Moncton, New Brunswick",
+    "lat": 46.06245,
+    "lng": -64.844524,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5304756325",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "",
+    "lat": 45.252094,
+    "lng": -66.098821,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5304756326",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "",
+    "lat": 45.256679,
+    "lng": -66.099785,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5304756328",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "217 River Valley Drive, Grand Bay",
+    "lat": 45.303261,
+    "lng": -66.195328,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5304769928",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "429 New Maryland Highway, New Maryland, New Brunswick",
+    "lat": 45.888519,
+    "lng": -66.685927,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5304769929",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "510 New Maryland Highway, New Maryland, New Brunswick",
+    "lat": 45.885302,
+    "lng": -66.689076,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5304783977",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "198 Beardsley Road, Woodstock, New Brunswick",
+    "lat": 46.122749,
+    "lng": -67.605743,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5304783979",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "102 Gallop Court, Woodstock, New Brunswick",
+    "lat": 46.172979,
+    "lng": -67.603382,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5304783980",
+    "brand": "Rite Stop",
+    "name": "Rite Stop",
+    "address": "275 Route 560, Jacksonville",
+    "lat": 46.187793,
+    "lng": -67.601467,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5304783981",
+    "brand": "Petro-Canada",
+    "name": "Kojax Petro-Canada",
+    "address": "121 Route 550, Hartford, New Brunswick",
+    "lat": 46.172669,
+    "lng": -67.611089,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5304937742",
+    "brand": "Trius",
+    "name": "Trius",
+    "address": "70 Trius Drive, Fredericton",
+    "lat": 45.953029,
+    "lng": -66.682278,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5304937743",
+    "brand": "AM Convenience",
+    "name": "AM Convenience",
+    "address": "1425 Royal Road, Burtt's Corner, New Brunswick",
+    "lat": 46.031845,
+    "lng": -66.699329,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5304946810",
+    "brand": "R J Skinner Sons",
+    "name": "R J Skinner Sons",
+    "address": "1151 West Riverside Drive, Perth-Andover, New Brunswick",
+    "lat": 46.740455,
+    "lng": -67.703188,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5304946812",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "13094 Route 105, Tobique First Nation, New Brunswick",
+    "lat": 46.786576,
+    "lng": -67.698476,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5304946814",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "214 Main Street, Fort Fairfield",
+    "lat": 46.770204,
+    "lng": -67.825624,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5304946815",
+    "brand": "Mapleton Oil Co",
+    "name": "Mapleton Oil Co",
+    "address": "360 Main Street, Fort Fairfield",
+    "lat": 46.772737,
+    "lng": -67.834586,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5502316689",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 46.740075,
+    "lng": -67.714616,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5856736432",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "126 Main Street, Rexton, New Brunswick",
+    "lat": 46.646799,
+    "lng": -64.87533,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5897208491",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "",
+    "lat": 45.942211,
+    "lng": -65.831859,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-5897208492",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 45.942213,
+    "lng": -65.831375,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-6047739201",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 45.129018,
+    "lng": -66.784986,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-6817646612",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "",
+    "lat": 45.737268,
+    "lng": -65.501547,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-7850058555",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 46.769263,
+    "lng": -67.823904,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-7985655478",
+    "brand": "Irving Oil",
+    "name": "Old Town",
+    "address": "",
+    "lat": 45.301392,
+    "lng": -65.996783,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-8612132966",
+    "brand": "Needs Fast Fuel",
+    "name": "Needs Fast Fuel",
+    "address": "",
+    "lat": 45.248522,
+    "lng": -66.102859,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-8736759959",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "",
+    "lat": 47.611643,
+    "lng": -65.645239,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-8920705229",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "",
+    "lat": 45.041981,
+    "lng": -64.734668,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-8920705230",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "",
+    "lat": 45.042053,
+    "lng": -64.73518,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-9104870110",
+    "brand": "Wilsons",
+    "name": "Wilsons",
+    "address": "",
+    "lat": 45.20679,
+    "lng": -66.170392,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-9223567651",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "",
+    "lat": 45.28723,
+    "lng": -66.079599,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-9397333111",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "",
+    "lat": 46.668068,
+    "lng": -64.867076,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-9652579535",
+    "brand": "Irving Oil",
+    "name": "Irving Oil",
+    "address": "",
+    "lat": 45.45551,
+    "lng": -66.341999,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-9970578318",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "498 Route 111, Willow Grove",
+    "lat": 45.332822,
+    "lng": -65.839049,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-10286197635",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 45.332911,
+    "lng": -66.020599,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-10740009837",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "",
+    "lat": 45.251263,
+    "lng": -66.099782,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-10923300722",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "",
+    "lat": 45.352723,
+    "lng": -65.542904,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-10931579118",
+    "brand": "Race Trac",
+    "name": "Race Trac",
+    "address": "",
+    "lat": 45.743337,
+    "lng": -64.74004,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-11185203420",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "",
+    "lat": 45.2568,
+    "lng": -66.100738,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-11393159950",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "",
+    "lat": 45.123577,
+    "lng": -67.348593,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-11535288610",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "114 Main Street, Princeton",
+    "lat": 45.22075,
+    "lng": -67.567083,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-11606446523",
+    "brand": "Fast Fuel",
+    "name": "Fast Fuel",
+    "address": "",
+    "lat": 45.722927,
+    "lng": -65.529116,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-11802099077",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 46.093692,
+    "lng": -64.692884,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-11870465818",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "4207 Loch Lomond Road, Saint John",
+    "lat": 45.33031,
+    "lng": -65.892268,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-12222751210",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "26 F. Tribe Road, Perth-Andover",
+    "lat": 46.745291,
+    "lng": -67.713746,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-12346337490",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "5 Plaza Boulevard, Moncton, New Brunswick",
+    "lat": 46.114298,
+    "lng": -64.826273,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-12346339127",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "151 Horsman Road, Moncton, New Brunswick",
+    "lat": 46.098523,
+    "lng": -64.859544,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-12474463881",
+    "brand": "Maritime Fuels Plus",
+    "name": "Maritime Fuels Plus",
+    "address": "",
+    "lat": 46.282712,
+    "lng": -66.739327,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-12619870301",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "4701 Route 134",
+    "lat": 46.340011,
+    "lng": -64.619269,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-12676843992",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 46.123377,
+    "lng": -67.605955,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-13334052681",
+    "brand": "St. Mary's First Nation Retail Sales",
+    "name": "Two Nations One Stop",
+    "address": "",
+    "lat": 45.985466,
+    "lng": -66.62178,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-13670507037",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "466 Aldershot Road, North Kentville, Nova Scotia",
+    "lat": 45.091643,
+    "lng": -64.501121,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-13976317915",
+    "brand": "XTR",
+    "name": "XTR",
+    "address": "",
+    "lat": 47.532036,
+    "lng": -65.667427,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-13988798102",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "161 Chemin Mapleton Road",
+    "lat": 46.111413,
+    "lng": -64.824148,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-14031511902",
+    "brand": "Costco Gas Station",
+    "name": "Costco Gas Station",
+    "address": "140 Granite Drive",
+    "lat": 46.129401,
+    "lng": -64.776003,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-14097921418",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "307 Route 165, Meductic, New Bunswick",
+    "lat": 45.99486,
+    "lng": -67.487424,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-14143624330",
+    "brand": "Johnny's Gas Bar",
+    "name": "Johnny's Gas Bar",
+    "address": "",
+    "lat": 45.968003,
+    "lng": -66.792782,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-14334972446",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "",
+    "lat": 45.348187,
+    "lng": -65.555287,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-14367956885",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "1190 Smythe Street, Fredericton",
+    "lat": 45.942505,
+    "lng": -66.669038,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-node-14459550633",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "1715 Woodstock Road, Fredericton",
+    "lat": 45.967165,
+    "lng": -66.715929,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-45776809",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "624 New Maryland Highway",
+    "lat": 45.880719,
+    "lng": -66.692058,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-71697422",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 46.130639,
+    "lng": -64.882711,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-85068603",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "1169 Regent Street, Fredericton, New Brunswick",
+    "lat": 45.938753,
+    "lng": -66.658699,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-102743448",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "396 Lincoln Road, Fredericton, New Brunswick",
+    "lat": 45.930567,
+    "lng": -66.62272,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-102746249",
+    "brand": "CO-OP",
+    "name": "CO-OP",
+    "address": "200 Doak Road, Fredericton",
+    "lat": 45.909263,
+    "lng": -66.618743,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-103372517",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "939 Prospect Street, Fredericton, New Brunswick",
+    "lat": 45.944079,
+    "lng": -66.672654,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-103613649",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "181 King Street, Fredericton",
+    "lat": 45.96438,
+    "lng": -66.648871,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-105679131",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "20 Royal Road, Fredericton",
+    "lat": 45.985461,
+    "lng": -66.663692,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-110811576",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "1 Gateway Drive, Oromocto, New Brunswick",
+    "lat": 45.83312,
+    "lng": -66.489414,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-112581235",
+    "brand": "Irving",
+    "name": "Irving Big Stop",
+    "address": "415 Nevers Road, Waasis",
+    "lat": 45.850703,
+    "lng": -66.5609,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-112581241",
+    "brand": "Irving",
+    "name": "Irving Big Stop and Blue Canoe Restaurant",
+    "address": "415 Nevers Road",
+    "lat": 45.851183,
+    "lng": -66.560741,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-121344005",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "1036 Mountain Road, Moncton, New Brunswick",
+    "lat": 46.10387,
+    "lng": -64.818664,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-121347059",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "Moncton",
+    "lat": 46.103191,
+    "lng": -64.817475,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-121350578",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "884 Mountain Road, Moncton, New Brunswick",
+    "lat": 46.100825,
+    "lng": -64.811711,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-121475446",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "1515 Mountain Road, Moncton, New Brunswick",
+    "lat": 46.114683,
+    "lng": -64.837072,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-121476855",
+    "brand": "Quick Mart",
+    "name": "Quick Mart",
+    "address": "Moncton",
+    "lat": 46.111472,
+    "lng": -64.823933,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-126009318",
+    "brand": "Mobil",
+    "name": "Mobil",
+    "address": "165 Main Street, Moncton, New Brunswick",
+    "lat": 46.092688,
+    "lng": -64.766475,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-164979682",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "",
+    "lat": 45.306168,
+    "lng": -66.195489,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-171150892",
+    "brand": "Needs Fast Fuel",
+    "name": "Needs Fast Fuel",
+    "address": "",
+    "lat": 45.992937,
+    "lng": -66.648994,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-175951648",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "",
+    "lat": 45.273423,
+    "lng": -66.076643,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-176598643",
+    "brand": "Irving",
+    "name": "Irving Circle-K",
+    "address": "701 Millidge Avenue, Saint John",
+    "lat": 45.294849,
+    "lng": -66.097722,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-178729551",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "",
+    "lat": 45.299981,
+    "lng": -66.00623,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-178729617",
+    "brand": "Irving Oil",
+    "name": "Irving Oil",
+    "address": "",
+    "lat": 45.298868,
+    "lng": -66.007536,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-179537026",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "112 Main Street West, Saint John",
+    "lat": 45.256422,
+    "lng": -66.095585,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-180006119",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "2986 Fredericton Road, Salisbury, New Brunswick",
+    "lat": 46.05098,
+    "lng": -65.061318,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-180006122",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "2986 Fredericton Road, Salisbury, New Brunswick",
+    "lat": 46.051291,
+    "lng": -65.062032,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-180006124",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "2995 Fredericton Road, Salisbury, New Brunswick",
+    "lat": 46.051208,
+    "lng": -65.059921,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-184622656",
+    "brand": "Needs",
+    "name": "Needs",
+    "address": "",
+    "lat": 45.280484,
+    "lng": -66.035922,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-192129765",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "30 Lian Street, Fredericton",
+    "lat": 45.944234,
+    "lng": -66.689519,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-193368173",
+    "brand": "Canadian Tire",
+    "name": "Canadian Tire",
+    "address": "",
+    "lat": 45.249995,
+    "lng": -66.101742,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-194120576",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "4105 Loch Lomond Road, Saint John",
+    "lat": 45.331103,
+    "lng": -65.895808,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-197977099",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "85 Main Street, Fredericton, New Brunswick",
+    "lat": 45.980691,
+    "lng": -66.65827,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-198842995",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "361 Main Street, Fredericton, New Brunswick",
+    "lat": 45.974668,
+    "lng": -66.643263,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-212114252",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "325 Sunset Drive, Fredericton",
+    "lat": 45.98263,
+    "lng": -66.669182,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-219538856",
+    "brand": "Canadian Tire",
+    "name": "Canadian Tire",
+    "address": "500 Waasis Road, Oromocto, New Brunswick",
+    "lat": 45.848907,
+    "lng": -66.496288,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-220534694",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "631 Clements Drive, Fredericton",
+    "lat": 45.978048,
+    "lng": -66.715411,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-222375724",
+    "brand": "fast Fuel",
+    "name": "fast Fuel",
+    "address": "405 Miramichi Road, Oromocto, New Brunswick",
+    "lat": 45.832306,
+    "lng": -66.488899,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-239463567",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "1167 Highway 1, Grand Pré, Nova Scotia",
+    "lat": 45.103088,
+    "lng": -64.305371,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-247137729",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "10095 Highway 1, Greenwich, Nova Scotia",
+    "lat": 45.084846,
+    "lng": -64.397475,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-247283001",
+    "brand": "West Nova Fuels",
+    "name": "West Nova Fuels",
+    "address": "",
+    "lat": 45.085531,
+    "lng": -64.398641,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-249278898",
+    "brand": "Costco",
+    "name": "Costco Gasoline",
+    "address": "25 Wayne Squibb Boulevard, Fredericton",
+    "lat": 45.928538,
+    "lng": -66.664742,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-251794315",
+    "brand": "Sobeys FastFuel",
+    "name": "Sobeys FastFuel",
+    "address": "",
+    "lat": 45.067018,
+    "lng": -64.451216,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-251794316",
+    "brand": "Sobeys FastFuel",
+    "name": "Sobeys FastFuel",
+    "address": "9138 Commercial Street, New Minas, Nova Scotia",
+    "lat": 45.066823,
+    "lng": -64.451254,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-264216983",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "8981 Commercial Street, New Minas, Nova Scotia",
+    "lat": 45.068419,
+    "lng": -64.461171,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-264927708",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "5477 Prospect Road, New Minas, Nova Scotia",
+    "lat": 45.056707,
+    "lng": -64.470403,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-303411391",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "713 King George Highway, Miramichi, New Brunswick",
+    "lat": 47.00886,
+    "lng": -65.564342,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-303411397",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "6 Route 450, Lavillette, New Brunswick",
+    "lat": 47.248314,
+    "lng": -65.397532,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-303924938",
+    "brand": "Waypoint Convenience",
+    "name": "Waypoint Tracadie",
+    "address": "3455 Rue Principale",
+    "lat": 47.520056,
+    "lng": -64.911543,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-305118220",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "",
+    "lat": 45.430847,
+    "lng": -65.94456,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-305480307",
+    "brand": "Needs Fast Fuel",
+    "name": "Needs Fast Fuel",
+    "address": "1 Market Street, Quispamsis",
+    "lat": 45.415408,
+    "lng": -65.946264,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-309316993",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "301 Elmwood Drive, Moncton, New Brunswick",
+    "lat": 46.113608,
+    "lng": -64.77319,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-321449136",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "85 Harrisville Boulevard, Moncton, New Brunswick",
+    "lat": 46.131399,
+    "lng": -64.728426,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-321520384",
+    "brand": "Needs Fast Fuel",
+    "name": "Needs Fast Fuel",
+    "address": "29 Elmwood Drive, Moncton, New Brunswick",
+    "lat": 46.103512,
+    "lng": -64.773434,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-321520929",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "1410 Elmwood Drive, Moncton, New Brunswick",
+    "lat": 46.149718,
+    "lng": -64.777208,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-321619292",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "64 Rue Champlain, Dieppe, New Brunswick",
+    "lat": 46.093787,
+    "lng": -64.755806,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-321981778",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "660 Elmwood Drive, Moncton, New Brunswick",
+    "lat": 46.12457,
+    "lng": -64.77112,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-330397366",
+    "brand": "Canadian Tire",
+    "name": "Canadian Tire Gas Bar",
+    "address": "506 Coverdale Road, Riverview, New Brunswick",
+    "lat": 46.062847,
+    "lng": -64.80783,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-330696506",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "222A Main Street, Sackville, New Brunswick",
+    "lat": 45.908677,
+    "lng": -64.374127,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-332765113",
+    "brand": "Point Park Petro Canada",
+    "name": "Point Park Petro Canada",
+    "address": "500 Hillsborough Road, Riverview",
+    "lat": 46.075015,
+    "lng": -64.763723,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-332979093",
+    "brand": "Circle K",
+    "name": "Circle K",
+    "address": "270 Coverdale Road, Riverview, New Brunswick",
+    "lat": 46.068055,
+    "lng": -64.793532,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-353207118",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "653 Main Street, Sussex, New Brunswick",
+    "lat": 45.722721,
+    "lng": -65.506441,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-353294018",
+    "brand": "Sobeys",
+    "name": "Sobeys Fast Fuel",
+    "address": "",
+    "lat": 45.72562,
+    "lng": -65.530959,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-363028239",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "15 Rue Acadie, Bouctouche, New Brunswick",
+    "lat": 46.468772,
+    "lng": -64.713093,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-364218827",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "1 rue Acadie, Richibucto",
+    "lat": 46.674151,
+    "lng": -64.868087,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-365591733",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "131 Irving Boulevard, Bouctouche, New Brunswick",
+    "lat": 46.468386,
+    "lng": -64.727596,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-377210608",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "2731 Mountain Road, Moncton, New Brunswick",
+    "lat": 46.133353,
+    "lng": -64.885663,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-384457961",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "1769 Lincoln Road, Fredericton, New Brunswick",
+    "lat": 45.907519,
+    "lng": -66.582136,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-384458039",
+    "brand": "Esso",
+    "name": "Mini Mart",
+    "address": "1853 Lincoln Road, Fredericton, New Brunswick",
+    "lat": 45.906048,
+    "lng": -66.579747,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-385560866",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 46.141985,
+    "lng": -67.840761,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-390271259",
+    "brand": "Circle K",
+    "name": "Broadway Irving",
+    "address": "195 Broadway Street, Woodstock, New Brunswick",
+    "lat": 46.142152,
+    "lng": -67.582545,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-391641764",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "305 NB-110, Florenceville",
+    "lat": 46.441101,
+    "lng": -67.648749,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-392274532",
+    "brand": "Irving",
+    "name": "CK's Irving",
+    "address": "313 Main Street, Florenceville, New Brunswick",
+    "lat": 46.441567,
+    "lng": -67.618956,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-393515918",
+    "brand": "Esso Source Centre",
+    "name": "Esso Source Centre",
+    "address": "224 Route 122, Meductic",
+    "lat": 45.975169,
+    "lng": -67.471273,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-393515920",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "",
+    "lat": 45.996451,
+    "lng": -67.48886,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-405318882",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "1735 NB-640, Fredericton",
+    "lat": 45.92933,
+    "lng": -66.718639,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-428831635",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "50 Bangor Street, Houlton",
+    "lat": 46.123776,
+    "lng": -67.843757,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-438327919",
+    "brand": "St. Mary's First Nation Retail Sales",
+    "name": "St. Mary's Gas Bar",
+    "address": "150 Cliffe Street, Fredericton",
+    "lat": 45.972634,
+    "lng": -66.631148,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-476157489",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "211 Main Street, Sackville, New Brunswick",
+    "lat": 45.907796,
+    "lng": -64.372561,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-498983405",
+    "brand": "Canadian Tire",
+    "name": "Canadian Tire",
+    "address": "173 Boulevard J.D. Gauthier, Shippagan",
+    "lat": 47.74398,
+    "lng": -64.717685,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-498983444",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "300 Rue 1re, Shippagan",
+    "lat": 47.731515,
+    "lng": -64.730321,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-499077366",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "135 Rue 1re, Shippagan",
+    "lat": 47.743889,
+    "lng": -64.721246,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-505914972",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "",
+    "lat": 45.982546,
+    "lng": -66.613253,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-511992847",
+    "brand": "Turner's One Stop",
+    "name": "Turner's One Stop",
+    "address": "59 Hwy 695, Jemseg, New Brunswick",
+    "lat": 45.832772,
+    "lng": -66.105719,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-516283413",
+    "brand": "Canadian Tire",
+    "name": "Canadian Tire",
+    "address": "173 Main Street, Shediac, New Brunswick",
+    "lat": 46.217069,
+    "lng": -64.564454,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-516307136",
+    "brand": "Wilson's Fuels",
+    "name": "Wilson's Fuels",
+    "address": "158 Main Street, Shediac, New Brunswick",
+    "lat": 46.217586,
+    "lng": -64.564756,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-517127070",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "584 Main Street, Shediac, New Brunswick",
+    "lat": 46.224487,
+    "lng": -64.514128,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-517127110",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "644 Main Street, Shediac, New Brunswick",
+    "lat": 46.225864,
+    "lng": -64.507464,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-529284449",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "330 Dieppe Boulevard, Dieppe, New Brunswick",
+    "lat": 46.104368,
+    "lng": -64.707215,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-529284670",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "429 Adélard-Savoie Boulevard, Dieppe, New Brunswick",
+    "lat": 46.107695,
+    "lng": -64.70793,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-531133558",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "4515 Rue Principale, Saint-Antoine, New Brunswick",
+    "lat": 46.361741,
+    "lng": -64.750526,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-531134138",
+    "brand": "Wilson's",
+    "name": "Wilson's",
+    "address": "",
+    "lat": 46.362237,
+    "lng": -64.751362,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-541025923",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "47 Wellington Street, Miramichi, New Brunswick",
+    "lat": 47.028769,
+    "lng": -65.468834,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-548144844",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "2079 Highway 1, Auburn, Nova Scotia",
+    "lat": 45.018002,
+    "lng": -64.869272,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-548235267",
+    "brand": "Lakeville General Store (Closed Permanently)",
+    "name": "Lakeville General Store (Closed Permanently)",
+    "address": "6709 Highway 221, Lakeville",
+    "lat": 45.113785,
+    "lng": -64.598245,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-548236367",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "7166 Highway 1, ColdBrook, Nova Scotia",
+    "lat": 45.067389,
+    "lng": -64.56766,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-548237519",
+    "brand": "XTR",
+    "name": "Gaspereau Gas and Convenience",
+    "address": "548 Gaspereau River Road, Gaspereau, Nova Scotia",
+    "lat": 45.067794,
+    "lng": -64.352158,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-548237522",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "",
+    "lat": 45.068478,
+    "lng": -64.468288,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-548555741",
+    "brand": "XTR",
+    "name": "XTR",
+    "address": "3714 Barronsfield Road, River Hebert",
+    "lat": 45.712976,
+    "lng": -64.376816,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-548722413",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "860 Rue Principale, Neguac, New Brunswick",
+    "lat": 47.250378,
+    "lng": -65.075334,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-548722415",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "322 Rue Principale, Neguac, New Brunswick",
+    "lat": 47.236415,
+    "lng": -65.102818,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-548722422",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "688 Rue Principale, Neguac, New Brunswick",
+    "lat": 47.244071,
+    "lng": -65.082666,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-548728915",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "416 Main Street, Doaktown, New Brunswick",
+    "lat": 46.55616,
+    "lng": -66.126653,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-548733224",
+    "brand": "Sobeys Fast Fuel",
+    "name": "Sobeys Fast Fuel",
+    "address": "1115 Saint Peter Avenue, Bathurst, New Brunswick",
+    "lat": 47.635526,
+    "lng": -65.675392,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-548734088",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "750 Rue Principale, Beresford, New Brunswick",
+    "lat": 47.711204,
+    "lng": -65.706394,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-548734090",
+    "brand": "Petro Canada",
+    "name": "Petro Canada",
+    "address": "344 Rue Principale, Nigadoo, New Brunswick",
+    "lat": 47.741767,
+    "lng": -65.71345,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-548748495",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "594 Rue Principale, Petit Rocher, New Brunswick",
+    "lat": 47.782523,
+    "lng": -65.718382,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-548748700",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "823 Chemin Robertville, Dunlop",
+    "lat": 47.702595,
+    "lng": -65.742472,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-548749871",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "153 Boulevard Saint-Pierre Ouest, Caraquet",
+    "lat": 47.791012,
+    "lng": -64.955336,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-548787254",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "11045 Rue Principale, Rogersville, New Brunswick",
+    "lat": 46.726748,
+    "lng": -65.422442,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-548787323",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "9825 Route 134, Saint-Charles, New Brunswick",
+    "lat": 46.708921,
+    "lng": -64.899794,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-548856277",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "",
+    "lat": 46.206918,
+    "lng": -64.80079,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-548856977",
+    "brand": "Esso",
+    "name": "Tony's Esso",
+    "address": "22 Viaduc Road, Shediac Bridge, New Brunswick",
+    "lat": 46.27744,
+    "lng": -64.579217,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-548858871",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "2223 Rue Amirault, Dieppe, New Brunswick",
+    "lat": 46.054004,
+    "lng": -64.681412,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-548859137",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "2799 Main Street, Hillsborough, New Brunswick",
+    "lat": 45.927045,
+    "lng": -64.648209,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-548870433",
+    "brand": "Harbour One Stop",
+    "name": "Harbour One Stop",
+    "address": "Douglas Harbour, Douglas Harbour",
+    "lat": 45.921523,
+    "lng": -66.098686,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-548872796",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "272 Rue Canada, Saint-Quentin",
+    "lat": 47.516827,
+    "lng": -67.391635,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-548873200",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "162 Main Street, Plaster Rock, New Brunswick",
+    "lat": 46.896493,
+    "lng": -67.394771,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-548873870",
+    "brand": "Miraco",
+    "name": "Miraco",
+    "address": "1353 Route 127, St Leonard, New Brunswick",
+    "lat": 47.20802,
+    "lng": -67.77132,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-548874848",
+    "brand": "Wilsons",
+    "name": "Wilsons",
+    "address": "4366 Heritage Drive, Tracy",
+    "lat": 45.677362,
+    "lng": -66.683367,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-548874938",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "207 Sunbury Drive, Fredericton Junction, New Brunswick",
+    "lat": 45.663544,
+    "lng": -66.614597,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-548885819",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "280 Route 100, Nauwigewauk, New Brunswick",
+    "lat": 45.478393,
+    "lng": -65.886605,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-548886449",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "1387 Route 124, Midland, New Brunswick",
+    "lat": 45.661416,
+    "lng": -65.796524,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-548886611",
+    "brand": "Norton One Stop",
+    "name": "Norton One Stop",
+    "address": "NB-1 Exit 175, Norton",
+    "lat": 45.635654,
+    "lng": -65.692471,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-548889000",
+    "brand": "Irving",
+    "name": "McCready's Irving",
+    "address": "10995 Route 10, Coles Island",
+    "lat": 45.942395,
+    "lng": -65.831852,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-548889206",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "",
+    "lat": 46.174183,
+    "lng": -65.882921,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-548892147",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "16 Smith Street, Petitcodiac, New Brunswick",
+    "lat": 45.932688,
+    "lng": -65.167726,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-548892153",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "11 Smith Street, Petitcodiac, New Brunswick",
+    "lat": 45.931593,
+    "lng": -65.168836,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-548893050",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "82 Letete Road, Saint George",
+    "lat": 45.124857,
+    "lng": -66.818362,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-548905210",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "174 Hampton Road, Quispamsis",
+    "lat": 45.404001,
+    "lng": -65.971013,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-548905212",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "89 Marr Road, Rothesay",
+    "lat": 45.390362,
+    "lng": -65.968117,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-548905215",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "126 French Village Road, Rothesay",
+    "lat": 45.385189,
+    "lng": -65.931672,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-548905217",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "8 Millenium Drive, Quispamsis",
+    "lat": 45.417782,
+    "lng": -65.943023,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-548905316",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "1649 Route 102, Gagetown, New Brunswick",
+    "lat": 45.821956,
+    "lng": -66.213068,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-548905581",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 46.027995,
+    "lng": -65.038286,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-548910666",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "467 Nackawick Bypass, Nackawic",
+    "lat": 45.993168,
+    "lng": -67.245543,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-548911490",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "669 Broad Road, Geary",
+    "lat": 45.767269,
+    "lng": -66.476464,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-548911663",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "378 Route 102, Burton, New Brunswick",
+    "lat": 45.874143,
+    "lng": -66.377301,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-548911725",
+    "brand": "Petro-Canada",
+    "name": "Fen's Market",
+    "address": "10 Route 635, Lake George, New Brunswick",
+    "lat": 45.873915,
+    "lng": -66.986209,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-548915715",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "",
+    "lat": 45.938061,
+    "lng": -66.61099,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-549000753",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "",
+    "lat": 45.971517,
+    "lng": -66.89615,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-549001399",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "22 Route 628, Penniac, New Brunswick",
+    "lat": 46.040638,
+    "lng": -66.574188,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-549001401",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 45.978521,
+    "lng": -66.593018,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-549002957",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "200 Ouellette Street, Grand Falls, New Brunswick",
+    "lat": 47.044468,
+    "lng": -67.769717,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-549150383",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "2600 Mountain Road, Moncton, New Brunswick",
+    "lat": 46.130325,
+    "lng": -64.881739,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-549151072",
+    "brand": "Needs Fast Fuel",
+    "name": "Needs Fast Fuel",
+    "address": "500 Pinewood Road, Riverview",
+    "lat": 46.052498,
+    "lng": -64.797279,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-549151078",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "748 Coverdale Road, Riverview, New Brunswick",
+    "lat": 46.059953,
+    "lng": -64.819481,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-549151086",
+    "brand": "Shell",
+    "name": "Shell Station",
+    "address": "1017 Coverdale Road, Riverview, New Brunswick",
+    "lat": 46.047975,
+    "lng": -64.84709,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-549154863",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 46.102765,
+    "lng": -67.58821,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-549154864",
+    "brand": "Maliseet Fuels II",
+    "name": "Maliseet Fuels II",
+    "address": "",
+    "lat": 46.102573,
+    "lng": -67.588289,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-549154868",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 46.172862,
+    "lng": -67.603689,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-549154874",
+    "brand": "Canadian Tire",
+    "name": "Canadian Tire",
+    "address": "390 Connell Road, Woodstock, New Brunswick",
+    "lat": 46.170645,
+    "lng": -67.600167,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-549169420",
+    "brand": "Parent's Country Store",
+    "name": "Parent's Country Store",
+    "address": "1648 Van Burn Road, Caswell",
+    "lat": 47.0203,
+    "lng": -67.806792,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-549172243",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "540 Route 190, Perth-Andover, New Brunswick",
+    "lat": 46.74892,
+    "lng": -67.7198,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-553291983",
+    "brand": "Wilsons Gas Stops",
+    "name": "Wilsons Gas Stops",
+    "address": "",
+    "lat": 46.092108,
+    "lng": -64.777519,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-556816427",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "100 Shediac Road, Moncton, New Brunswick",
+    "lat": 46.102655,
+    "lng": -64.7637,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-557058787",
+    "brand": "Canadian Tire",
+    "name": "Canadian Tire Gas plus",
+    "address": "",
+    "lat": 46.096763,
+    "lng": -64.75627,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-560589180",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "623 Union Street, Fredericton",
+    "lat": 45.967614,
+    "lng": -66.628726,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-569090348",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "2 Boulevard Saint-Pierre Est, Caraquet",
+    "lat": 47.793806,
+    "lng": -64.938127,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-572752739",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "",
+    "lat": 46.22677,
+    "lng": -64.502018,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-574213932",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 46.508417,
+    "lng": -67.592961,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-576910810",
+    "brand": "Federated Co-operatives",
+    "name": "Coop Gas Bar",
+    "address": "",
+    "lat": 45.991576,
+    "lng": -66.631564,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-578173488",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "365 Elmwood Drive, Moncton, New Brunswick",
+    "lat": 46.115797,
+    "lng": -64.772295,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-598996152",
+    "brand": "Sobeys",
+    "name": "Sobeys Fast Fuel",
+    "address": "1985 Mountain Road, Moncton, New Brunswick",
+    "lat": 46.123507,
+    "lng": -64.855116,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-599172732",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "20 Lonsdale Drive, Moncton, New Brunswick",
+    "lat": 46.120994,
+    "lng": -64.847697,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-599481127",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "11 Park Street, Kentville, Nova Scotia",
+    "lat": 45.077991,
+    "lng": -64.504736,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-601777956",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "9319 Commercial Street, New Minas, Nova Scotia",
+    "lat": 45.069911,
+    "lng": -64.441495,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-611575161",
+    "brand": "Ultramar",
+    "name": "Lakeville Village Convenience",
+    "address": "2181 Route 560, Lakeville",
+    "lat": 46.340685,
+    "lng": -67.688617,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-612045209",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "15 Shadowave Drive, Salisbury",
+    "lat": 46.047819,
+    "lng": -65.05739,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-614220469",
+    "brand": "Federated Co-operatives",
+    "name": "COOP",
+    "address": "",
+    "lat": 46.655281,
+    "lng": -64.755186,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-615091025",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "505 Edinburgh Drive, Moncton, New Brunswick",
+    "lat": 46.086428,
+    "lng": -64.838938,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-634437079",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "472 Pleasant Drive, Minto",
+    "lat": 46.072953,
+    "lng": -66.060334,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-635052483",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 46.071365,
+    "lng": -66.063726,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-638288594",
+    "brand": "Irving",
+    "name": "Irving-Circle K",
+    "address": "1201 Hanwell Road, Fredericton, New Brunswick",
+    "lat": 45.946869,
+    "lng": -66.694881,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-639844285",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 46.453055,
+    "lng": -67.606437,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-642349562",
+    "brand": "Service Station",
+    "name": "Service Station",
+    "address": "",
+    "lat": 45.132365,
+    "lng": -66.792652,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-642356663",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 45.129026,
+    "lng": -66.78497,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-657742761",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "1615 Route de Shédiac / Shediac Road, Moncton, New Brunswick",
+    "lat": 46.127811,
+    "lng": -64.699616,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-658461449",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "Riverview",
+    "lat": 46.06811,
+    "lng": -64.793851,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-658461465",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "414 Coverdale Road, Riverview, New Brunswick",
+    "lat": 46.06524,
+    "lng": -64.799475,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-672755187",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "800 Boulevard Dieppe, Dieppe, New Brunswick",
+    "lat": 46.093704,
+    "lng": -64.69279,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-673021982",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "Dieppe",
+    "lat": 46.085429,
+    "lng": -64.733243,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-673970629",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "20 Cabela Court, Moncton, New Brunswick",
+    "lat": 46.127105,
+    "lng": -64.832291,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-673971381",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "595 Lady Ada Boulevard, Moncton, New Brunswick",
+    "lat": 46.125588,
+    "lng": -64.830121,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-674013469",
+    "brand": "Petro-Canada",
+    "name": "Petro Canada",
+    "address": "Moncton",
+    "lat": 46.076327,
+    "lng": -64.802559,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-674013588",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "",
+    "lat": 46.07527,
+    "lng": -64.808112,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-674565788",
+    "brand": "Canadian Tire",
+    "name": "Canadian Tire",
+    "address": "1025 Prospect Street, Fredericton, New Brunswick",
+    "lat": 45.942203,
+    "lng": -66.668246,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-679346006",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 46.103408,
+    "lng": -67.589274,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-682170844",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "419 Milltown Boulevard, St. Stephen",
+    "lat": 45.177065,
+    "lng": -67.296087,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-700006687",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "",
+    "lat": 47.640245,
+    "lng": -65.681799,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-701988199",
+    "brand": "Hometown One Stop",
+    "name": "Hometown One Stop",
+    "address": "13 Access Highway, Limestone",
+    "lat": 46.913147,
+    "lng": -67.826679,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-702843202",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 46.600597,
+    "lng": -64.995554,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-707875461",
+    "brand": "Canadian Tire",
+    "name": "Canadian Tire",
+    "address": "510 Saint Peter Avenue, Bathurst, New Brunswick",
+    "lat": 47.629653,
+    "lng": -65.665651,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-716941557",
+    "brand": "Canadian Tire",
+    "name": "Canadian Tire",
+    "address": "3351 Rue Principale",
+    "lat": 47.523936,
+    "lng": -64.910597,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-716992456",
+    "brand": "CO-OP Express",
+    "name": "CO-OP Express",
+    "address": "3440 Rue Principale",
+    "lat": 47.51994,
+    "lng": -64.910651,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-718188234",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "4123 Rue Principale",
+    "lat": 47.486615,
+    "lng": -64.919884,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-727496832",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "11 Route 890, Four Corners",
+    "lat": 45.736412,
+    "lng": -65.500014,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-749289913",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "",
+    "lat": 45.206769,
+    "lng": -67.271206,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-749289914",
+    "brand": "Irving",
+    "name": "Irving 24",
+    "address": "",
+    "lat": 45.20749,
+    "lng": -67.270566,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-754715989",
+    "brand": "Wulastukw Fuels",
+    "name": "Wulastukw Fuels",
+    "address": "",
+    "lat": 45.948582,
+    "lng": -66.850336,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-757727846",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "",
+    "lat": 45.595231,
+    "lng": -67.312386,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-758210894",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "",
+    "lat": 46.724676,
+    "lng": -65.833149,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-758210895",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "59 Main Street, Blackville, New Brunswick",
+    "lat": 46.724687,
+    "lng": -65.833395,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-766084540",
+    "brand": "Canadian Tire",
+    "name": "Canadian Tire",
+    "address": "325 Broadway Boulevard, Grand Falls, New Brunswick",
+    "lat": 47.046515,
+    "lng": -67.741771,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-768270245",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "4049 Eastern Avenue, Parrsboro, Nova Scotia",
+    "lat": 45.405522,
+    "lng": -64.325513,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-831853702",
+    "brand": "Irving",
+    "name": "Irving 24",
+    "address": "",
+    "lat": 46.176679,
+    "lng": -65.880903,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-847248039",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "87 Main Street, Princeton",
+    "lat": 45.22215,
+    "lng": -67.569443,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-852042865",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 45.306016,
+    "lng": -65.984902,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-854686651",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "",
+    "lat": 45.283815,
+    "lng": -66.039494,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-863567491",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "1079 Rue Principale, Beresford, New Brunswick",
+    "lat": 47.683676,
+    "lng": -65.696168,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-883433990",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "1750 Vanier Boulevard, Bathurst, New Brunswick",
+    "lat": 47.639052,
+    "lng": -65.705687,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-884073126",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "6 Sunset Drive, Bathurst, New Brunswick",
+    "lat": 47.649979,
+    "lng": -65.722321,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-890800810",
+    "brand": "Mobil",
+    "name": "Mobil",
+    "address": "700 Saint Peter Avenue, Bathurst, New Brunswick",
+    "lat": 47.631296,
+    "lng": -65.667479,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-956156631",
+    "brand": "Irving Oil",
+    "name": "Irving Oil",
+    "address": "",
+    "lat": 45.303771,
+    "lng": -65.992647,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-968551665",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "",
+    "lat": 45.219232,
+    "lng": -66.17128,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-988716904",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "",
+    "lat": 45.211878,
+    "lng": -67.274012,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-988716905",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "",
+    "lat": 45.212399,
+    "lng": -67.274255,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-996361242",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "",
+    "lat": 45.416961,
+    "lng": -65.942912,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-996361246",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "9 Millenium Drive, Quispamsis",
+    "lat": 45.417104,
+    "lng": -65.942942,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-998775493",
+    "brand": "Petro-Canada",
+    "name": "Petro Canada",
+    "address": "506 Hillsborough Road, Riverview, New Brunswick",
+    "lat": 46.075247,
+    "lng": -64.763691,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-999082953",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "1160 Miramichi Avenue, Bathurst, New Brunswick",
+    "lat": 47.611659,
+    "lng": -65.633449,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-1028143570",
+    "brand": "Costco",
+    "name": "Costco Gasoline",
+    "address": "140 Granite Drive",
+    "lat": 46.129693,
+    "lng": -64.776084,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-1040883798",
+    "brand": "Taylor Petroleum",
+    "name": "Taylor Petroleum",
+    "address": "",
+    "lat": 46.084103,
+    "lng": -66.611622,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-1100914100",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "100 Main Street, Blackville, New Brunswick",
+    "lat": 46.730474,
+    "lng": -65.830191,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-1102970324",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "",
+    "lat": 45.979194,
+    "lng": -66.593174,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-1116639864",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "627 Nevers Road, Waasis, New Brunswick",
+    "lat": 45.832683,
+    "lng": -66.563466,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-1121913709",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "27 Main Street, Mars Hill",
+    "lat": 46.513711,
+    "lng": -67.866673,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-1146160284",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "",
+    "lat": 47.513042,
+    "lng": -67.391816,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-1150538432",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "311 North Street, Calais",
+    "lat": 45.179601,
+    "lng": -67.287303,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-1186542555",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "65 Rue Principale, Dieppe, New Brunswick",
+    "lat": 46.094326,
+    "lng": -64.75621,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-1213920794",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "160 Jane Street, Miramichi, New Brunswick",
+    "lat": 46.999249,
+    "lng": -65.56782,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-1228897327",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "",
+    "lat": 47.63742,
+    "lng": -65.709193,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-1241496832",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "87 Main Street, Princeton",
+    "lat": 45.222202,
+    "lng": -67.56894,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-1241498547",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "114 Main Street, Princeton",
+    "lat": 45.221014,
+    "lng": -67.567485,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-1241643564",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 46.441593,
+    "lng": -67.619079,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-1246066741",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 46.34336,
+    "lng": -64.739851,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-1276263089",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "",
+    "lat": 45.856135,
+    "lng": -66.562645,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-1305526909",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "",
+    "lat": 47.621243,
+    "lng": -65.657521,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-1357887488",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "",
+    "lat": 45.525209,
+    "lng": -65.827297,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-1362687123",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "",
+    "lat": 47.474671,
+    "lng": -65.492158,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-1381322599",
+    "brand": "Four Corners Convenience Store",
+    "name": "Four Corners Convenience Store",
+    "address": "443 Route 670, Ripples",
+    "lat": 45.987269,
+    "lng": -66.200438,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-1451378710",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "4 Marr Road, Rothesay",
+    "lat": 45.396096,
+    "lng": -65.98249,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-1453174926",
+    "brand": "Irving",
+    "name": "Cummings Convenience",
+    "address": "91 Harriet Street, Saint Andrews, New Brunswick",
+    "lat": 45.078742,
+    "lng": -67.059121,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-1482731941",
+    "brand": "Citgo",
+    "name": "Citgo",
+    "address": "",
+    "lat": 45.566876,
+    "lng": -67.429762,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-1482778351",
+    "brand": "Gulf",
+    "name": "Gulf",
+    "address": "",
+    "lat": 46.451391,
+    "lng": -67.852142,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-1483679336",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "139 Nichols Avenue, North Kentville, Nova Scotia",
+    "lat": 45.092703,
+    "lng": -64.492229,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-1491959350",
+    "brand": "Sunoco",
+    "name": "Sunoco",
+    "address": "1678 US Highway 1, Houlton",
+    "lat": 46.241287,
+    "lng": -67.84116,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-1493783004",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "267 North Street, Houlton",
+    "lat": 46.143217,
+    "lng": -67.839536,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-1511644762",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "",
+    "lat": 46.051066,
+    "lng": -65.060149,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  },
+  {
+    "id": "osm-way-1553059034",
+    "brand": "Irving",
+    "name": "Irving Oil",
+    "address": "1343 Route 133, Grand Barachois, New Brunswick",
+    "lat": 46.224005,
+    "lng": -64.422927,
+    "region": "NB",
+    "source": "osm-seed-nb"
+  }
+]

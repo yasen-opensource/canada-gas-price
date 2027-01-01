@@ -17,6 +17,21 @@ const OVERPASS_ENDPOINTS = [
   "https://overpass.private.coffee/api/interpreter",
 ];
 
+type SeedRegionCode =
+  | "BC"
+  | "AB"
+  | "SK"
+  | "MB"
+  | "ON"
+  | "QC"
+  | "NB"
+  | "NS"
+  | "PE"
+  | "NL"
+  | "YT"
+  | "NT"
+  | "NU";
+
 type AreaPriceRef = DailyPricePoint;
 
 type CityHub = {
@@ -26,7 +41,18 @@ type CityHub = {
   address: string;
   lat: number;
   lng: number;
-  region: RegionCode;
+  region: SeedRegionCode | RegionCode;
+};
+
+type SeedStation = {
+  id: string;
+  brand: string;
+  name: string;
+  address?: string;
+  lat: number;
+  lng: number;
+  region?: SeedRegionCode | RegionCode;
+  source?: string;
 };
 
 type FallbackStation = {
@@ -47,8 +73,9 @@ const latestAreaPriceCache = new Map<
 >();
 
 let cityHubsCache: CityHub[] | null = null;
+const regionalSeedCache = new Map<string, SeedStation[]>();
 
-const REGIONAL_FALLBACK_STATIONS: Partial<Record<RegionCode, FallbackStation[]>> = {
+const REGIONAL_FALLBACK_STATIONS: Partial<Record<SeedRegionCode, FallbackStation[]>> = {
   QC: [
     {
       id: "ref-qc-pointe-claire",
@@ -129,13 +156,152 @@ const REGIONAL_FALLBACK_STATIONS: Partial<Record<RegionCode, FallbackStation[]>>
       source: "regional-reference",
     },
   ],
+  SK: [
+    {
+      id: "ref-sk-regina",
+      brand: "Costco",
+      name: "Costco Gas Regina (Ref)",
+      address: "Regina, SK",
+      lat: 50.4452,
+      lng: -104.6189,
+      source: "regional-reference",
+    },
+  ],
+  MB: [
+    {
+      id: "ref-mb-winnipeg",
+      brand: "Shell",
+      name: "Shell Winnipeg (Ref)",
+      address: "Winnipeg, MB",
+      lat: 49.8951,
+      lng: -97.1384,
+      source: "regional-reference",
+    },
+  ],
+  NB: [
+    {
+      id: "ref-nb-moncton",
+      brand: "Irving",
+      name: "Irving Moncton (Ref)",
+      address: "Moncton, NB",
+      lat: 46.0878,
+      lng: -64.7782,
+      source: "regional-reference",
+    },
+  ],
+  NS: [
+    {
+      id: "ref-ns-halifax",
+      brand: "Esso",
+      name: "Esso Halifax (Ref)",
+      address: "Halifax, NS",
+      lat: 44.6488,
+      lng: -63.5752,
+      source: "regional-reference",
+    },
+  ],
+  PE: [
+    {
+      id: "ref-pe-charlottetown",
+      brand: "Petro-Canada",
+      name: "Petro-Canada Charlottetown (Ref)",
+      address: "Charlottetown, PE",
+      lat: 46.2382,
+      lng: -63.1311,
+      source: "regional-reference",
+    },
+  ],
+  NL: [
+    {
+      id: "ref-nl-stjohns",
+      brand: "Petro-Canada",
+      name: "Petro-Canada St. John's (Ref)",
+      address: "St. John's, NL",
+      lat: 47.5615,
+      lng: -52.7126,
+      source: "regional-reference",
+    },
+  ],
+  YT: [
+    {
+      id: "ref-yt-whitehorse",
+      brand: "Petro-Canada",
+      name: "Petro-Canada Whitehorse (Ref)",
+      address: "Whitehorse, YT",
+      lat: 60.7212,
+      lng: -135.0568,
+      source: "regional-reference",
+    },
+  ],
+  NT: [
+    {
+      id: "ref-nt-yellowknife",
+      brand: "Esso",
+      name: "Esso Yellowknife (Ref)",
+      address: "Yellowknife, NT",
+      lat: 62.454,
+      lng: -114.3718,
+      source: "regional-reference",
+    },
+  ],
+  NU: [
+    {
+      id: "ref-nu-iqaluit",
+      brand: "Northmart Fuel",
+      name: "Iqaluit Fuel Hub (Ref)",
+      address: "Iqaluit, NU",
+      lat: 63.7467,
+      lng: -68.517,
+      source: "regional-reference",
+    },
+  ],
 };
 
-function detectRegionKey(lat: number, lng: number): RegionCode {
-  if (lng < -118) return "BC";
-  if (lng < -108) return "AB";
-  if (lng < -74.6 && lat < 46.5) return "ON";
+function detectSeedRegionKey(lat: number, lng: number): SeedRegionCode {
+  // Territories
+  if (lat >= 60 && lng < -124) return "YT";
+  if (lat >= 59.5 && lng >= -124 && lng < -102) return "NT";
+  if (lat >= 58.5 && lng >= -102) return "NU";
+
+  // Atlantic provinces
+  if (lng >= -59.5 && lat >= 46.5) return "NL";
+  if (lng >= -64.6 && lng < -61.8 && lat >= 45.8 && lat <= 47.2) return "PE";
+  if (lng >= -66.6 && lng < -59.5 && lat < 46.1) return "NS";
+  if (lng >= -69.2 && lng < -63.8 && lat >= 44.8 && lat <= 48.2) return "NB";
+
+  // Western & Central provinces
+  if (lng < -119.5) return "BC";
+  if (lng < -110.0) return "AB";
+  if (lng < -101.4) return "SK";
+  if (lng < -95.1) return "MB";
+
+  // Ontario vs Quebec
+  if (lng < -79.4 && lat < 50.5) return "ON";
+  if (lng < -74.5 && lat < 46.4) return "ON";
   return "QC";
+}
+
+function toOfficialPriceRegion(seedRegion: SeedRegionCode): RegionCode {
+  switch (seedRegion) {
+    case "BC":
+    case "YT":
+      return "BC";
+    case "AB":
+    case "SK":
+    case "MB":
+    case "NT":
+      return "AB";
+    case "ON":
+      return "ON";
+    case "QC":
+    case "NB":
+    case "NS":
+    case "PE":
+    case "NL":
+    case "NU":
+    default:
+      return "QC";
+  }
 }
 
 async function loadCityHubs(): Promise<CityHub[]> {
@@ -165,20 +331,55 @@ async function loadCityHubs(): Promise<CityHub[]> {
   return [];
 }
 
+async function loadRegionalSeed(region: SeedRegionCode): Promise<SeedStation[]> {
+  const key = region.toLowerCase();
+  const cached = regionalSeedCache.get(key);
+  if (cached) return cached;
+
+  try {
+    const filePath = path.join(
+      process.cwd(),
+      "public",
+      "data",
+      `stations-seed-${key}.json`
+    );
+    const raw = await fs.readFile(filePath, "utf8");
+    const parsed = JSON.parse(raw);
+    const list = Array.isArray(parsed) ? parsed : parsed?.stations;
+    if (Array.isArray(list)) {
+      const valid = list.filter(
+        (item: any) =>
+          item &&
+          item.id &&
+          Number.isFinite(Number(item.lat)) &&
+          Number.isFinite(Number(item.lng))
+      );
+      regionalSeedCache.set(key, valid);
+      return valid;
+    }
+  } catch {
+    // 种子文件可选，不存在时静默回退
+  }
+
+  regionalSeedCache.set(key, []);
+  return [];
+}
+
 async function getLatestOfficialPriceForRegion(
-  region: RegionCode
+  seedRegion: SeedRegionCode
 ): Promise<AreaPriceRef> {
+  const priceRegion = toOfficialPriceRegion(seedRegion);
   const now = Date.now();
-  const cached = latestAreaPriceCache.get(region);
+  const cached = latestAreaPriceCache.get(priceRegion);
   if (cached && cached.expiresAt > now) {
     return cached.price;
   }
 
   try {
-    const series = await fetchOfficialSeriesByRegion(region, 120);
+    const series = await fetchOfficialSeriesByRegion(priceRegion, 120);
     const latest = series[series.length - 1];
     if (latest) {
-      latestAreaPriceCache.set(region, {
+      latestAreaPriceCache.set(priceRegion, {
         expiresAt: now + PRICE_CACHE_TTL_MS,
         price: latest,
       });
@@ -188,7 +389,7 @@ async function getLatestOfficialPriceForRegion(
     console.warn("[API] Official series latest price fallback:", err);
   }
 
-  return getFallbackPriceByRegion(region);
+  return getFallbackPriceByRegion(priceRegion);
 }
 
 function haversineKm(
@@ -268,7 +469,7 @@ async function queryOverpass(query: string) {
 
     if (!res.ok) {
       const text = await res.text().catch(() => "");
-      throw new Error(`Overpass ${res.status}: ${text.slice(0, 120)}`);
+      throw new Error(`${endpoint} -> ${res.status}: ${text.slice(0, 120)}`);
     }
 
     return await res.json();
@@ -289,6 +490,38 @@ function mergeStationsById<T extends { id: string }>(
   return Array.from(map.values());
 }
 
+async function buildSeedStations(
+  region: SeedRegionCode,
+  originLat: number,
+  originLng: number,
+  radiusKm: number,
+  areaRef: AreaPriceRef
+) {
+  const seeds = await loadRegionalSeed(region);
+  if (seeds.length === 0) return [];
+
+  const filterRadius = Math.max(radiusKm, 35);
+  return seeds
+    .map((s) => ({
+      id: String(s.id),
+      brand: s.brand || s.name || "Fuel Station",
+      name: s.name || s.brand || "Fuel Station",
+      address: s.address || "",
+      lat: Number(s.lat),
+      lng: Number(s.lng),
+      prices: {},
+      referencePrices: areaRef,
+      priceAsOf: areaRef.date,
+      distance: Number(
+        haversineKm(originLat, originLng, Number(s.lat), Number(s.lng)).toFixed(2)
+      ),
+      source: s.source || `seed-${region.toLowerCase()}`,
+    }))
+    .filter((s) => s.distance <= filterRadius)
+    .sort((a, b) => a.distance - b.distance)
+    .slice(0, 250);
+}
+
 async function buildHubStations(
   originLat: number,
   originLng: number,
@@ -299,11 +532,17 @@ async function buildHubStations(
   if (hubs.length === 0) return [];
 
   const regions = Array.from(
-    new Set(hubs.map((h) => h.region || detectRegionKey(h.lat, h.lng)))
+    new Set(
+      hubs.map((h) =>
+        toOfficialPriceRegion(
+          (h.region as SeedRegionCode) || detectSeedRegionKey(h.lat, h.lng)
+        )
+      )
+    )
   );
   const priceEntries = await Promise.all(
     regions.map(
-      async (r) => [r, await getLatestOfficialPriceForRegion(r)] as const
+      async (r) => [r, await getLatestOfficialPriceForRegion(r as SeedRegionCode)] as const
     )
   );
   const priceByRegion = new Map<RegionCode, AreaPriceRef>(priceEntries);
@@ -313,8 +552,10 @@ async function buildHubStations(
   return hubs
     .map((hub) => {
       const dist = haversineKm(originLat, originLng, hub.lat, hub.lng);
-      const region = hub.region || detectRegionKey(hub.lat, hub.lng);
-      const areaRef = priceByRegion.get(region) ?? fallbackRef;
+      const seedRegion =
+        (hub.region as SeedRegionCode) || detectSeedRegionKey(hub.lat, hub.lng);
+      const areaRef =
+        priceByRegion.get(toOfficialPriceRegion(seedRegion)) ?? fallbackRef;
       return {
         id: hub.id,
         brand: hub.brand,
@@ -336,8 +577,8 @@ async function buildHubStations(
 }
 
 async function fetchRealStations(lat: number, lng: number, radiusKm: number) {
-  const regionKey = detectRegionKey(lat, lng);
-  const areaRef = await getLatestOfficialPriceForRegion(regionKey);
+  const seedRegion = detectSeedRegionKey(lat, lng);
+  const areaRef = await getLatestOfficialPriceForRegion(seedRegion);
 
   if (radiusKm >= 1000) {
     const hubs = await buildHubStations(lat, lng, radiusKm, true);
@@ -385,7 +626,7 @@ out center ${limit};
   return {
     stations,
     areaReference: areaRef,
-    region: regionKey,
+    region: seedRegion,
     asOf: areaRef.date,
     count: stations.length,
     effectiveRadiusKm,
@@ -411,6 +652,13 @@ function findNearestCachedPayload(lat: number, lng: number) {
     }
   }
   return best?.payload ?? null;
+}
+
+function formatErrorDetails(err: any): string {
+  if (Array.isArray(err?.errors) && err.errors.length > 0) {
+    return err.errors.map((e: any) => e?.message || String(e)).join(" | ");
+  }
+  return err?.message || String(err);
 }
 
 export async function GET(req: NextRequest) {
@@ -442,11 +690,25 @@ export async function GET(req: NextRequest) {
 
   try {
     if (useMock) {
-      const mockStations = REGIONAL_FALLBACK_STATIONS.QC ?? [];
+      const seedRegion = detectSeedRegionKey(lat, lng);
+      const areaRef = await getLatestOfficialPriceForRegion(seedRegion);
+      const mockStations = await buildSeedStations(
+        seedRegion,
+        lat,
+        lng,
+        Math.max(radius, 50),
+        areaRef
+      );
+      const fallbackList =
+        mockStations.length > 0
+          ? mockStations
+          : REGIONAL_FALLBACK_STATIONS[seedRegion] ??
+            REGIONAL_FALLBACK_STATIONS.QC ??
+            [];
       return NextResponse.json({
-        stations: mockStations,
+        stations: fallbackList,
         asOf: new Date().toISOString().slice(0, 10),
-        count: mockStations.length,
+        count: fallbackList.length,
         mock: true,
       });
     }
@@ -476,20 +738,23 @@ export async function GET(req: NextRequest) {
     const payload = await task;
     return NextResponse.json(payload, { headers: { "X-Cache": "MISS" } });
   } catch (error: any) {
-    console.warn("Stations API degraded:", error?.message || error);
+    console.warn("Stations API degraded:", formatErrorDetails(error));
 
-    const regionKey = detectRegionKey(lat, lng);
-    const areaRef = await getLatestOfficialPriceForRegion(regionKey);
+    const seedRegion = detectSeedRegionKey(lat, lng);
+    const areaRef = await getLatestOfficialPriceForRegion(seedRegion);
+    const fallbackPayload = findNearestCachedPayload(lat, lng);
+    const seedStations = isNational
+      ? []
+      : await buildSeedStations(seedRegion, lat, lng, radius, areaRef);
     const hubStations = await buildHubStations(
       lat,
       lng,
       Math.max(radius, 250),
       isNational
     );
-    const fallbackPayload = findNearestCachedPayload(lat, lng);
 
     const regionalRefStations = (
-      REGIONAL_FALLBACK_STATIONS[regionKey] ??
+      REGIONAL_FALLBACK_STATIONS[seedRegion] ??
       REGIONAL_FALLBACK_STATIONS.QC ??
       []
     ).map((s) => ({
@@ -502,19 +767,27 @@ export async function GET(req: NextRequest) {
 
     const mergedFallback = mergeStationsById(
       Array.isArray(fallbackPayload?.stations) ? fallbackPayload.stations : [],
-      hubStations.length > 0 ? hubStations : regionalRefStations
+      seedStations.length > 0
+        ? seedStations
+        : hubStations.length > 0
+          ? hubStations
+          : regionalRefStations
     );
 
     return NextResponse.json(
       {
         stations: mergedFallback,
         areaReference: areaRef,
-        region: isNational ? "CA" : regionKey,
+        region: isNational ? "CA" : seedRegion,
         asOf: areaRef.date,
         count: mergedFallback.length,
         degraded: true,
-        source: "overpass-504-fallback",
-        error: "Overpass upstream timed out (504); showing regional reference stations.",
+        source:
+          seedStations.length > 0
+            ? "regional-seed-fallback"
+            : "overpass-504-fallback",
+        error:
+          "Overpass upstream timed out (504); showing cached/seed reference stations.",
       },
       { status: 200 }
     );

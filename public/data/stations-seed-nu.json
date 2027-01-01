@@ -1,0 +1,102 @@
+[
+  {
+    "id": "osm-node-3683150688",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 61.103072,
+    "lng": -94.06711,
+    "region": "NU",
+    "source": "osm-seed-nu"
+  },
+  {
+    "id": "osm-node-4221391705",
+    "brand": "Pangnirtung Gas Bar",
+    "name": "Pangnirtung Gas Bar",
+    "address": "",
+    "lat": 66.14882,
+    "lng": -65.699534,
+    "region": "NU",
+    "source": "osm-seed-nu"
+  },
+  {
+    "id": "osm-node-4281341387",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "404",
+    "lat": 60.808554,
+    "lng": -78.19718,
+    "region": "NU",
+    "source": "osm-seed-nu"
+  },
+  {
+    "id": "osm-node-4844965123",
+    "brand": "Station de service",
+    "name": "Station de service",
+    "address": "",
+    "lat": 59.306738,
+    "lng": -69.602741,
+    "region": "NU",
+    "source": "osm-seed-nu"
+  },
+  {
+    "id": "osm-node-4850231262",
+    "brand": "Beach Gas Bar",
+    "name": "Beach Gas Bar",
+    "address": "Sinaa, Iqaluit",
+    "lat": 63.742836,
+    "lng": -68.511275,
+    "region": "NU",
+    "source": "osm-seed-nu"
+  },
+  {
+    "id": "osm-node-4850231269",
+    "brand": "Baffin Gas",
+    "name": "Baffin Gas",
+    "address": "1057 Allanngua, Iqaluit",
+    "lat": 63.748646,
+    "lng": -68.527686,
+    "region": "NU",
+    "source": "osm-seed-nu"
+  },
+  {
+    "id": "osm-node-4850231270",
+    "brand": "Iqaluit Gas Bar",
+    "name": "Iqaluit Gas Bar",
+    "address": "1121 Mivvik, Iqaluit",
+    "lat": 63.751395,
+    "lng": -68.533742,
+    "region": "NU",
+    "source": "osm-seed-nu"
+  },
+  {
+    "id": "osm-node-12372765773",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 61.046713,
+    "lng": -69.625098,
+    "region": "NU",
+    "source": "osm-seed-nu"
+  },
+  {
+    "id": "osm-way-235377291",
+    "brand": "Government of Nunavut",
+    "name": "Government of Nunavut",
+    "address": "",
+    "lat": 62.807525,
+    "lng": -92.073096,
+    "region": "NU",
+    "source": "osm-seed-nu"
+  },
+  {
+    "id": "osm-way-297648305",
+    "brand": "Iqaluit Co-op",
+    "name": "Iqaluit Co-op",
+    "address": "1123 Mivvik, Iqaluit",
+    "lat": 63.751628,
+    "lng": -68.534359,
+    "region": "NU",
+    "source": "osm-seed-nu"
+  }
+]

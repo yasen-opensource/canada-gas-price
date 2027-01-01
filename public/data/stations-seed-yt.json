@@ -1,0 +1,532 @@
+[
+  {
+    "id": "osm-node-2703608441",
+    "brand": "Gas Bar",
+    "name": "Gas Bar",
+    "address": "",
+    "lat": 62.089284,
+    "lng": -136.281602,
+    "region": "YT",
+    "source": "osm-seed-yt"
+  },
+  {
+    "id": "osm-node-3058453503",
+    "brand": "AFD Petroleum",
+    "name": "AFD Petroleum",
+    "address": "km 672 Klondike Highway, Dawson",
+    "lat": 64.042065,
+    "lng": -139.403685,
+    "region": "YT",
+    "source": "osm-seed-yt"
+  },
+  {
+    "id": "osm-node-3099892900",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 62.231831,
+    "lng": -133.354782,
+    "region": "YT",
+    "source": "osm-seed-yt"
+  },
+  {
+    "id": "osm-node-3746062426",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 63.596666,
+    "lng": -135.887819,
+    "region": "YT",
+    "source": "osm-seed-yt"
+  },
+  {
+    "id": "osm-node-5104536350",
+    "brand": "Dena",
+    "name": "Dena",
+    "address": "",
+    "lat": 61.979413,
+    "lng": -132.446953,
+    "region": "YT",
+    "source": "osm-seed-yt"
+  },
+  {
+    "id": "osm-node-5155746163",
+    "brand": "North. 60",
+    "name": "North. 60",
+    "address": "Fifth Avenue, Dawson City",
+    "lat": 64.059617,
+    "lng": -139.432333,
+    "region": "YT",
+    "source": "osm-seed-yt"
+  },
+  {
+    "id": "osm-node-5157008770",
+    "brand": "AFD Petroleum",
+    "name": "AFD Petroleum",
+    "address": "Silver Trail, Mayo",
+    "lat": 63.602771,
+    "lng": -135.885258,
+    "region": "YT",
+    "source": "osm-seed-yt"
+  },
+  {
+    "id": "osm-node-5161004092",
+    "brand": "Fuel Yukon",
+    "name": "Montana Services",
+    "address": "Klondike Highway, Carcross, YT",
+    "lat": 60.16981,
+    "lng": -134.705077,
+    "region": "YT",
+    "source": "osm-seed-yt"
+  },
+  {
+    "id": "osm-node-6396361434",
+    "brand": "Jake's Corner",
+    "name": "Jake's Corner",
+    "address": "866 Alaska Highway, Tagish, YT",
+    "lat": 60.340303,
+    "lng": -133.98669,
+    "region": "YT",
+    "source": "osm-seed-yt"
+  },
+  {
+    "id": "osm-node-9173988817",
+    "brand": "Petro-Canada Cardlock",
+    "name": "Petro-Canada Cardlock",
+    "address": "110 Galena Road",
+    "lat": 60.741694,
+    "lng": -135.073091,
+    "region": "YT",
+    "source": "osm-seed-yt"
+  },
+  {
+    "id": "osm-node-9230876584",
+    "brand": "Yukon Motel",
+    "name": "Yukon Motel Gas",
+    "address": "Mile 804 Alaska Highway, Teslin, YT",
+    "lat": 60.167683,
+    "lng": -132.708315,
+    "region": "YT",
+    "source": "osm-seed-yt"
+  },
+  {
+    "id": "osm-node-9251476532",
+    "brand": "Johnson's Crossing Lodge",
+    "name": "Johnson's Crossing Gas",
+    "address": "Mile 836 Alaska Highway, Johnsons Crossing, YT",
+    "lat": 60.483114,
+    "lng": -133.307096,
+    "region": "YT",
+    "source": "osm-seed-yt"
+  },
+  {
+    "id": "osm-node-9420994813",
+    "brand": "Fischer",
+    "name": "Fischer's Gas Station",
+    "address": "",
+    "lat": 64.033517,
+    "lng": -139.207495,
+    "region": "YT",
+    "source": "osm-seed-yt"
+  },
+  {
+    "id": "osm-node-9965089692",
+    "brand": "PetroOne",
+    "name": "PetroOne",
+    "address": "",
+    "lat": 60.712716,
+    "lng": -135.083417,
+    "region": "YT",
+    "source": "osm-seed-yt"
+  },
+  {
+    "id": "osm-node-11064380549",
+    "brand": "North 60 Petro",
+    "name": "North 60 Petro Cardlock",
+    "address": "146 Industrial Road, Whitehorse, YT",
+    "lat": 60.738741,
+    "lng": -135.073844,
+    "region": "YT",
+    "source": "osm-seed-yt"
+  },
+  {
+    "id": "osm-node-11162001105",
+    "brand": "Continental Divide Lodge",
+    "name": "Continental Divide Lodge Gas",
+    "address": "Alaska Highway, Swift River, YT",
+    "lat": 60.079406,
+    "lng": -130.913522,
+    "region": "YT",
+    "source": "osm-seed-yt"
+  },
+  {
+    "id": "osm-node-11986182976",
+    "brand": "Yukon Motel",
+    "name": "Suburban Propane",
+    "address": "",
+    "lat": 60.168274,
+    "lng": -132.709439,
+    "region": "YT",
+    "source": "osm-seed-yt"
+  },
+  {
+    "id": "osm-node-11992486557",
+    "brand": "North 60 Petro",
+    "name": "North 60 Petro",
+    "address": "",
+    "lat": 60.637577,
+    "lng": -135.000855,
+    "region": "YT",
+    "source": "osm-seed-yt"
+  },
+  {
+    "id": "osm-node-11992497758",
+    "brand": "Petro-Pass",
+    "name": "Petro-Pass",
+    "address": "",
+    "lat": 60.638127,
+    "lng": -135.001301,
+    "region": "YT",
+    "source": "osm-seed-yt"
+  },
+  {
+    "id": "osm-node-12007478131",
+    "brand": "Kluane Energy",
+    "name": "Kluane Energy",
+    "address": "",
+    "lat": 61.351314,
+    "lng": -138.995469,
+    "region": "YT",
+    "source": "osm-seed-yt"
+  },
+  {
+    "id": "osm-node-13849499502",
+    "brand": "Takhini Gas",
+    "name": "Takhini Gas",
+    "address": "Klondike Highway, Whitehorse, YT",
+    "lat": 60.857717,
+    "lng": -135.20266,
+    "region": "YT",
+    "source": "osm-seed-yt"
+  },
+  {
+    "id": "osm-node-13893487295",
+    "brand": "Petro",
+    "name": "Petro One",
+    "address": "1903 Centennial Street, Whitehorse, YT",
+    "lat": 60.773167,
+    "lng": -135.149517,
+    "region": "YT",
+    "source": "osm-seed-yt"
+  },
+  {
+    "id": "osm-node-13991201067",
+    "brand": "Fuel Yukon",
+    "name": "Fuel Yukon",
+    "address": "91317 Alaska highway",
+    "lat": 60.677139,
+    "lng": -135.053897,
+    "region": "YT",
+    "source": "osm-seed-yt"
+  },
+  {
+    "id": "osm-node-13992471724",
+    "brand": "Fuel Yukon",
+    "name": "Fuel Yukon",
+    "address": "91317 Alaska highway",
+    "lat": 60.677139,
+    "lng": -135.053897,
+    "region": "YT",
+    "source": "osm-seed-yt"
+  },
+  {
+    "id": "osm-node-13993014618",
+    "brand": "Fuel Yukon",
+    "name": "Fuel Yukon",
+    "address": "91317 Alaska highway",
+    "lat": 60.677139,
+    "lng": -135.053897,
+    "region": "YT",
+    "source": "osm-seed-yt"
+  },
+  {
+    "id": "osm-node-14007730739",
+    "brand": "Fuel Yukon",
+    "name": "Fuel Yukon",
+    "address": "",
+    "lat": 60.715805,
+    "lng": -135.083422,
+    "region": "YT",
+    "source": "osm-seed-yt"
+  },
+  {
+    "id": "osm-node-14353406912",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "4211 4 Avenue, Whitehorse",
+    "lat": 60.726668,
+    "lng": -135.063387,
+    "region": "YT",
+    "source": "osm-seed-yt"
+  },
+  {
+    "id": "osm-way-216993789",
+    "brand": "Petro",
+    "name": "Petro One",
+    "address": "9013 Quartz Road, Whitehorse",
+    "lat": 60.732173,
+    "lng": -135.06791,
+    "region": "YT",
+    "source": "osm-seed-yt"
+  },
+  {
+    "id": "osm-way-216993806",
+    "brand": "Integra Tire",
+    "name": "Integra Tire",
+    "address": "",
+    "lat": 60.734095,
+    "lng": -135.078215,
+    "region": "YT",
+    "source": "osm-seed-yt"
+  },
+  {
+    "id": "osm-way-216993814",
+    "brand": "Integra Tire",
+    "name": "Integra Tire",
+    "address": "107 Industrial Road, Whitehorse",
+    "lat": 60.734258,
+    "lng": -135.078502,
+    "region": "YT",
+    "source": "osm-seed-yt"
+  },
+  {
+    "id": "osm-way-217160989",
+    "brand": "Mobil",
+    "name": "Mobil",
+    "address": "2226 2nd Avenue, Whitehorse, YT",
+    "lat": 60.728505,
+    "lng": -135.059848,
+    "region": "YT",
+    "source": "osm-seed-yt"
+  },
+  {
+    "id": "osm-way-217160998",
+    "brand": "Tags Food Gas",
+    "name": "Tags Food Gas",
+    "address": "4221 Fourth Avenue, Whitehorse",
+    "lat": 60.727157,
+    "lng": -135.064322,
+    "region": "YT",
+    "source": "osm-seed-yt"
+  },
+  {
+    "id": "osm-way-268526376",
+    "brand": "Sunrise Gas Service",
+    "name": "Sunrise Gas Service",
+    "address": "Mile 102 Klondike Highway, Carmacks",
+    "lat": 62.088798,
+    "lng": -136.284285,
+    "region": "YT",
+    "source": "osm-seed-yt"
+  },
+  {
+    "id": "osm-way-301740095",
+    "brand": "Dawson City Gas",
+    "name": "Dawson City Gas",
+    "address": "km 712 Klondike Highway, Dawson",
+    "lat": 64.041455,
+    "lng": -139.407484,
+    "region": "YT",
+    "source": "osm-seed-yt"
+  },
+  {
+    "id": "osm-way-369191332",
+    "brand": "Tempo",
+    "name": "Riverdale Super A",
+    "address": "29 Lewes Boulevard, Whitehorse",
+    "lat": 60.705523,
+    "lng": -135.033471,
+    "region": "YT",
+    "source": "osm-seed-yt"
+  },
+  {
+    "id": "osm-way-376013233",
+    "brand": "Fas Gas",
+    "name": "Fas Gas",
+    "address": "Mile 1083 Alaska Highway, Destruction Bay, YT",
+    "lat": 61.251822,
+    "lng": -138.804918,
+    "region": "YT",
+    "source": "osm-seed-yt"
+  },
+  {
+    "id": "osm-way-392434012",
+    "brand": "North 60 Petro Express",
+    "name": "North 60 Petro Express",
+    "address": "Mile 1060 Alaska Highway, Haines Junction, YT",
+    "lat": 60.753271,
+    "lng": -137.51189,
+    "region": "YT",
+    "source": "osm-seed-yt"
+  },
+  {
+    "id": "osm-way-469609783",
+    "brand": "Esso",
+    "name": "Trails North",
+    "address": "92166 Alaska Highway, Whitehorse",
+    "lat": 60.774707,
+    "lng": -135.154819,
+    "region": "YT",
+    "source": "osm-seed-yt"
+  },
+  {
+    "id": "osm-way-469609784",
+    "brand": "Tempo",
+    "name": "Porter Creek Super A",
+    "address": "1406 Centennial Street, Whitehorse",
+    "lat": 60.76587,
+    "lng": -135.142451,
+    "region": "YT",
+    "source": "osm-seed-yt"
+  },
+  {
+    "id": "osm-way-507396010",
+    "brand": "Norgas",
+    "name": "Norgas",
+    "address": "km 1635.9 Alaska Highway, Haines Junction",
+    "lat": 60.75229,
+    "lng": -137.521644,
+    "region": "YT",
+    "source": "osm-seed-yt"
+  },
+  {
+    "id": "osm-way-507396026",
+    "brand": "Source Motors",
+    "name": "Source Motors",
+    "address": "Mile 1017 Alaska Highway, Haines Junction, YT",
+    "lat": 60.755391,
+    "lng": -137.531131,
+    "region": "YT",
+    "source": "osm-seed-yt"
+  },
+  {
+    "id": "osm-way-507557944",
+    "brand": "Fas Gas",
+    "name": "Fas Gas",
+    "address": "270 Alaska Highway, Haines Junction, YT",
+    "lat": 60.760319,
+    "lng": -137.517106,
+    "region": "YT",
+    "source": "osm-seed-yt"
+  },
+  {
+    "id": "osm-way-531233815",
+    "brand": "AFD",
+    "name": "AFD",
+    "address": "",
+    "lat": 63.602356,
+    "lng": -135.88595,
+    "region": "YT",
+    "source": "osm-seed-yt"
+  },
+  {
+    "id": "osm-way-531235105",
+    "brand": "Shell",
+    "name": "60 Petro Express",
+    "address": "213 Klondike Highway, Stewart Crossing",
+    "lat": 63.376316,
+    "lng": -136.678798,
+    "region": "YT",
+    "source": "osm-seed-yt"
+  },
+  {
+    "id": "osm-way-531235626",
+    "brand": "RaceTrac",
+    "name": "Race Trac",
+    "address": "km 463 Klondike Highway, Pelly Crossing",
+    "lat": 62.825085,
+    "lng": -136.578362,
+    "region": "YT",
+    "source": "osm-seed-yt"
+  },
+  {
+    "id": "osm-way-531328597",
+    "brand": "Otter Falls Cutoff",
+    "name": "Otter Falls Cutoff",
+    "address": "Mile 965 Alaska Highway, Otter Falls",
+    "lat": 60.853828,
+    "lng": -137.034433,
+    "region": "YT",
+    "source": "osm-seed-yt"
+  },
+  {
+    "id": "osm-way-531702966",
+    "brand": "Petro-Canada",
+    "name": "Petro Canada",
+    "address": "2 McIntyre Drive, Whitehorse",
+    "lat": 60.72094,
+    "lng": -135.098447,
+    "region": "YT",
+    "source": "osm-seed-yt"
+  },
+  {
+    "id": "osm-way-531702969",
+    "brand": "Fas Gas",
+    "name": "Fas Gas",
+    "address": "91888 B Alaska Highway, Whitehorse",
+    "lat": 60.742237,
+    "lng": -135.116156,
+    "region": "YT",
+    "source": "osm-seed-yt"
+  },
+  {
+    "id": "osm-way-531703577",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "91007 Alaska Highway, Whitehorse, YT",
+    "lat": 60.638718,
+    "lng": -135.002122,
+    "region": "YT",
+    "source": "osm-seed-yt"
+  },
+  {
+    "id": "osm-way-531709934",
+    "brand": "Nisutlin Trading Post",
+    "name": "Nisutlin Trading Post Service Station",
+    "address": "Mile 804 Alaska Highway, Teslin, YT",
+    "lat": 60.168194,
+    "lng": -132.712604,
+    "region": "YT",
+    "source": "osm-seed-yt"
+  },
+  {
+    "id": "osm-way-631457251",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 63.602135,
+    "lng": -135.885852,
+    "region": "YT",
+    "source": "osm-seed-yt"
+  },
+  {
+    "id": "osm-way-1125224716",
+    "brand": "Yukon Cardlock",
+    "name": "Yukon Cardlock",
+    "address": "",
+    "lat": 63.991082,
+    "lng": -138.750363,
+    "region": "YT",
+    "source": "osm-seed-yt"
+  },
+  {
+    "id": "osm-way-1420953139",
+    "brand": "AFD Petroleum",
+    "name": "AFD Petroleum",
+    "address": "",
+    "lat": 63.989981,
+    "lng": -138.750235,
+    "region": "YT",
+    "source": "osm-seed-yt"
+  }
+]

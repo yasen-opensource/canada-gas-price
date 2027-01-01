@@ -1,0 +1,5452 @@
+[
+  {
+    "id": "osm-node-279699279",
+    "brand": "Domo",
+    "name": "Domo",
+    "address": "",
+    "lat": 49.878509,
+    "lng": -97.138526,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-322888684",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "701 Portage Avenue",
+    "lat": 49.88817,
+    "lng": -97.161129,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-331068192",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 49.239273,
+    "lng": -98.676981,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-586999640",
+    "brand": "SMG Gas Bar",
+    "name": "SMG Gas Bar",
+    "address": "",
+    "lat": 51.215327,
+    "lng": -97.571376,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-854889118",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "",
+    "lat": 49.921821,
+    "lng": -97.13551,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-1146567598",
+    "brand": "Husky",
+    "name": "Husky",
+    "address": "",
+    "lat": 49.881966,
+    "lng": -97.315779,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-1316698259",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "",
+    "lat": 49.870428,
+    "lng": -97.153545,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-1381298848",
+    "brand": "Coop",
+    "name": "Coop Gas and Hardware",
+    "address": "",
+    "lat": 49.26657,
+    "lng": -97.342235,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-1388022269",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "",
+    "lat": 50.901655,
+    "lng": -97.221425,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-1424726924",
+    "brand": "Shell",
+    "name": "Silver Birch Resort",
+    "address": "",
+    "lat": 49.19592,
+    "lng": -95.334786,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-1430657025",
+    "brand": "Co-op",
+    "name": "Shaker's Inn",
+    "address": "PTH 12, South Junction",
+    "lat": 49.034099,
+    "lng": -95.765985,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-1453967492",
+    "brand": "Domo",
+    "name": "Domo",
+    "address": "",
+    "lat": 49.680332,
+    "lng": -97.448448,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-1479946694",
+    "brand": "Federated Co-operatives",
+    "name": "CO-OP",
+    "address": "",
+    "lat": 49.956229,
+    "lng": -97.072345,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-1554826998",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 50.506909,
+    "lng": -97.250786,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-1732654014",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "",
+    "lat": 49.955266,
+    "lng": -97.171874,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-1738481822",
+    "brand": "Circle K",
+    "name": "Circle K",
+    "address": "",
+    "lat": 49.958289,
+    "lng": -97.09284,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-2020585830",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 49.383913,
+    "lng": -99.243839,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-2112931809",
+    "brand": "Federated Co-operatives",
+    "name": "Borderland Co-op",
+    "address": "",
+    "lat": 50.140509,
+    "lng": -101.648222,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-2126917786",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "501 The Drive, Shoal Lake",
+    "lat": 50.438216,
+    "lng": -100.590509,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-2141975799",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "309 Trans-Canada Highway; Yellowhead Route, Binscarth",
+    "lat": 50.628713,
+    "lng": -101.276517,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-2151154303",
+    "brand": "CO_OP Gas",
+    "name": "Co-Op",
+    "address": "18 Dawson Road, Ste Anne",
+    "lat": 49.671381,
+    "lng": -96.654674,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-2172827689",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "",
+    "lat": 49.885495,
+    "lng": -97.158987,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-2319910932",
+    "brand": "Mobil",
+    "name": "Mobil",
+    "address": "",
+    "lat": 49.856527,
+    "lng": -97.206199,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-2328209391",
+    "brand": "Federated Co-operatives",
+    "name": "Co-op",
+    "address": "",
+    "lat": 49.839241,
+    "lng": -97.111909,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-2332671232",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "",
+    "lat": 49.851257,
+    "lng": -97.175297,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-2345173339",
+    "brand": "Shell",
+    "name": "Shell Gas Station",
+    "address": "",
+    "lat": 49.88258,
+    "lng": -97.304098,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-2408880334",
+    "brand": "Canadian Tire",
+    "name": "Canadian Tire Gas",
+    "address": "",
+    "lat": 49.882447,
+    "lng": -97.306573,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-2437933851",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 51.197487,
+    "lng": -96.618517,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-2445288543",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 49.744517,
+    "lng": -95.209292,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-2629358068",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "",
+    "lat": 49.841584,
+    "lng": -97.218698,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-2724036765",
+    "brand": "Red River Co-op",
+    "name": "Red River Co-op",
+    "address": "",
+    "lat": 49.881677,
+    "lng": -97.318691,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-2795167226",
+    "brand": "Domo",
+    "name": "DOMO Gas Station",
+    "address": "",
+    "lat": 49.865646,
+    "lng": -97.146594,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-2831535853",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 49.82623,
+    "lng": -97.180021,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-2902785094",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "3393 Portage Avenue, Winnipeg, Manitoba",
+    "lat": 49.88321,
+    "lng": -97.299258,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-2929619073",
+    "brand": "Federated Co-operatives",
+    "name": "Co-op",
+    "address": "838 Dakota Street",
+    "lat": 49.829634,
+    "lng": -97.107042,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-3094981252",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 49.870817,
+    "lng": -97.092538,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-3129751944",
+    "brand": "Federated Co-operatives",
+    "name": "Co-op",
+    "address": "705 Osborne Street, Winnipeg, MB",
+    "lat": 49.861877,
+    "lng": -97.132194,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-3129751945",
+    "brand": "Federated Co-operatives",
+    "name": "Co-op Gas Bar",
+    "address": "",
+    "lat": 49.871848,
+    "lng": -97.140326,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-3162927239",
+    "brand": "Co-Op",
+    "name": "Co-Op",
+    "address": "700 River Avenue, Hartney",
+    "lat": 49.484844,
+    "lng": -100.532483,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-3342258896",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "",
+    "lat": 49.832705,
+    "lng": -97.048727,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-3711215446",
+    "brand": "Independent",
+    "name": "Co-Op",
+    "address": "43 Church Avenue, Elm Creek",
+    "lat": 49.675793,
+    "lng": -97.996185,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-3932245219",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 49.192549,
+    "lng": -99.656345,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-4092966420",
+    "brand": "Pembina Co-op",
+    "name": "Coop",
+    "address": "",
+    "lat": 49.400354,
+    "lng": -98.795363,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-4317217044",
+    "brand": "Federated Co-operatives",
+    "name": "Co-op",
+    "address": "",
+    "lat": 49.176976,
+    "lng": -101.443166,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-4327340730",
+    "brand": "Fas Gas",
+    "name": "Fas Gas Plus",
+    "address": "911 Spencer Street, Carnduff",
+    "lat": 49.177488,
+    "lng": -101.799223,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-4346151710",
+    "brand": "CO-OP",
+    "name": "CO-OP Hadashville Cardlock",
+    "address": "",
+    "lat": 49.651245,
+    "lng": -95.908079,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-4366961396",
+    "brand": "Husky",
+    "name": "Husky Gas Station",
+    "address": "",
+    "lat": 49.840159,
+    "lng": -97.206806,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-4366976491",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "",
+    "lat": 49.82021,
+    "lng": -97.202087,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-4401886901",
+    "brand": "Ponton Service Station",
+    "name": "Ponton Service Station",
+    "address": "",
+    "lat": 54.672671,
+    "lng": -99.158741,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-4685257391",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "",
+    "lat": 49.91342,
+    "lng": -97.141964,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-4947589607",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "Hwy 1, Prawda",
+    "lat": 49.649331,
+    "lng": -95.792697,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-4947589609",
+    "brand": "Domo",
+    "name": "Domo",
+    "address": "76153 Birch River Rd, McMunn",
+    "lat": 49.644776,
+    "lng": -95.711507,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-4947594683",
+    "brand": "Husky",
+    "name": "Husky",
+    "address": "PR-302, Richer",
+    "lat": 49.662267,
+    "lng": -96.456399,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-4947594684",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "Trans Canada Hwy, Hadashville",
+    "lat": 49.662013,
+    "lng": -96.343671,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-4949123801",
+    "brand": "Federated Co-operatives",
+    "name": "Co-Op CardLock",
+    "address": "113 Dawson Rd, Ste Anne",
+    "lat": 49.674281,
+    "lng": -96.657238,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-4949700942",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "390 Main Street, Selkirk",
+    "lat": 50.144264,
+    "lng": -96.873279,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-4949700943",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "12 Main Street, Selkirk",
+    "lat": 50.128392,
+    "lng": -96.89302,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-4949700944",
+    "brand": "Domo",
+    "name": "Domo",
+    "address": "613 Manitoba Avenue, Selkirk",
+    "lat": 50.149434,
+    "lng": -96.88199,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-4949700945",
+    "brand": "Husky",
+    "name": "Husky",
+    "address": "176 Main Street, Selkirk",
+    "lat": 50.133741,
+    "lng": -96.88404,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-4949700946",
+    "brand": "Safeway",
+    "name": "Safeway",
+    "address": "318 Manitoba Avenue, Selkirk",
+    "lat": 50.144596,
+    "lng": -96.874193,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-4949700947",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "395 Main Street, Selkirk",
+    "lat": 50.144898,
+    "lng": -96.873668,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-4949700948",
+    "brand": "Federated Co-operatives",
+    "name": "Co-Op",
+    "address": "275 Main Street, Selkirk",
+    "lat": 50.139548,
+    "lng": -96.880138,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-4949700949",
+    "brand": "Tempo",
+    "name": "Tempo",
+    "address": "635 Morris Avenue, Selkirk",
+    "lat": 50.151469,
+    "lng": -96.882033,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-4950803476",
+    "brand": "Fas Gas",
+    "name": "Fas Gas",
+    "address": "502 Park Avenue, Moosomin",
+    "lat": 50.150754,
+    "lng": -101.668193,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-4950803493",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "1001 Park Avenue, Moosomin",
+    "lat": 50.147361,
+    "lng": -101.662428,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-4950803494",
+    "brand": "CO-OP",
+    "name": "CO-OP",
+    "address": "1100 Park Avenue, Moosomin",
+    "lat": 50.146812,
+    "lng": -101.661283,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-5046672295",
+    "brand": "Federated Co-operatives",
+    "name": "Co-Op",
+    "address": "150 Railway Street, Starbuck",
+    "lat": 49.769208,
+    "lng": -97.616444,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-5111446923",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "",
+    "lat": 49.536812,
+    "lng": -96.687476,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-5113666021",
+    "brand": "Co-op Gas Bar and Car Wash",
+    "name": "Co-op Gas Bar and Car Wash",
+    "address": "",
+    "lat": 49.522477,
+    "lng": -96.691919,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-5179954959",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "521 Fischer Avenue, The Pas",
+    "lat": 53.821383,
+    "lng": -101.249975,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-5179972027",
+    "brand": "XTR",
+    "name": "XTR",
+    "address": "120 Fischer Avenue, The Pas",
+    "lat": 53.825283,
+    "lng": -101.255609,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-5180168374",
+    "brand": "Tempo",
+    "name": "Tempo",
+    "address": "Provincial Trunk Highway 83, Benito",
+    "lat": 51.916188,
+    "lng": -101.552896,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-5180219297",
+    "brand": "Wellman Lake Lodge",
+    "name": "Wellman Lake Lodge",
+    "address": "Glad Lake Access Road Duck Mountain Prov Park, Minitonas",
+    "lat": 51.810661,
+    "lng": -100.898132,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-5180871255",
+    "brand": "Saffies",
+    "name": "Saffies",
+    "address": "2 Girard Street, Albert Beach",
+    "lat": 50.680514,
+    "lng": -96.515549,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-5181783979",
+    "brand": "Petro-Canada",
+    "name": "Russell Petro Canada",
+    "address": "Highway 16, Russell",
+    "lat": 50.773786,
+    "lng": -101.288323,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-5181800005",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "Langenburg",
+    "lat": 50.846081,
+    "lng": -101.713163,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-5198487635",
+    "brand": "Co-op",
+    "name": "Co-op",
+    "address": "101 Main Street, Maryfield",
+    "lat": 49.835026,
+    "lng": -101.525197,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-5210409294",
+    "brand": "Federated Co-operatives",
+    "name": "Co-Op",
+    "address": "13 Broadway, Pierson",
+    "lat": 49.179107,
+    "lng": -101.261423,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-5210560485",
+    "brand": "Co-op cardlock",
+    "name": "Co-op cardlock",
+    "address": "227 Elm Street, Hamiota",
+    "lat": 50.186626,
+    "lng": -100.600863,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-5210576633",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "Mountainview Drive, McCreary",
+    "lat": 50.766458,
+    "lng": -99.487553,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-5212486510",
+    "brand": "Petro-Pass",
+    "name": "Petro-Pass",
+    "address": "12 Main Street, Neepawa",
+    "lat": 50.225887,
+    "lng": -99.479068,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-5214319633",
+    "brand": "Federated Co-operatives",
+    "name": "Co-Op",
+    "address": "38070 Royuire Drive, St Claude",
+    "lat": 49.664517,
+    "lng": -98.331757,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-5214401897",
+    "brand": "Federated Co-operatives",
+    "name": "Co-Op",
+    "address": "Highway 3, Pilot Mound",
+    "lat": 49.20608,
+    "lng": -98.887408,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-5214408434",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "Main Street, Manitou",
+    "lat": 49.237112,
+    "lng": -98.542648,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-5214728954",
+    "brand": "Tempo",
+    "name": "Tempo",
+    "address": "Pth 244, Notre Dame de Lourdes",
+    "lat": 49.533437,
+    "lng": -98.551188,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-5214943843",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "building L125 Aldershot Road, Shilo",
+    "lat": 49.806274,
+    "lng": -99.641744,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-5214984518",
+    "brand": "7-Eleven",
+    "name": "7-Eleven",
+    "address": "395 Boundary Trail, Plum Coulee",
+    "lat": 49.191006,
+    "lng": -97.940973,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-5214984519",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "1500–1554 Gemstone Drive, Winkler",
+    "lat": 49.193848,
+    "lng": -97.956848,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-5219763184",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "530 Main Street, Oakbank",
+    "lat": 49.939146,
+    "lng": -96.842707,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-5240389024",
+    "brand": "Co Op",
+    "name": "Co Op",
+    "address": "1st Street",
+    "lat": 49.192586,
+    "lng": -98.091417,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-5279760479",
+    "brand": "Arboc",
+    "name": "Arboc",
+    "address": "4820 Portage Avenue, Headingley",
+    "lat": 49.875215,
+    "lng": -97.374805,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-5279765308",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "847 Dunning Road East, West Pine Ridge",
+    "lat": 50.009669,
+    "lng": -96.952721,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-5279797751",
+    "brand": "Husky",
+    "name": "Husky",
+    "address": "102 Rosser Avenue, Brandon",
+    "lat": 49.847917,
+    "lng": -99.939508,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-5279797752",
+    "brand": "Federated Co-operatives",
+    "name": "Co-Op",
+    "address": "646 6 Street, Brandon",
+    "lat": 49.839716,
+    "lng": -99.945695,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-5279797755",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "2530 Victoria Avenue, Brandon",
+    "lat": 49.842062,
+    "lng": -99.97243,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-5279797757",
+    "brand": "Federated Co-operatives",
+    "name": "Co-Op",
+    "address": "300 18 Street North, Brandon",
+    "lat": 49.855963,
+    "lng": -99.962448,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-5279797758",
+    "brand": "Domo",
+    "name": "Domo",
+    "address": "1250 1st Street North, Brandon",
+    "lat": 49.871415,
+    "lng": -99.939398,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-5279797759",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "1790 Highland Avenue, Brandon",
+    "lat": 49.886061,
+    "lng": -99.960868,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-5279797761",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "3360 Victoria Avenue, Brandon",
+    "lat": 49.841901,
+    "lng": -99.984255,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-5332324922",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "",
+    "lat": 49.900605,
+    "lng": -97.071658,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-5332324924",
+    "brand": "Domo",
+    "name": "Domo",
+    "address": "",
+    "lat": 49.92373,
+    "lng": -97.052711,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-5381836723",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 49.901885,
+    "lng": -95.525396,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-5381873382",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 50.06781,
+    "lng": -95.591224,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-5444093212",
+    "brand": "Heritage Co-op Gas Bar",
+    "name": "Heritage Co-op Gas Bar",
+    "address": "48 Main Street",
+    "lat": 50.498159,
+    "lng": -99.914187,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-6196514319",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 50.608642,
+    "lng": -96.295797,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-6311340183",
+    "brand": "Federated Co-operatives",
+    "name": "Co-op",
+    "address": "",
+    "lat": 49.189953,
+    "lng": -97.938788,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-6546229969",
+    "brand": "Teeny Boppers Gas Station",
+    "name": "Teeny Boppers Gas Station",
+    "address": "",
+    "lat": 50.568795,
+    "lng": -96.242215,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-6568951324",
+    "brand": "Bernard Gas and Grocery",
+    "name": "Bernard Gas and Grocery",
+    "address": "",
+    "lat": 50.580022,
+    "lng": -96.226937,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-6568972683",
+    "brand": "Mamaweenong Convenience Store/Gas Bar",
+    "name": "Mamaweenong Convenience Store/Gas Bar",
+    "address": "1204 North Shore Road, Pine Falls",
+    "lat": 50.622712,
+    "lng": -96.299213,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-6610976600",
+    "brand": "Arrowhead Crossing Gas Station",
+    "name": "Arrowhead Crossing Gas Station",
+    "address": "",
+    "lat": 49.86519,
+    "lng": -98.451286,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-7488987210",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "",
+    "lat": 49.775086,
+    "lng": -97.317063,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-7650747699",
+    "brand": "Co-op Cardlock",
+    "name": "Co-op Cardlock",
+    "address": "",
+    "lat": 49.495791,
+    "lng": -98.000862,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-7859387539",
+    "brand": "Fas Gas",
+    "name": "Fas Gas",
+    "address": "",
+    "lat": 50.619992,
+    "lng": -99.967258,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-7921235794",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "",
+    "lat": 49.919234,
+    "lng": -97.206407,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-7921235795",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "",
+    "lat": 49.925008,
+    "lng": -97.207296,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-7921235804",
+    "brand": "Federated Co-operatives",
+    "name": "Co-op",
+    "address": "",
+    "lat": 49.944285,
+    "lng": -97.230407,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-8130462995",
+    "brand": "Federated Co-operatives",
+    "name": "Co-op",
+    "address": "",
+    "lat": 49.878998,
+    "lng": -97.222931,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-8176598632",
+    "brand": "Homestead Co-op",
+    "name": "Homestead Co-op",
+    "address": "",
+    "lat": 49.929393,
+    "lng": -98.00278,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-8849288264",
+    "brand": "Federated Co-operatives",
+    "name": "Co-op",
+    "address": "",
+    "lat": 49.229529,
+    "lng": -100.059139,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-8849288265",
+    "brand": "Federated Co-operatives",
+    "name": "Co-op Cardlock",
+    "address": "",
+    "lat": 49.20734,
+    "lng": -100.0615,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-9127691514",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "",
+    "lat": 51.155415,
+    "lng": -100.060779,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-9127699248",
+    "brand": "Petro-Pass",
+    "name": "Petro-Pass",
+    "address": "",
+    "lat": 51.155606,
+    "lng": -100.060842,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-9284334824",
+    "brand": "Petro-Canada",
+    "name": "Petro Pass",
+    "address": "",
+    "lat": 49.826365,
+    "lng": -99.9613,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-9316911392",
+    "brand": "Federated Co-operatives",
+    "name": "Co-Op",
+    "address": "",
+    "lat": 49.133807,
+    "lng": -97.391892,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-9553169916",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "31 Osborne Street",
+    "lat": 49.880373,
+    "lng": -97.147666,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-9750201134",
+    "brand": "The Barn",
+    "name": "The Barn",
+    "address": "1 Stewart Avenue",
+    "lat": 50.623661,
+    "lng": -99.472153,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-9955706117",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "",
+    "lat": 49.944334,
+    "lng": -97.156259,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-10584869151",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "",
+    "lat": 49.849488,
+    "lng": -97.099838,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-10982383478",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "200 First Avenue, Carberry",
+    "lat": 49.870974,
+    "lng": -99.356268,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-11139939316",
+    "brand": "Red River Co-op",
+    "name": "Red River Co-op",
+    "address": "",
+    "lat": 49.862407,
+    "lng": -97.058779,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-11251610681",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 51.606446,
+    "lng": -100.91383,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-11565767329",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 49.894796,
+    "lng": -97.002234,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-11584345596",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 49.82188,
+    "lng": -96.937753,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-11600886143",
+    "brand": "Market 6",
+    "name": "Market 6",
+    "address": "",
+    "lat": 50.123825,
+    "lng": -97.543312,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-11606617342",
+    "brand": "Warren Fuels",
+    "name": "Warren Fuels",
+    "address": "PTH 6, Warren, Manitoba",
+    "lat": 50.12973,
+    "lng": -97.563572,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-11778372179",
+    "brand": "Federated Co-operatives",
+    "name": "Co-op",
+    "address": "",
+    "lat": 49.844388,
+    "lng": -97.180136,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-11833522211",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "",
+    "lat": 49.785469,
+    "lng": -100.463548,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-11910072420",
+    "brand": "Red River Co-op",
+    "name": "Red River Co-op",
+    "address": "",
+    "lat": 49.894894,
+    "lng": -97.0413,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-12082233543",
+    "brand": "Red River Co-op",
+    "name": "Red River Co-op",
+    "address": "1008 Keewatin Street",
+    "lat": 49.943112,
+    "lng": -97.195808,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-12216216952",
+    "brand": "Red River Co-op",
+    "name": "Red River Co-op",
+    "address": "1216 Grant Avenue, Winnipeg, Manitoba",
+    "lat": 49.857354,
+    "lng": -97.169431,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-12222224091",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 49.87698,
+    "lng": -97.339322,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-12222224092",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "",
+    "lat": 49.877592,
+    "lng": -97.3391,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-12222293535",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 49.973537,
+    "lng": -98.211945,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-12222366878",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 49.941825,
+    "lng": -97.22908,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-12222366879",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 49.94148,
+    "lng": -97.229114,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-12222382269",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 49.570324,
+    "lng": -97.18891,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-12222382270",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 49.570318,
+    "lng": -97.189833,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-12277707049",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 49.92395,
+    "lng": -97.152653,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-12300403797",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 49.937776,
+    "lng": -97.224177,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-12300403798",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 49.937943,
+    "lng": -97.223344,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-12362082801",
+    "brand": "Federated Co-operatives",
+    "name": "Co-op",
+    "address": "",
+    "lat": 49.857064,
+    "lng": -97.105786,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-12726503379",
+    "brand": "Federated Co-operatives",
+    "name": "Red River Co-op Gas bar",
+    "address": "2251 Ness Avenue, Winnipeg, Manitoba",
+    "lat": 49.886026,
+    "lng": -97.254475,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-13048789902",
+    "brand": "Mobil",
+    "name": "Mobil",
+    "address": "736 Saint Anne's Road, Winnipeg, MB",
+    "lat": 49.822957,
+    "lng": -97.08339,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-13098721094",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "Provincial Trunk Highway 6, Grand Rapids",
+    "lat": 52.911116,
+    "lng": -99.165656,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-13389686602",
+    "brand": "Co-op",
+    "name": "Co-op",
+    "address": "",
+    "lat": 49.267206,
+    "lng": -100.989057,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-13518563201",
+    "brand": "Petro-Canada",
+    "name": "Petro Canada",
+    "address": "",
+    "lat": 49.531684,
+    "lng": -96.703808,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-13597320016",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "Richer, MB",
+    "lat": 49.662259,
+    "lng": -96.457324,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-13609581201",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "Park Road, Falcon Lake",
+    "lat": 49.687545,
+    "lng": -95.326495,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-13930075525",
+    "brand": "Federated Co-operatives",
+    "name": "Co-op",
+    "address": "250 Front Avenue, Manitou, MB",
+    "lat": 49.243595,
+    "lng": -98.538816,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-13973543767",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "2153 Pembina Highway",
+    "lat": 49.812804,
+    "lng": -97.153139,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-13974883898",
+    "brand": "Co-op",
+    "name": "Co-op Cardlock",
+    "address": "",
+    "lat": 51.139987,
+    "lng": -100.038712,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-13975216418",
+    "brand": "Petro-Canada",
+    "name": "Petro Canada",
+    "address": "",
+    "lat": 51.135831,
+    "lng": -100.063811,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-13979337900",
+    "brand": "Petro-Canada",
+    "name": "Mar-Dee",
+    "address": "",
+    "lat": 49.559271,
+    "lng": -101.093885,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-13998694376",
+    "brand": "Parkway Co-op Gas Bar",
+    "name": "Parkway Co-op Gas Bar",
+    "address": "68 Main St S",
+    "lat": 50.67073,
+    "lng": -100.811592,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-14086677517",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 49.582278,
+    "lng": -100.577721,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-14170133467",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 49.561806,
+    "lng": -100.94635,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-14334574222",
+    "brand": "Oodena Gas & Convenience",
+    "name": "Oodena Gas & Convenience",
+    "address": "",
+    "lat": 49.850521,
+    "lng": -97.20407,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-14363301939",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "",
+    "lat": 49.942389,
+    "lng": -97.156738,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-14388321181",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "",
+    "lat": 49.957043,
+    "lng": -97.071463,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-14509125592",
+    "brand": "COOP",
+    "name": "COOP",
+    "address": "",
+    "lat": 49.1371,
+    "lng": -97.155293,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-14519374086",
+    "brand": "ESSO",
+    "name": "ESSO",
+    "address": "",
+    "lat": 49.342943,
+    "lng": -97.367712,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-14521251458",
+    "brand": "Prairie",
+    "name": "Prairie",
+    "address": "",
+    "lat": 49.357547,
+    "lng": -97.36504,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-node-14521503345",
+    "brand": "Federated Co-operatives",
+    "name": "Co-Op",
+    "address": "122 Main Street, Morris",
+    "lat": 49.354093,
+    "lng": -97.364053,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-33613507",
+    "brand": "Domo",
+    "name": "Domo",
+    "address": "45 Goulet Street",
+    "lat": 49.881615,
+    "lng": -97.126728,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-54714668",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "2019 Pembina Highway",
+    "lat": 49.816882,
+    "lng": -97.152608,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-54717633",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "",
+    "lat": 49.822718,
+    "lng": -97.204009,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-54893621",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "3033 Pembina Highway",
+    "lat": 49.782045,
+    "lng": -97.157548,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-55536464",
+    "brand": "Red River Co-Op",
+    "name": "Red River Co-Op",
+    "address": "747 Pembina Highway",
+    "lat": 49.858168,
+    "lng": -97.152328,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-57882939",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "185 Scurfield Boulevard",
+    "lat": 49.815659,
+    "lng": -97.198186,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-59208721",
+    "brand": "7-Eleven",
+    "name": "7-Eleven",
+    "address": "3031 Ness Avenue",
+    "lat": 49.888372,
+    "lng": -97.279794,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-59338930",
+    "brand": "Mobil",
+    "name": "Mobil",
+    "address": "100 Bison Drive, Winnipeg",
+    "lat": 49.801126,
+    "lng": -97.162186,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-59880325",
+    "brand": "Domo",
+    "name": "Domo",
+    "address": "2265 Pembina Highway",
+    "lat": 49.809695,
+    "lng": -97.153906,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-71761133",
+    "brand": "Esso",
+    "name": "Esso/Mac's",
+    "address": "2544 Main Street",
+    "lat": 49.958464,
+    "lng": -97.093107,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-71761139",
+    "brand": "Federated Co-operatives",
+    "name": "Co-op",
+    "address": "2535 Main Street, Winnipeg, MB",
+    "lat": 49.957344,
+    "lng": -97.092343,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-71798479",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "2132 McPhillips Street",
+    "lat": 49.948156,
+    "lng": -97.153022,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-71932609",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "777 Keewatin Street",
+    "lat": 49.936955,
+    "lng": -97.1943,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-72867377",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "1475 Main Street South, Dauphin",
+    "lat": 51.134642,
+    "lng": -100.064223,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-72868876",
+    "brand": "Independent",
+    "name": "Independent",
+    "address": "500 River Aveneu East, Dauphin",
+    "lat": 51.155764,
+    "lng": -100.027595,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-72869206",
+    "brand": "Fas Gas",
+    "name": "Fas Gas",
+    "address": "222 Main Street South, Dauphin",
+    "lat": 51.147262,
+    "lng": -100.052093,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-73315537",
+    "brand": "Safeway",
+    "name": "Safeway",
+    "address": "260 Goulet Street, Winnipeg",
+    "lat": 49.882339,
+    "lng": -97.116216,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-75496616",
+    "brand": "Co-Op",
+    "name": "Co-Op",
+    "address": "44 Burrows Road, Pinawa",
+    "lat": 50.147838,
+    "lng": -95.876948,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-75608221",
+    "brand": "Nutimik Lodge",
+    "name": "Nutimik Lodge",
+    "address": "Highway 307, Nutimik Lake",
+    "lat": 50.141632,
+    "lng": -95.686972,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-76798693",
+    "brand": "Husky",
+    "name": "Husky",
+    "address": "142 Main Street, Minnedosa",
+    "lat": 50.25275,
+    "lng": -99.838354,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-77202019",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "30075C PTH 59, St-Pierre-Jolys",
+    "lat": 49.449728,
+    "lng": -96.9835,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-77299685",
+    "brand": "XTR Gas & Diesel",
+    "name": "XTR Gas & Diesel",
+    "address": "Hwy 10, Erickson",
+    "lat": 50.490287,
+    "lng": -99.908333,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-78258461",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "Main Street, Lundar",
+    "lat": 50.695179,
+    "lng": -98.040657,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-78259792",
+    "brand": "Fas Gas",
+    "name": "Fas Gas",
+    "address": "30 Provincial Trunk Highway 6, Lundar",
+    "lat": 50.695074,
+    "lng": -98.042591,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-78260232",
+    "brand": "Domo",
+    "name": "Domo",
+    "address": "15 Provincial Trunk Highway 6, Lundar",
+    "lat": 50.697208,
+    "lng": -98.040604,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-79793831",
+    "brand": "Tempo",
+    "name": "Tempo",
+    "address": "15 Mountain Avenue, Kelwood",
+    "lat": 50.623744,
+    "lng": -99.461342,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-79878434",
+    "brand": "Fas Gas",
+    "name": "Fas Gas",
+    "address": "Provincial Trunk Highway 5, Sainte Rose du Lac",
+    "lat": 51.050511,
+    "lng": -99.501828,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-79878532",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "704 Central Avenue, Ste Rose du Lac",
+    "lat": 51.061571,
+    "lng": -99.523482,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-80294183",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "32120 Highway 1 East, Portage la Prairie",
+    "lat": 49.973803,
+    "lng": -98.209447,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-80489718",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "Highway 1, Portage la Prairie",
+    "lat": 49.974584,
+    "lng": -98.465857,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-80490621",
+    "brand": "Long Plain First Nation",
+    "name": "Arrowhead Portage Gas Bar",
+    "address": "5000 Crescent Road West, Portage la Prairie",
+    "lat": 49.961786,
+    "lng": -98.322794,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-80490647",
+    "brand": "Circle K",
+    "name": "Circle K",
+    "address": "327 Saskatchewan Avenue East, Portage la Prairie",
+    "lat": 49.97235,
+    "lng": -98.284679,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-80491605",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "2199 Saskatchewan Avenue, Portage La Prairie",
+    "lat": 49.970755,
+    "lng": -98.319333,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-80492956",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "1819 Saskatchewan Avenue West, Portage la Prairie, Manitoba",
+    "lat": 49.971386,
+    "lng": -98.313637,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-80493343",
+    "brand": "Fas Gas",
+    "name": "Fas Gas",
+    "address": "1120 Saskatchewan Avenue East, Portage la Prairie, Manitoba",
+    "lat": 49.97277,
+    "lng": -98.274624,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-82348973",
+    "brand": "Federated Co-operatives",
+    "name": "Co-op",
+    "address": "1844 Portage Avenue",
+    "lat": 49.878306,
+    "lng": -97.215937,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-82695155",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "393 Provincial Trunk Highway 16, Russell",
+    "lat": 50.772511,
+    "lng": -101.280912,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-83001631",
+    "brand": "Heritage CO-OP",
+    "name": "Heritage CO-OP",
+    "address": "",
+    "lat": 50.403444,
+    "lng": -100.3953,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-83136316",
+    "brand": "Co-Op",
+    "name": "Thornview Co-Op Gas",
+    "address": "274 Thornhill Street, Morden",
+    "lat": 49.192024,
+    "lng": -98.099942,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-83137761",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "811 Thornhill Street, Morden",
+    "lat": 49.192926,
+    "lng": -98.115762,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-83138859",
+    "brand": "Esso",
+    "name": "Red's Cafe",
+    "address": "",
+    "lat": 49.237265,
+    "lng": -98.542646,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-83143551",
+    "brand": "Morden Esso",
+    "name": "Morden Esso",
+    "address": "25 Thornhill Street, Morden",
+    "lat": 49.192593,
+    "lng": -98.093553,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-90953537",
+    "brand": "Co-Op",
+    "name": "Co-Op",
+    "address": "407 North Railway Avenue, Deloraine",
+    "lat": 49.193845,
+    "lng": -100.489609,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-94356361",
+    "brand": "Fas Gas",
+    "name": "Fas Gas",
+    "address": "103 1st Street North, Winkler",
+    "lat": 49.178117,
+    "lng": -97.932819,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-94360610",
+    "brand": "Lowe Farm Co-op",
+    "name": "Lowe Farm Co-op",
+    "address": "MB-23, Lowe Farm",
+    "lat": 49.355231,
+    "lng": -97.589253,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-94364379",
+    "brand": "Canadian Tire",
+    "name": "Canadian Tire",
+    "address": "789 Norquay Drive, Winkler",
+    "lat": 49.190673,
+    "lng": -97.931826,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-94372860",
+    "brand": "Domo",
+    "name": "Domo",
+    "address": "",
+    "lat": 49.103966,
+    "lng": -97.550185,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-94387218",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada Petro-Pass",
+    "address": "",
+    "lat": 49.185609,
+    "lng": -97.934534,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-94388225",
+    "brand": "Roland General Store",
+    "name": "Roland General Store",
+    "address": "56 3rd Street, Roland",
+    "lat": 49.366902,
+    "lng": -97.939905,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-95311043",
+    "brand": "Mobil",
+    "name": "Mobil",
+    "address": "920 Victoria Avenue",
+    "lat": 49.841964,
+    "lng": -99.949569,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-95312328",
+    "brand": "Tempo",
+    "name": "Tempo",
+    "address": "2025 Lyndale Drive, Brandon",
+    "lat": 49.817589,
+    "lng": -99.961007,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-95324050",
+    "brand": "Waywayseecappo Gas Bar",
+    "name": "Waywayseecappo Gas Bar",
+    "address": "60132 MB-10, Brandon, MB",
+    "lat": 49.897204,
+    "lng": -99.936292,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-95329009",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "100 Highland Avenue, Brandon",
+    "lat": 49.886127,
+    "lng": -99.940097,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-95429922",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "",
+    "lat": 49.887646,
+    "lng": -99.96221,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-95429925",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "1815 Middleton Avenue, Brandon",
+    "lat": 49.887897,
+    "lng": -99.962301,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-95752719",
+    "brand": "Federated Co-operatives",
+    "name": "Co-Op",
+    "address": "PTH-1, Austin",
+    "lat": 49.946849,
+    "lng": -98.992349,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-96129422",
+    "brand": "Costco",
+    "name": "Costco Gasoline",
+    "address": "2365 McGillivray Boulevard, Winnipeg",
+    "lat": 49.82126,
+    "lng": -97.20888,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-96223045",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "2501 Portage Avenue, Winnipeg, Manitoba",
+    "lat": 49.875457,
+    "lng": -97.25718,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-96522256",
+    "brand": "Mobil",
+    "name": "Mobil",
+    "address": "1395 Sargent Avenue",
+    "lat": 49.898116,
+    "lng": -97.199573,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-96823288",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "1619 Kenaston Boulevard",
+    "lat": 49.82604,
+    "lng": -97.20293,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-96841668",
+    "brand": "Petro Canada",
+    "name": "Petro Canada",
+    "address": "720 Saint James Street",
+    "lat": 49.885348,
+    "lng": -97.201925,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-97930096",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "1059 Pembina Highway",
+    "lat": 49.849292,
+    "lng": -97.153448,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-98075263",
+    "brand": "Tempo",
+    "name": "Tempo",
+    "address": "PTH-17, Inwood",
+    "lat": 50.506571,
+    "lng": -97.501871,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-98201963",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "PTH 8, Gimli",
+    "lat": 50.640904,
+    "lng": -97.01633,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-98523354",
+    "brand": "Federated Co-operatives",
+    "name": "Co-Op",
+    "address": "491 4th Street East, Stonewall",
+    "lat": 50.130719,
+    "lng": -97.322705,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-98684284",
+    "brand": "MnB's Gas Bar",
+    "name": "MnB's Gas Bar",
+    "address": "",
+    "lat": 54.582167,
+    "lng": -101.373414,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-102025322",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "845 Portage Avenue",
+    "lat": 49.886392,
+    "lng": -97.167585,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-102598132",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "2012 Pembina Highway",
+    "lat": 49.817524,
+    "lng": -97.151019,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-102638929",
+    "brand": "Mobil",
+    "name": "Mobil",
+    "address": "3197 Portage Avenue",
+    "lat": 49.881466,
+    "lng": -97.28863,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-106215365",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "210 Principale Street, La Broquerie",
+    "lat": 49.517956,
+    "lng": -96.512107,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-106217322",
+    "brand": "La Broquerie Co-op",
+    "name": "La Broquerie Co-op",
+    "address": "155 Principale Street, La Broquerie",
+    "lat": 49.521595,
+    "lng": -96.509938,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-106689701",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "1284 Portage Avenue",
+    "lat": 49.882542,
+    "lng": -97.187003,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-107253069",
+    "brand": "Red River Co-Op",
+    "name": "Red River Co-Op",
+    "address": "345 Osborne Street",
+    "lat": 49.8717,
+    "lng": -97.140671,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-129870068",
+    "brand": "Co-op",
+    "name": "Co-Op",
+    "address": "Junction 34, Gladstone",
+    "lat": 50.212242,
+    "lng": -98.949318,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-131738554",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "2146 St Marys Road",
+    "lat": 49.806631,
+    "lng": -97.115001,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-142059705",
+    "brand": "Gas",
+    "name": "J&J Store",
+    "address": "14102 Provincial Road 231, Fraserwood",
+    "lat": 50.639949,
+    "lng": -97.215253,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-149505356",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "21 Lakewood Boulevard",
+    "lat": 49.855037,
+    "lng": -97.078171,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-156529698",
+    "brand": "Federated Co-operatives",
+    "name": "Red River Co-op",
+    "address": "3357 Pembina Highway",
+    "lat": 49.771031,
+    "lng": -97.15773,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-159711031",
+    "brand": "Federated Co-operatives",
+    "name": "Co-Op",
+    "address": "510 Main Street, Ile Des Chenes",
+    "lat": 49.711778,
+    "lng": -96.98966,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-195241096",
+    "brand": "Wavers",
+    "name": "Wavers",
+    "address": "2 Bear Road, Brokenhead",
+    "lat": 50.362216,
+    "lng": -96.625043,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-200022743",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "",
+    "lat": 49.895478,
+    "lng": -97.02662,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-213197466",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 49.893645,
+    "lng": -97.002092,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-223272729",
+    "brand": "Federated Co-operatives",
+    "name": "Valleyview CO-OP Virden",
+    "address": "417 7 Avenue, Virden",
+    "lat": 49.85206,
+    "lng": -100.933497,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-224499696",
+    "brand": "Federated Co-operatives",
+    "name": "Co-Op",
+    "address": "316 Main Street, Arborg",
+    "lat": 50.909021,
+    "lng": -97.218007,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-229954682",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "921 18th Street North, Brandon",
+    "lat": 49.865851,
+    "lng": -99.960982,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-229955294",
+    "brand": "Federated Co-operatives",
+    "name": "Co-Op",
+    "address": "1035 Richmond Avenue, Brandon",
+    "lat": 49.827888,
+    "lng": -99.953263,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-232564295",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "3316 Portage Avenue",
+    "lat": 49.881521,
+    "lng": -97.295504,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-237059868",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "",
+    "lat": 49.862968,
+    "lng": -97.31456,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-237927573",
+    "brand": "Federated Co-operatives",
+    "name": "Ste. Anne Co-op Gas Bar",
+    "address": "111 PTH-12 North, Steinbach",
+    "lat": 49.541196,
+    "lng": -96.687386,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-237991660",
+    "brand": "Super Splash Auto Cleaning",
+    "name": "Super Splash Auto Cleaning",
+    "address": "53 PTH 12 North, Steinbach",
+    "lat": 49.536796,
+    "lng": -96.686957,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-244744784",
+    "brand": "Canadian Tire",
+    "name": "Canadian Tire",
+    "address": "147 Vermillion Road",
+    "lat": 49.855335,
+    "lng": -97.069605,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-246089961",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "1300 McPhillips Street, Winnipeg",
+    "lat": 49.938876,
+    "lng": -97.16085,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-253735898",
+    "brand": "Coop",
+    "name": "Red River Coop",
+    "address": "",
+    "lat": 49.880738,
+    "lng": -97.097557,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-262079822",
+    "brand": "Husky",
+    "name": "Husky",
+    "address": "84 Centre Street, Gimli",
+    "lat": 50.632184,
+    "lng": -96.99452,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-262079835",
+    "brand": "Federated Co-operatives",
+    "name": "Co-Op",
+    "address": "83 Centre Street, Gimli",
+    "lat": 50.631751,
+    "lng": -96.994501,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-262079847",
+    "brand": "Federated Co-operatives",
+    "name": "Co-Op",
+    "address": "83 Centre Street, Gimli",
+    "lat": 50.631648,
+    "lng": -96.994301,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-266905380",
+    "brand": "Domo",
+    "name": "Domo",
+    "address": "3685 Portage Avenue",
+    "lat": 49.882176,
+    "lng": -97.314782,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-271835680",
+    "brand": "Fas Gas",
+    "name": "Fas Gas",
+    "address": "Provincial Trunk Highway 8, Riverton",
+    "lat": 51.008955,
+    "lng": -97.013622,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-271952660",
+    "brand": "Riverton Agri'Auto Repair Inc",
+    "name": "Riverton Agri'Auto Repair Inc",
+    "address": "26 Reggie Leach Drive, Riverton",
+    "lat": 50.997492,
+    "lng": -96.997656,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-272195820",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "259 Saint Anne's Road",
+    "lat": 49.854459,
+    "lng": -97.102623,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-275493015",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "1225 Pembina Highway",
+    "lat": 49.844158,
+    "lng": -97.153957,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-289424217",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "",
+    "lat": 49.827098,
+    "lng": -97.11411,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-292389253",
+    "brand": "Federated Co-operatives",
+    "name": "Co-Op",
+    "address": "944 PTH-52 E, Steinbach",
+    "lat": 49.51686,
+    "lng": -96.649201,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-295445745",
+    "brand": "Husky",
+    "name": "Husky",
+    "address": "1656 Main Street, Winnipeg, MB",
+    "lat": 49.933644,
+    "lng": -97.120879,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-296970037",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 49.914259,
+    "lng": -97.171039,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-300163614",
+    "brand": "Costco",
+    "name": "Costco Gasline",
+    "address": "1499 Regent Avenue West, Winnipeg",
+    "lat": 49.896298,
+    "lng": -97.053562,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-302763020",
+    "brand": "Tempo",
+    "name": "Garson Grocery",
+    "address": "176 Garson Drive, Garson",
+    "lat": 50.076688,
+    "lng": -96.706691,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-302765286",
+    "brand": "Private",
+    "name": "Tyndall Power Products",
+    "address": "5 Oak Avenue, Tyndall",
+    "lat": 50.077502,
+    "lng": -96.66032,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-304320715",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "610 Lagimodière Boulevard, Winnipeg",
+    "lat": 49.856625,
+    "lng": -97.050259,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-311688876",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "380 Provencher Boulevard",
+    "lat": 49.894098,
+    "lng": -97.112001,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-326099032",
+    "brand": "Four Corners Service",
+    "name": "Four Corners Service",
+    "address": "PTH-23, Swan Lake",
+    "lat": 49.399911,
+    "lng": -98.838777,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-326106042",
+    "brand": "Federated Co-operatives",
+    "name": "Co-Op",
+    "address": "60 Main Street, Saint Leon",
+    "lat": 49.362,
+    "lng": -98.591259,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-338078262",
+    "brand": "Ste. G's General Store",
+    "name": "Ste. G's General Store",
+    "address": "50182 Municipal Road 41 East, Sainte Genevieve",
+    "lat": 49.750996,
+    "lng": -96.525992,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-338339240",
+    "brand": "Federated Co-operatives",
+    "name": "Co-Op",
+    "address": "108 Provincial Trunk Highway 5, Roblin",
+    "lat": 51.227871,
+    "lng": -101.349998,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-345146624",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 50.40015,
+    "lng": -96.49191,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-351534724",
+    "brand": "Federated Co-operatives",
+    "name": "Co-Op",
+    "address": "",
+    "lat": 49.93689,
+    "lng": -97.094272,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-352043685",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "",
+    "lat": 49.85459,
+    "lng": -97.06568,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-357277853",
+    "brand": "Esso",
+    "name": "Steinbach Esso",
+    "address": "60 PTH 52 West, Steinbach",
+    "lat": 49.531818,
+    "lng": -96.695538,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-365446713",
+    "brand": "Federated Co-operatives",
+    "name": "Co-op",
+    "address": "61 Main Street North, Carman",
+    "lat": 49.511033,
+    "lng": -98.000917,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-365446717",
+    "brand": "Roseisle Community Grocery",
+    "name": "Roseisle Co-Op",
+    "address": "56 Main Avenue, Roseisle",
+    "lat": 49.499338,
+    "lng": -98.345285,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-368358605",
+    "brand": "Petro Canada",
+    "name": "Petro Canada",
+    "address": "1701 Ellice Avenue",
+    "lat": 49.894763,
+    "lng": -97.20274,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-369714999",
+    "brand": "Federated Co-operatives",
+    "name": "Co-op",
+    "address": "",
+    "lat": 49.799162,
+    "lng": -97.197908,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-379693630",
+    "brand": "Esso",
+    "name": "Headingley Husky Travel Centre",
+    "address": "5141 Portage Avenue, Headingley",
+    "lat": 49.876157,
+    "lng": -97.39104,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-391508753",
+    "brand": "Boundary Co-Op",
+    "name": "Boundary Co-op Killarney Gas Bar",
+    "address": "330 Broadway Avenue, Killarney",
+    "lat": 49.180774,
+    "lng": -99.665106,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-423704707",
+    "brand": "Petro Canada",
+    "name": "Petro Canada",
+    "address": "",
+    "lat": 50.088491,
+    "lng": -96.955871,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-430659123",
+    "brand": "Esso Card-Lock",
+    "name": "Esso Card-Lock",
+    "address": "",
+    "lat": 51.063826,
+    "lng": -99.523452,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-434816386",
+    "brand": "Fas Gas",
+    "name": "This N' That C-Store",
+    "address": "911 Highway 18, Carnduff",
+    "lat": 49.177679,
+    "lng": -101.799801,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-434817796",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "103 3rd Street West, Carnduff",
+    "lat": 49.175774,
+    "lng": -101.799087,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-435862334",
+    "brand": "Domo",
+    "name": "Domo",
+    "address": "38167 Hillside Beach Road, Hillside Beach",
+    "lat": 50.665316,
+    "lng": -96.554095,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-435862338",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "104008 Provincial Trunk Highway 59, Traverse Bay",
+    "lat": 50.636801,
+    "lng": -96.52925,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-436739140",
+    "brand": "Esso",
+    "name": "Prawda Esso",
+    "address": "Hwy 1, Prawda",
+    "lat": 49.649352,
+    "lng": -95.793819,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-436739142",
+    "brand": "Shell",
+    "name": "Prawda Shell",
+    "address": "",
+    "lat": 49.649426,
+    "lng": -95.792677,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-437897343",
+    "brand": "Red Sun Gas",
+    "name": "Red Sun Gas",
+    "address": "",
+    "lat": 49.992277,
+    "lng": -97.320315,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-437897344",
+    "brand": "Red Sun",
+    "name": "Red Sun",
+    "address": "PR-236, Rosser",
+    "lat": 49.992274,
+    "lng": -97.319958,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-440883316",
+    "brand": "ESSO",
+    "name": "Sandhu ESSO",
+    "address": "1 Railway Avenue, Brunkild",
+    "lat": 49.594049,
+    "lng": -97.573496,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-444065574",
+    "brand": "Esso",
+    "name": "Tempo",
+    "address": "588 Portage Avenue, St Francois Xavier",
+    "lat": 49.886709,
+    "lng": -97.5089,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-453786855",
+    "brand": "We Ste General Store",
+    "name": "We Ste General Store",
+    "address": "",
+    "lat": 54.1803,
+    "lng": -101.361237,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-463114279",
+    "brand": "Petro-Canada",
+    "name": "MTT",
+    "address": "NW 13 16 4 PTH-6, St Laurent",
+    "lat": 50.368696,
+    "lng": -97.89011,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-463114463",
+    "brand": "Co-op",
+    "name": "Red River Co-op",
+    "address": "118 MB-7 S, Teulon",
+    "lat": 50.384661,
+    "lng": -97.251724,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-463929187",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 50.548497,
+    "lng": -98.650801,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-467899759",
+    "brand": "Federated Co-operatives",
+    "name": "Co-op",
+    "address": "2243 Saskatchewan Avenue West, Portage la Prairie",
+    "lat": 49.970775,
+    "lng": -98.321265,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-476440687",
+    "brand": "Domo",
+    "name": "Winnipeg Beach auto repairs",
+    "address": "383 Highway 9, Winnipeg Beach",
+    "lat": 50.501619,
+    "lng": -96.97503,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-496378233",
+    "brand": "Esso",
+    "name": "Trapper's Esso",
+    "address": "",
+    "lat": 50.366288,
+    "lng": -95.787801,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-504609789",
+    "brand": "Keystone Resort",
+    "name": "Keystone Resort",
+    "address": "Old Highway 44, Whiteshell",
+    "lat": 49.746485,
+    "lng": -95.215969,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-504611319",
+    "brand": "Domo",
+    "name": "Domo",
+    "address": "83088 PTH 44, Rennie",
+    "lat": 49.85268,
+    "lng": -95.555171,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-504869791",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 50.13954,
+    "lng": -96.880155,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-509491836",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "",
+    "lat": 49.832611,
+    "lng": -97.114908,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-523526397",
+    "brand": "Peguis First Nation",
+    "name": "One Stop Gas And Convenience",
+    "address": "1 Tache Street, Fisher Branch",
+    "lat": 51.082119,
+    "lng": -97.603923,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-533075354",
+    "brand": "Tempo",
+    "name": "Tempo, Upper Cup, Manos Pizza",
+    "address": "120",
+    "lat": 50.655901,
+    "lng": -99.971919,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-533606112",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "3086 Pembina Highway",
+    "lat": 49.781692,
+    "lng": -97.156387,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-533791306",
+    "brand": "Penner Oil Cardlock",
+    "name": "Penner Oil Cardlock",
+    "address": "101 Fleming Drive, Wabowden",
+    "lat": 54.928003,
+    "lng": -98.660935,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-534017100",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "1 Wekusko Drive, Snow Lake",
+    "lat": 54.880767,
+    "lng": -100.020638,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-534018156",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "166 Crystal Street, Snow Lake",
+    "lat": 54.874605,
+    "lng": -100.012623,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-534021650",
+    "brand": "Fas Gas",
+    "name": "Fas Gas",
+    "address": "502 Fischer Avenue, The Pas",
+    "lat": 53.820317,
+    "lng": -101.249667,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-534021651",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "702 Gordon Avenue, The Pas",
+    "lat": 53.818876,
+    "lng": -101.249776,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-534022464",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "OCN Otinika Mall, The Pas",
+    "lat": 53.834916,
+    "lng": -101.263242,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-534022467",
+    "brand": "Extra Foods",
+    "name": "Extra Foods",
+    "address": "12 Cook Avenue, The Pas",
+    "lat": 53.82882,
+    "lng": -101.251632,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-534023365",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "49 Grand Rapids Drive, Grand Rapids",
+    "lat": 53.183746,
+    "lng": -99.270303,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-534024206",
+    "brand": "Tempo",
+    "name": "Tempo",
+    "address": "305 Main Street East, Mafeking",
+    "lat": 52.684086,
+    "lng": -101.110296,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-534042760",
+    "brand": "Tempo",
+    "name": "The Shop Minitonas",
+    "address": "304 Learners St, Minitonas, Manitoba",
+    "lat": 52.085543,
+    "lng": -101.03668,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-534048776",
+    "brand": "Fas Gas",
+    "name": "Fas Gas",
+    "address": "1421 Main Street East, Swan River",
+    "lat": 52.106787,
+    "lng": -101.253759,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-534048783",
+    "brand": "Mobil",
+    "name": "Mobil",
+    "address": "1250 Main Street, Swan River",
+    "lat": 52.107173,
+    "lng": -101.259347,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-534048784",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "113 4th Avenue North, Swan River",
+    "lat": 52.105874,
+    "lng": -101.270426,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-534048787",
+    "brand": "Federated Co-operatives",
+    "name": "Swan Valley Co-op Gas Bar",
+    "address": "216 Kelsey Trail, Swan River, Manitoba",
+    "lat": 52.111565,
+    "lng": -101.250117,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-534049657",
+    "brand": "Buffalo Junction",
+    "name": "Buffalo Junction",
+    "address": "PTH-83, Benito",
+    "lat": 51.883713,
+    "lng": -101.554713,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-534058794",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "Highway 6, St. Martins",
+    "lat": 51.713048,
+    "lng": -98.736663,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-534059790",
+    "brand": "Pinaymootang Gas Bar",
+    "name": "Pinaymootang Gas Bar",
+    "address": "Provincial Trunk Highway 6, Fairford",
+    "lat": 51.572822,
+    "lng": -98.681303,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-534080679",
+    "brand": "Federated Co-operatives",
+    "name": "Co-op",
+    "address": "Main Street, Moosehorn",
+    "lat": 51.29177,
+    "lng": -98.422917,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-534086761",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "Provincial Trunk Highway 6, Ashern",
+    "lat": 51.180576,
+    "lng": -98.349126,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-534086765",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "13 Provincial Trunk Highway 6 North, Ashern",
+    "lat": 51.1832,
+    "lng": -98.351083,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-534102290",
+    "brand": "Grindstone General Store",
+    "name": "Grindstone General Store",
+    "address": "Grindstone Drive, Grindstone Park",
+    "lat": 51.24339,
+    "lng": -96.743614,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-534123020",
+    "brand": "Tempo",
+    "name": "Tempo",
+    "address": "Provincial Trunk Highway 6, Eriksdale",
+    "lat": 50.86456,
+    "lng": -98.110094,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-534123021",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "Provincial Trunk Highway 6, Eriksdale",
+    "lat": 50.860788,
+    "lng": -98.112452,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-534124841",
+    "brand": "Tempo",
+    "name": "Tempo",
+    "address": "1 High Plains Road, Poplarfield",
+    "lat": 50.890275,
+    "lng": -97.603494,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-534129284",
+    "brand": "Silver Ridge Service",
+    "name": "Silver Ridge Service",
+    "address": "Provincial Trunk Highway 50, Silver Ridge",
+    "lat": 50.801679,
+    "lng": -98.869297,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-534133523",
+    "brand": "Sandy Bay Gas Bar",
+    "name": "Sandy Bay Gas Bar",
+    "address": "407 Provincial Trunk Highway 50 South, Rural Municipality of Alonsa",
+    "lat": 50.549564,
+    "lng": -98.713918,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-534133948",
+    "brand": "Tempo",
+    "name": "Tempo",
+    "address": "10 Provincial Trunk Highway 5, Gilbert Plains",
+    "lat": 51.147112,
+    "lng": -100.489384,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-534133950",
+    "brand": "Co-op",
+    "name": "Co-op",
+    "address": "10 Burrows Avenue, Gilbert Plains",
+    "lat": 51.14956,
+    "lng": -100.490622,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-534152122",
+    "brand": "XTR",
+    "name": "XTR",
+    "address": "39001 Belair Road, Belair",
+    "lat": 50.606324,
+    "lng": -96.552928,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-534152123",
+    "brand": "XTR",
+    "name": "XTR",
+    "address": "36042 Provincial Trunk Highway 12, Grand Marais",
+    "lat": 50.543796,
+    "lng": -96.622801,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-534252296",
+    "brand": "Mobil",
+    "name": "Mobil",
+    "address": "151 1st Avenue North East, Dauphin",
+    "lat": 51.148417,
+    "lng": -100.047827,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-534252299",
+    "brand": "Federated Co-operatives",
+    "name": "Co-op Gas Bar",
+    "address": "1301 Main Street South, Dauphin",
+    "lat": 51.137145,
+    "lng": -100.064442,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-534252302",
+    "brand": "Federated Co-operatives",
+    "name": "Co-op",
+    "address": "102 Mountain Road, Dauphin",
+    "lat": 51.144925,
+    "lng": -100.038905,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-534254894",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "109 Provincial Trunk Highway 5, Roblin",
+    "lat": 51.228451,
+    "lng": -101.348434,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-534258888",
+    "brand": "Federated Co-operatives",
+    "name": "Co-op",
+    "address": "643 Meadowlark Boulevard, Ile des Chenes",
+    "lat": 49.712504,
+    "lng": -96.996044,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-534263612",
+    "brand": "Co-Op",
+    "name": "Co-Op",
+    "address": "206 Main Street, Russell",
+    "lat": 50.776682,
+    "lng": -101.288585,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-534265110",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "505 Kaiser William Avenue, Langenburg",
+    "lat": 50.840542,
+    "lng": -101.696355,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-535333786",
+    "brand": "XTR",
+    "name": "XTR",
+    "address": "71 Broadway Street, Redvers",
+    "lat": 49.576737,
+    "lng": -101.699614,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-535333787",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "1 SK-13, Redvers",
+    "lat": 49.576597,
+    "lng": -101.691603,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-535333791",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "SK-13, Redvers",
+    "lat": 49.577761,
+    "lng": -101.698579,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-535333795",
+    "brand": "Co-op",
+    "name": "Co-op",
+    "address": "3 Broadway Street, Redvers",
+    "lat": 49.568421,
+    "lng": -101.699565,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-535333796",
+    "brand": "Co-op",
+    "name": "Co-op",
+    "address": "SK-13, Redvers",
+    "lat": 49.57629,
+    "lng": -101.684893,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-535335878",
+    "brand": "Domo",
+    "name": "Domo",
+    "address": "718 Railway Avenue, Rocanville",
+    "lat": 50.381576,
+    "lng": -101.699442,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-536160804",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "63078 Highway 307, Seven Sisters Falls",
+    "lat": 50.105062,
+    "lng": -96.01539,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-536162121",
+    "brand": "Gulf",
+    "name": "Drifter's",
+    "address": "Highway 11, Lac du Bonnet",
+    "lat": 50.279343,
+    "lng": -96.034693,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-536162123",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "500 Highway 502, Lac du Bonnet",
+    "lat": 50.273405,
+    "lng": -96.037273,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-536162131",
+    "brand": "Federated Co-operatives",
+    "name": "CO-OP",
+    "address": "173 Minnewawa Street, Lac du Bonnet",
+    "lat": 50.251409,
+    "lng": -96.067104,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-536189304",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "15 Pine Street, Pine Falls",
+    "lat": 50.567158,
+    "lng": -96.220475,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-536189311",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "Provincial Trunk Highway 11, Powerview",
+    "lat": 50.561506,
+    "lng": -96.186615,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-537003300",
+    "brand": "Co-op",
+    "name": "Co-op",
+    "address": "",
+    "lat": 53.93755,
+    "lng": -97.878587,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-537003633",
+    "brand": "Grandpa George's",
+    "name": "Grandpa George's",
+    "address": "Hollow Water",
+    "lat": 51.192233,
+    "lng": -96.303166,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-538281867",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "Melita",
+    "lat": 49.267226,
+    "lng": -100.986846,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-538286935",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "21 1 Avenue East, Souris",
+    "lat": 49.62128,
+    "lng": -100.257554,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-538288775",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "1770 Anderson Road, Virden",
+    "lat": 49.843084,
+    "lng": -100.962378,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-538289530",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "40 Elkhorn Service Road, Elkhorn",
+    "lat": 49.973852,
+    "lng": -101.228458,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-538289533",
+    "brand": "Twin Valley Co-op",
+    "name": "Twin Valley Co-op Agro Centre",
+    "address": "103 Richhill Avenue, Elkhorn",
+    "lat": 49.974993,
+    "lng": -101.238874,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-538291079",
+    "brand": "Co-Op",
+    "name": "Birtle Twin Valley Co-op Gas Station",
+    "address": "831 Main Street, Birtle",
+    "lat": 50.422415,
+    "lng": -101.04555,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-538291764",
+    "brand": "Co-op",
+    "name": "Co-op",
+    "address": "105 Rowan Avenue, Miniota",
+    "lat": 50.142984,
+    "lng": -101.035442,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-538301460",
+    "brand": "Shell",
+    "name": "TJ's Convenience Store",
+    "address": "31 1 Street, Hamiota",
+    "lat": 50.180312,
+    "lng": -100.600244,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-538302675",
+    "brand": "Waywayseecappo Gas Bar",
+    "name": "Waywayseecappo Gas Bar",
+    "address": "MB 45, Rossburn",
+    "lat": 50.71839,
+    "lng": -100.88072,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-538348914",
+    "brand": "Tempo",
+    "name": "Tempo",
+    "address": "669 1 Avenue, Rivers",
+    "lat": 50.030574,
+    "lng": -100.242842,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-538351332",
+    "brand": "Domo",
+    "name": "Domo",
+    "address": "Fifth Street North, Gimli",
+    "lat": 50.639875,
+    "lng": -96.994663,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-538351676",
+    "brand": "Highway 8",
+    "name": "Highway 8",
+    "address": "9786 Highway 8, Matlock",
+    "lat": 50.441908,
+    "lng": -97.045254,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-538353931",
+    "brand": "Domo",
+    "name": "Woodridge Vintage Corner Store",
+    "address": "19013 PR-210, Woodridge",
+    "lat": 49.282247,
+    "lng": -96.148187,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-538364861",
+    "brand": "Co-Op",
+    "name": "Smooks Gas Bar",
+    "address": "101 1 Street West, Vita",
+    "lat": 49.133965,
+    "lng": -96.564227,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-538365173",
+    "brand": "Domo",
+    "name": "Domo",
+    "address": "PTH 59, Stuartburn",
+    "lat": 49.136065,
+    "lng": -96.809319,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-538366208",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "PTH-6, St Laurent, MB",
+    "lat": 50.414653,
+    "lng": -97.942271,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-538371922",
+    "brand": "BON Community Store",
+    "name": "BON Community Store",
+    "address": "2 Bison Drive East, Brokenhead",
+    "lat": 50.366472,
+    "lng": -96.612521,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-538525820",
+    "brand": "Federated Co-operatives",
+    "name": "Co-Op",
+    "address": "2nd Avenue SE, Minnedosa",
+    "lat": 50.246865,
+    "lng": -99.837496,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-538529079",
+    "brand": "Fas Gas",
+    "name": "Fas Gas Plus",
+    "address": "99 Main Street, Neepawa",
+    "lat": 50.226571,
+    "lng": -99.473776,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-538529081",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "44 Main Street, Neepawa",
+    "lat": 50.225842,
+    "lng": -99.477345,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-538529087",
+    "brand": "Federated Co-operatives",
+    "name": "Co-op",
+    "address": "Main Street, Neepawa, MB",
+    "lat": 50.225922,
+    "lng": -99.475104,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-538532290",
+    "brand": "Esso",
+    "name": "Super 7 Esso",
+    "address": "189 MB-7 S, Teulon",
+    "lat": 50.382358,
+    "lng": -97.253337,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-538532294",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "145 MB-7, Teulon, MB",
+    "lat": 50.384059,
+    "lng": -97.25316,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-538544700",
+    "brand": "Domo",
+    "name": "Domo",
+    "address": "8961 Pth 9, Petersfield",
+    "lat": 50.305394,
+    "lng": -96.974647,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-538545017",
+    "brand": "Tempo",
+    "name": "Tempo",
+    "address": "8469 PTH 9, Clandeboye",
+    "lat": 50.242283,
+    "lng": -96.974572,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-538548150",
+    "brand": "Tempo",
+    "name": "Tempo",
+    "address": "Highway 6, Woodlands",
+    "lat": 50.209376,
+    "lng": -97.66732,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-538548386",
+    "brand": "Federated Co-operatives",
+    "name": "CO-OP",
+    "address": "PR-221, Marquette",
+    "lat": 50.06485,
+    "lng": -97.736389,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-538580064",
+    "brand": "Warren Fuels",
+    "name": "Warren Fuels",
+    "address": "212 MacDonald Avenue, Warren, Manitoba",
+    "lat": 50.1302,
+    "lng": -97.54579,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-538580988",
+    "brand": "Race Trac",
+    "name": "Race Trac",
+    "address": "9158 Quarry Road, Stony Mountain",
+    "lat": 50.093963,
+    "lng": -97.230828,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-538582177",
+    "brand": "Domo",
+    "name": "Domo",
+    "address": "703 Old Henderson Highway, East Selkirk",
+    "lat": 50.136842,
+    "lng": -96.835706,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-538584053",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "5098 PTH-44, Seddons Corner",
+    "lat": 50.061737,
+    "lng": -96.29123,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-538584966",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "733 Park Avenue, Beausejour",
+    "lat": 50.062164,
+    "lng": -96.510703,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-538584969",
+    "brand": "Federated Co-operatives",
+    "name": "Co-Op",
+    "address": "822 Park Avenue, Beausejour",
+    "lat": 50.061337,
+    "lng": -96.508411,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-538599364",
+    "brand": "Federated Co-operatives",
+    "name": "Co-Op",
+    "address": "20 Centre Avenue West, Altona",
+    "lat": 49.10309,
+    "lng": -97.559602,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-538600631",
+    "brand": "The Iron Rail",
+    "name": "The Iron Rail",
+    "address": "335 Menarey Avenue, Cartwright",
+    "lat": 49.089656,
+    "lng": -99.338993,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-538760888",
+    "brand": "Race Trac",
+    "name": "Race Trac",
+    "address": "67 MB-2, St Claude",
+    "lat": 49.664911,
+    "lng": -98.342955,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-538760889",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "10 MB-2, St Claude",
+    "lat": 49.665621,
+    "lng": -98.346092,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-538770774",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "N West Mounted Police Rte, Pilot Mound",
+    "lat": 49.207439,
+    "lng": -98.886908,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-538783054",
+    "brand": "XTR",
+    "name": "XTR",
+    "address": "242 Queen Street, Ninette",
+    "lat": 49.401483,
+    "lng": -99.630238,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-538783060",
+    "brand": "Tempo",
+    "name": "Tempo",
+    "address": "136 Lake Street, Ninette",
+    "lat": 49.399225,
+    "lng": -99.631671,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-538783336",
+    "brand": "Federated Co-operatives",
+    "name": "Co-Op",
+    "address": "210 Provincial Road 340, Wawanesa",
+    "lat": 49.594743,
+    "lng": -99.678826,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-538794417",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "226 Highway 2, Treherne",
+    "lat": 49.635454,
+    "lng": -98.696137,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-538794418",
+    "brand": "Federated Co-operatives",
+    "name": "Co-Op",
+    "address": "104 Alexander Street, Treherne",
+    "lat": 49.631915,
+    "lng": -98.696281,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-538796809",
+    "brand": "Holland Centennial Cardlock",
+    "name": "Holland Centennial Cardlock",
+    "address": "Red Coat Trail, Holland, MB",
+    "lat": 49.602667,
+    "lng": -98.871978,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-538801691",
+    "brand": "XTR",
+    "name": "XTR",
+    "address": "270 Carlton Avenue, Somerset",
+    "lat": 49.411752,
+    "lng": -98.658416,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-538805724",
+    "brand": "Mini Stop",
+    "name": "Mini Stop",
+    "address": "",
+    "lat": 49.532937,
+    "lng": -98.556813,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-538805725",
+    "brand": "Federated Co-operatives",
+    "name": "Co-Op",
+    "address": "Pth 244, Notre Dame de Lourdes",
+    "lat": 49.526646,
+    "lng": -98.544099,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-538812707",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "525 First Avenue, Carberry",
+    "lat": 49.870894,
+    "lng": -99.360914,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-538813648",
+    "brand": "Federated Co-operatives",
+    "name": "Co-op",
+    "address": "PR-350, MacGregor",
+    "lat": 49.97349,
+    "lng": -98.76729,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-538813784",
+    "brand": "Arrowhead Crossing Gasbar",
+    "name": "Arrowhead Crossing Gasbar",
+    "address": "137 PR-305, Edwin",
+    "lat": 49.865125,
+    "lng": -98.45121,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-538814422",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "9 PR-248 North, Elie, Manitoba",
+    "lat": 49.907941,
+    "lng": -97.758802,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-538816736",
+    "brand": "Fas Gas",
+    "name": "Fas Gas",
+    "address": "162 Main Street South, Carman",
+    "lat": 49.5029,
+    "lng": -98.002099,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-538829037",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "Shilo Road, Shilo",
+    "lat": 49.820957,
+    "lng": -99.654624,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-538832660",
+    "brand": "Superstore",
+    "name": "Superstore",
+    "address": "175 Cargill Road, Winkler",
+    "lat": 49.185438,
+    "lng": -97.930958,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-538832662",
+    "brand": "Co-Op",
+    "name": "Co-Op",
+    "address": "PTH 14, Winkler",
+    "lat": 49.193976,
+    "lng": -97.991171,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-538834464",
+    "brand": "Federated Co-operatives",
+    "name": "Co-Op",
+    "address": "48 Highway Avenue, Plum Coulee",
+    "lat": 49.186054,
+    "lng": -97.754583,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-538985337",
+    "brand": "Canadian Tire",
+    "name": "Canadian Tire",
+    "address": "1655 18th Street, Brandon",
+    "lat": 49.825303,
+    "lng": -99.96147,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-539101898",
+    "brand": "Federated Co-operatives",
+    "name": "Co-Op",
+    "address": "",
+    "lat": 49.317368,
+    "lng": -96.948697,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-539101908",
+    "brand": "Federated Co-operatives",
+    "name": "Co-Op",
+    "address": "132 St Malo Rue, St Malo",
+    "lat": 49.31467,
+    "lng": -96.95457,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-539102504",
+    "brand": "Tempo",
+    "name": "Marchand Grocery",
+    "address": "47091 PR 210, Marchand",
+    "lat": 49.444305,
+    "lng": -96.385135,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-539102890",
+    "brand": "Sarto General Store",
+    "name": "Sarto General Store",
+    "address": "31115 PR 205, Sarto",
+    "lat": 49.399784,
+    "lng": -96.742323,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-539104910",
+    "brand": "Petro Canada",
+    "name": "Petro Canada",
+    "address": "212 Main Street, Morris",
+    "lat": 49.352488,
+    "lng": -97.364039,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-539104911",
+    "brand": "Co-Op Cardlock",
+    "name": "Co-Op Cardlock",
+    "address": "",
+    "lat": 49.342818,
+    "lng": -97.365238,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-539108276",
+    "brand": "Tempo",
+    "name": "Tempo",
+    "address": "865 Dugald Road, Anola",
+    "lat": 49.884844,
+    "lng": -96.64119,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-539108299",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "941 Dugald Road, Anola",
+    "lat": 49.884487,
+    "lng": -96.636577,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-539108306",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "934 Dugald Road, Anola",
+    "lat": 49.885828,
+    "lng": -96.636397,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-539220238",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "434 Rue Sabourin, St-Pierre-Jolys",
+    "lat": 49.441956,
+    "lng": -96.985626,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-539220242",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "222 Main Street, Grunthal",
+    "lat": 49.40633,
+    "lng": -96.860801,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-539220248",
+    "brand": "Federated Co-operatives",
+    "name": "Co-Op",
+    "address": "383 Main Street West, Grunthal",
+    "lat": 49.407262,
+    "lng": -96.86919,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-539220548",
+    "brand": "Federated Co-operatives",
+    "name": "Co-Op",
+    "address": "180 Main Street, Niverville",
+    "lat": 49.6056,
+    "lng": -97.040533,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-539220549",
+    "brand": "Federated Co-operatives",
+    "name": "Co-Op",
+    "address": "207 Pembina Trail, Ste Agathe",
+    "lat": 49.564954,
+    "lng": -97.184582,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-539235569",
+    "brand": "Tempo",
+    "name": "Tempo",
+    "address": "PTH-59, Tourond",
+    "lat": 49.547494,
+    "lng": -96.981246,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-539235582",
+    "brand": "Domo",
+    "name": "Domo",
+    "address": "76 Main Street South, Kleefeld",
+    "lat": 49.500371,
+    "lng": -96.871411,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-539236359",
+    "brand": "Federated Co-operatives",
+    "name": "Co-op",
+    "address": "76 Fourth Avenue, La Salle",
+    "lat": 49.688207,
+    "lng": -97.266189,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-539430478",
+    "brand": "Tempo",
+    "name": "JT's Store and Diner",
+    "address": "40 Penner Drive, Blumenort",
+    "lat": 49.606219,
+    "lng": -96.688022,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-539430479",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "122 Provincial Trunk Highway 52 West, Steinbach, Manitoba",
+    "lat": 49.531304,
+    "lng": -96.70335,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-539433065",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "638 Main Street, Ritchot",
+    "lat": 49.67929,
+    "lng": -97.113688,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-539433527",
+    "brand": "Fas Gas",
+    "name": "Fas Gas",
+    "address": "691 Dugald Road, Dugald",
+    "lat": 49.88549,
+    "lng": -96.838887,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-539433530",
+    "brand": "Federated Co-operatives",
+    "name": "Co-Op",
+    "address": "3 Co-Op Drive, Oakbank",
+    "lat": 49.929666,
+    "lng": -96.840361,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-539433700",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "Hwy 7, Rosser",
+    "lat": 50.034953,
+    "lng": -97.229113,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-539443056",
+    "brand": "Federated Co-operatives",
+    "name": "Co-op",
+    "address": "150 River Road, Portage la Prairie",
+    "lat": 49.960743,
+    "lng": -98.27838,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-539444758",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "PTH 1, Deacons Corner",
+    "lat": 49.820678,
+    "lng": -96.934424,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-539444760",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "1224 Dawson Road, Lorette",
+    "lat": 49.740028,
+    "lng": -96.876434,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-541077189",
+    "brand": "Domo",
+    "name": "Domo",
+    "address": "1437 Henderson Highway",
+    "lat": 49.945702,
+    "lng": -97.085479,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-552179890",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 49.858228,
+    "lng": -97.287424,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-574913705",
+    "brand": "Federated Co-operatives",
+    "name": "Co-op",
+    "address": "",
+    "lat": 49.898358,
+    "lng": -97.070915,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-616821977",
+    "brand": "Mobil",
+    "name": "Mobil",
+    "address": "736 Saint Anne's Road",
+    "lat": 49.822943,
+    "lng": -97.083382,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-617499033",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 50.076679,
+    "lng": -96.85924,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-625336622",
+    "brand": "Federated Co-operatives",
+    "name": "Red River Co-op Gas Bar - Charleswood",
+    "address": "3425 Roblin Boulevard",
+    "lat": 49.869056,
+    "lng": -97.25781,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-642311521",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 50.144233,
+    "lng": -96.873388,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-642316906",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 50.151578,
+    "lng": -96.882137,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-653996366",
+    "brand": "Gas Bar",
+    "name": "Gas Bar",
+    "address": "",
+    "lat": 54.924452,
+    "lng": -95.285935,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-677200210",
+    "brand": "Federated Co-operatives",
+    "name": "Co-op",
+    "address": "",
+    "lat": 49.930427,
+    "lng": -97.068437,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-697508866",
+    "brand": "Red River Co-op Gas Bar",
+    "name": "Red River Co-op Gas Bar",
+    "address": "1621 Saint Mary's Road, Winnipeg, MB",
+    "lat": 49.820974,
+    "lng": -97.112607,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-697508868",
+    "brand": "Co-op",
+    "name": "Co-op",
+    "address": "Saint Mary's Road, Winnipeg, MB",
+    "lat": 49.820758,
+    "lng": -97.112714,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-708286665",
+    "brand": "Red River Co-op",
+    "name": "Red River Co-op",
+    "address": "",
+    "lat": 49.961043,
+    "lng": -97.140148,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-708286674",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "",
+    "lat": 49.952494,
+    "lng": -97.149003,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-708566066",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 49.131594,
+    "lng": -97.247563,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-709350941",
+    "brand": "Southquill",
+    "name": "Southquill",
+    "address": "",
+    "lat": 50.464912,
+    "lng": -99.909581,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-711526491",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "",
+    "lat": 49.890325,
+    "lng": -97.203859,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-799204177",
+    "brand": "PCN Gas Bar Station",
+    "name": "PCN Gas Bar Station",
+    "address": "",
+    "lat": 54.618178,
+    "lng": -97.755215,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-803160912",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "",
+    "lat": 49.818794,
+    "lng": -97.166759,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-806259626",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "",
+    "lat": 49.773878,
+    "lng": -97.320766,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-828589315",
+    "brand": "7-Eleven",
+    "name": "7-Eleven",
+    "address": "1091 Henderson Highway",
+    "lat": 49.93725,
+    "lng": -97.092894,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-837695582",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "903 Henderson Highway",
+    "lat": 49.932551,
+    "lng": -97.098668,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-848198898",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "1626 Ness Avenue",
+    "lat": 49.883252,
+    "lng": -97.204691,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-848200376",
+    "brand": "Domo",
+    "name": "Domo",
+    "address": "1619 Ness Avenue",
+    "lat": 49.8838,
+    "lng": -97.204535,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-848564141",
+    "brand": "Domo",
+    "name": "Domo",
+    "address": "",
+    "lat": 49.873991,
+    "lng": -97.1856,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-848988918",
+    "brand": "Federated Co-operatives",
+    "name": "Co-op",
+    "address": "1082 Ellice Avenue, Winnipeg, MB",
+    "lat": 49.893428,
+    "lng": -97.182648,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-849003364",
+    "brand": "Domo",
+    "name": "Domo",
+    "address": "951 Henderson Highway",
+    "lat": 49.93359,
+    "lng": -97.097619,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-849062119",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 49.876211,
+    "lng": -97.413703,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-849062120",
+    "brand": "Federated Co-operatives",
+    "name": "Co-op",
+    "address": "5540 Portage Avenue, Headingley",
+    "lat": 49.87643,
+    "lng": -97.413272,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-856116531",
+    "brand": "Co-op",
+    "name": "Co-op Gas Bar",
+    "address": "",
+    "lat": 49.957609,
+    "lng": -97.092508,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-866076541",
+    "brand": "Fas Gas",
+    "name": "Fas Gas",
+    "address": "100 Wapiti Drive",
+    "lat": 50.620001,
+    "lng": -99.967276,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-873126021",
+    "brand": "Domo",
+    "name": "Domo",
+    "address": "",
+    "lat": 49.87889,
+    "lng": -97.219527,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-873126025",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "",
+    "lat": 49.876593,
+    "lng": -97.265851,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-875252542",
+    "brand": "Mistasaneek Gas Bar",
+    "name": "Mistasaneek Gas Bar",
+    "address": "",
+    "lat": 54.61438,
+    "lng": -97.788657,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-886761294",
+    "brand": "Domo",
+    "name": "Domo",
+    "address": "721 Watt Street",
+    "lat": 49.92348,
+    "lng": -97.090728,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-889385469",
+    "brand": "204 Fuels",
+    "name": "204 Fuels",
+    "address": "",
+    "lat": 49.867883,
+    "lng": -97.146794,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-908492905",
+    "brand": "Federated Co-operatives",
+    "name": "Co-Op Cardlock",
+    "address": "",
+    "lat": 49.826536,
+    "lng": -99.921896,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-953581644",
+    "brand": "Domo",
+    "name": "Domo",
+    "address": "1591 Regent Avenue West",
+    "lat": 49.898354,
+    "lng": -97.067482,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-953581648",
+    "brand": "Mobil",
+    "name": "Mobil",
+    "address": "",
+    "lat": 49.897405,
+    "lng": -97.066184,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-1005927859",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 49.841874,
+    "lng": -99.98421,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-1018813438",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "1025 Gateway Road",
+    "lat": 49.928095,
+    "lng": -97.071565,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-1040083700",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 50.370768,
+    "lng": -95.844122,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-1043091840",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "",
+    "lat": 49.893726,
+    "lng": -97.002924,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-1052375501",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "",
+    "lat": 49.923698,
+    "lng": -97.169151,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-1068460751",
+    "brand": "Husky",
+    "name": "Husky",
+    "address": "",
+    "lat": 49.886045,
+    "lng": -99.963674,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-1069082479",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "",
+    "lat": 49.905839,
+    "lng": -97.171885,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-1069995871",
+    "brand": "204 Fuel's",
+    "name": "204 Fuel's",
+    "address": "1761 Sargent Avenue, Winnipeg, MB",
+    "lat": 49.898391,
+    "lng": -97.206929,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-1070294720",
+    "brand": "U-Haul",
+    "name": "Propane",
+    "address": "",
+    "lat": 49.895521,
+    "lng": -97.038576,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-1091081946",
+    "brand": "Apetagons Garage / Convectionary",
+    "name": "Apetagons Garage / Convectionary",
+    "address": "",
+    "lat": 53.994275,
+    "lng": -97.768999,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-1105662716",
+    "brand": "Tempo",
+    "name": "Tempo gas station",
+    "address": "",
+    "lat": 51.173263,
+    "lng": -100.70054,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-1123747814",
+    "brand": "Esso",
+    "name": "ESSO",
+    "address": "",
+    "lat": 49.920415,
+    "lng": -97.081559,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-1131306797",
+    "brand": "Mobil",
+    "name": "Mobil",
+    "address": "195 Saint Anne's Road",
+    "lat": 49.85754,
+    "lng": -97.104909,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-1148981258",
+    "brand": "Fuel Farmq",
+    "name": "Fuel Farmq",
+    "address": "",
+    "lat": 52.15882,
+    "lng": -95.374504,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-1148981264",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 52.164327,
+    "lng": -95.378019,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-1153486876",
+    "brand": "Domo",
+    "name": "Domo",
+    "address": "849 Leila Avenue",
+    "lat": 49.952492,
+    "lng": -97.143703,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-1160218911",
+    "brand": "Federated Co-operatives",
+    "name": "Co-op",
+    "address": "1681 Grant Avenue",
+    "lat": 49.856957,
+    "lng": -97.194137,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-1174203660",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "1919 Saint Mary's Road, Winnipeg, MB",
+    "lat": 49.815284,
+    "lng": -97.111699,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-1198171653",
+    "brand": "7-11 PetroCan",
+    "name": "7-11 PetroCan",
+    "address": "Saint Mary's Road, Winnipeg, MB",
+    "lat": 49.820488,
+    "lng": -97.113748,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-1226637568",
+    "brand": "COOP",
+    "name": "COOP",
+    "address": "",
+    "lat": 49.8821,
+    "lng": -97.075765,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-1245881742",
+    "brand": "Tempo",
+    "name": "Tempo",
+    "address": "202 1st Street North, Winkler, Manitoba",
+    "lat": 49.180428,
+    "lng": -97.933843,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-1246063080",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 49.8838,
+    "lng": -97.085728,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-1246068477",
+    "brand": "7-Eleven",
+    "name": "7-Eleven",
+    "address": "",
+    "lat": 49.944627,
+    "lng": -97.175791,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-1246079709",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 49.906209,
+    "lng": -97.104196,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-1246103223",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 49.983292,
+    "lng": -97.096379,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-1246125478",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 49.910433,
+    "lng": -97.025793,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-1251050664",
+    "brand": "Town of Swan River",
+    "name": "Town of Swan River",
+    "address": "",
+    "lat": 52.116439,
+    "lng": -101.235227,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-1251050677",
+    "brand": "Federative Co-operatives",
+    "name": "Swan Valley Co-op Cardlock",
+    "address": "",
+    "lat": 52.111342,
+    "lng": -101.250144,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-1251050685",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 52.108897,
+    "lng": -101.228345,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-1272128903",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 51.634276,
+    "lng": -101.648743,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-1283709821",
+    "brand": "Co-op",
+    "name": "Co-op",
+    "address": "",
+    "lat": 49.744948,
+    "lng": -96.886289,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-1294807296",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "1909 Main Street",
+    "lat": 49.941222,
+    "lng": -97.113674,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-1306242652",
+    "brand": "Federated Co-operatives",
+    "name": "Co-op",
+    "address": "",
+    "lat": 49.541206,
+    "lng": -96.686922,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-1308007564",
+    "brand": "Federated Co-operatives",
+    "name": "Co-op Cardlock",
+    "address": "",
+    "lat": 50.225006,
+    "lng": -99.422276,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-1338404027",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "",
+    "lat": 49.827279,
+    "lng": -97.085626,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-1339652438",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "1895 Wellington Avenue",
+    "lat": 49.901872,
+    "lng": -97.218908,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-1341106273",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 49.862521,
+    "lng": -97.059163,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-1346015959",
+    "brand": "Western Nations",
+    "name": "Western Nations",
+    "address": "",
+    "lat": 49.879972,
+    "lng": -99.960842,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-1367749432",
+    "brand": "Federated Co-operatives",
+    "name": "Co-op",
+    "address": "",
+    "lat": 49.908616,
+    "lng": -97.024525,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-1451776924",
+    "brand": "Costco",
+    "name": "Costco Gasoline",
+    "address": "",
+    "lat": 49.881673,
+    "lng": -97.334778,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-1473917134",
+    "brand": "Federated Co-operatives",
+    "name": "Clearview Co-Op",
+    "address": "236 Main Street, Landmark, MB",
+    "lat": 49.673798,
+    "lng": -96.821896,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-1474880735",
+    "brand": "Federated Co-operatives",
+    "name": "CO-OP",
+    "address": "24 Centre Street North, Mitchell, MB",
+    "lat": 49.532857,
+    "lng": -96.7555,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-1479084127",
+    "brand": "Mobil",
+    "name": "Mobil",
+    "address": "",
+    "lat": 49.541853,
+    "lng": -96.689536,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-1495767207",
+    "brand": "Petro Canada",
+    "name": "Petro Canada",
+    "address": "122 Provincial Trunk Highway 52 West, Steinbach, Manitoba",
+    "lat": 49.531691,
+    "lng": -96.703758,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-1497404746",
+    "brand": "Federated Co-operatives",
+    "name": "Co-op",
+    "address": "",
+    "lat": 50.373069,
+    "lng": -101.683568,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-1511075570",
+    "brand": "Petro-Canada",
+    "name": "Arrowhead Portage Gas Bar",
+    "address": "Crescent Road West",
+    "lat": 49.958408,
+    "lng": -98.321723,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-1518529919",
+    "brand": "Co-op",
+    "name": "Co-op cardlock",
+    "address": "",
+    "lat": 49.561557,
+    "lng": -101.090095,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-1551915467",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "3009 Pembina Highway",
+    "lat": 49.783332,
+    "lng": -97.157492,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  },
+  {
+    "id": "osm-way-1564805748",
+    "brand": "Tempo",
+    "name": "Tempo",
+    "address": "",
+    "lat": 50.209477,
+    "lng": -97.667134,
+    "region": "MB",
+    "source": "osm-seed-mb"
+  }
+]

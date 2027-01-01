@@ -1,0 +1,7572 @@
+[
+  {
+    "id": "osm-node-30976518",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "1748 Bedford Highway, Bedford, Nova Scotia",
+    "lat": 44.739577,
+    "lng": -63.65504,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-30980512",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "",
+    "lat": 44.734635,
+    "lng": -63.655117,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-31794096",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "",
+    "lat": 44.653085,
+    "lng": -63.593368,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-31809527",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "2616 Robie Street, Halifax, Nova Scotia",
+    "lat": 44.654751,
+    "lng": -63.595274,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-32549969",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "381 Sackville Drive, Lower Sackville, Nova Scotia",
+    "lat": 44.763782,
+    "lng": -63.675298,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-32657785",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "1505 Bedford Highway, Bedford, Nova Scotia",
+    "lat": 44.731077,
+    "lng": -63.659188,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-33979231",
+    "brand": "Rod's One Stop",
+    "name": "Rod's One Stop",
+    "address": "",
+    "lat": 45.969973,
+    "lng": -61.134435,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-36010225",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "13115 Highway 104, Auld's Cove, Nova Scotia",
+    "lat": 45.653389,
+    "lng": -61.44435,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-221498027",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "",
+    "lat": 44.774989,
+    "lng": -63.694801,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-221583755",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "817 Sackville Drive, Lower Sackville, Nova Scotia",
+    "lat": 44.775148,
+    "lng": -63.693958,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-221583761",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "857 Sackville Drive, Lower Sackville, Nova Scotia",
+    "lat": 44.776237,
+    "lng": -63.695318,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-221583771",
+    "brand": "SuperStore Gas Bar",
+    "name": "SuperStore Gas Bar",
+    "address": "725 Sackville Drive, Lower Sackville, Nova Scotia",
+    "lat": 44.771729,
+    "lng": -63.690706,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-434192403",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "599 Prospect Road, Halifax, Nova Scotia",
+    "lat": 44.607907,
+    "lng": -63.672796,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-620808542",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "67 Beaver Bank Road, Lower Sackville, Nova Scotia",
+    "lat": 44.78193,
+    "lng": -63.69135,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-620808550",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "51 Sackville Drive, Lower Sackville, Nova Scotia",
+    "lat": 44.753026,
+    "lng": -63.664566,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-731383756",
+    "brand": "Canadian Tire",
+    "name": "Canadian Tire",
+    "address": "564 Rothesay Avenue, Saint John",
+    "lat": 45.313175,
+    "lng": -66.026134,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-731383761",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "570 Rothesay Avenue, Saint John",
+    "lat": 45.314139,
+    "lng": -66.025649,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-806886092",
+    "brand": "Irving Oil",
+    "name": "Irving Oil",
+    "address": "",
+    "lat": 45.27964,
+    "lng": -66.059786,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-810718412",
+    "brand": "Wilson's",
+    "name": "Wilson's Gas Station",
+    "address": "225 Ketch Harbour Road, Herring Cove, Nova Scotia",
+    "lat": 44.553421,
+    "lng": -63.561663,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-1291644104",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "",
+    "lat": 44.670929,
+    "lng": -63.49967,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-1376413292",
+    "brand": "Circle K",
+    "name": "Circle K",
+    "address": "414 Coverdale Road, Riverview, New Brunswick",
+    "lat": 46.065201,
+    "lng": -64.799386,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-1376623204",
+    "brand": "Sally's Convenience",
+    "name": "Sally's Convenience",
+    "address": "",
+    "lat": 46.162551,
+    "lng": -64.562411,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-1377283412",
+    "brand": "Irving",
+    "name": "Irving Fuels",
+    "address": "",
+    "lat": 46.086517,
+    "lng": -64.806499,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-1385392637",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "",
+    "lat": 46.230899,
+    "lng": -64.566525,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-1517331355",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "7552 Route 102, Browns Flat, New Brunswick",
+    "lat": 45.471981,
+    "lng": -66.134662,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-1687328316",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "600 Caldwell Road, Cole Harbour 30, Nova Scotia",
+    "lat": 44.649549,
+    "lng": -63.483208,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-1802452013",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "5450 Inglis Street, Halifax, Nova Scotia",
+    "lat": 44.635415,
+    "lng": -63.571422,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-1809306619",
+    "brand": "West Nova fuels",
+    "name": "West Nova fuels",
+    "address": "225 Water Street, Westport, Nova Scotia",
+    "lat": 44.26083,
+    "lng": -66.351964,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-1910942337",
+    "brand": "Fast Fuel",
+    "name": "Fast Fuel",
+    "address": "89 Peakview Way, Halifax, Nova Scotia",
+    "lat": 44.698651,
+    "lng": -63.685618,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-1921022442",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "6020 Young Street, Halifax, Nova Scotia",
+    "lat": 44.659081,
+    "lng": -63.602039,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-1921048720",
+    "brand": "Petro-Canada",
+    "name": "Petro Canada",
+    "address": "",
+    "lat": 44.644881,
+    "lng": -63.600065,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-1935888410",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "575 Main Street, Dartmouth, Nova Scotia",
+    "lat": 44.693489,
+    "lng": -63.500824,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-2328104335",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "565 George Street, Sydney, Nova Scotia",
+    "lat": 46.135367,
+    "lng": -60.191393,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-2702731876",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "15 Fairfax Drive, Halifax, Nova Scotia",
+    "lat": 44.659002,
+    "lng": -63.670796,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-2703906466",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "122 Kearney Lake Road, Halifax, Nova Scotia",
+    "lat": 44.683733,
+    "lng": -63.674495,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-2705406663",
+    "brand": "Wilson's Gas Stop",
+    "name": "Wilson's Gas Stop",
+    "address": "30 Farnham Gate Road, Halifax, Nova Scotia",
+    "lat": 44.673143,
+    "lng": -63.665145,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-2712637931",
+    "brand": "Circle K",
+    "name": "Circle K / Irving",
+    "address": "278 Lacewood Drive, Halifax, Nova Scotia",
+    "lat": 44.661889,
+    "lng": -63.657043,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-2840952884",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "1930 Mountain Road, Moncton",
+    "lat": 46.122372,
+    "lng": -64.852628,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-2841036950",
+    "brand": "RaceTrac",
+    "name": "RaceTrac",
+    "address": "1574 Mountain Road, Moncton, New Brunswick",
+    "lat": 46.115773,
+    "lng": -64.839264,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-2902771652",
+    "brand": "Coast Gas",
+    "name": "Betts General Store",
+    "address": "",
+    "lat": 45.752811,
+    "lng": -64.727272,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-2924136731",
+    "brand": "Ultramar",
+    "name": "Epekwitk Gas Bar",
+    "address": "Prince Edward Island",
+    "lat": 46.354706,
+    "lng": -62.907728,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-2951291943",
+    "brand": "IRVING",
+    "name": "Happy Landing Irving",
+    "address": "199 Cornwall Road, Blockhouse, Nova Scotia",
+    "lat": 44.453588,
+    "lng": -64.422312,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-3261519699",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "369 McLaughlin Drive, Moncton, New Brunswick",
+    "lat": 46.116616,
+    "lng": -64.784046,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-3723575065",
+    "brand": "Circle K",
+    "name": "Circle K",
+    "address": "",
+    "lat": 44.636098,
+    "lng": -63.677296,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-3760847406",
+    "brand": "Esso",
+    "name": "Robie Street Esso",
+    "address": "121 Robie Street, Truro, Nova Scotia",
+    "lat": 45.368578,
+    "lng": -63.309304,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-3794378792",
+    "brand": "Wilsons Gas Stop",
+    "name": "Wilsons Gas Stop",
+    "address": "289 Herring Cove Road, Halifax, Nova Scotia",
+    "lat": 44.616901,
+    "lng": -63.615073,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-3863096690",
+    "brand": "Irving",
+    "name": "Irving Circle-K",
+    "address": "",
+    "lat": 47.019769,
+    "lng": -65.445031,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-3879287206",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "",
+    "lat": 46.096253,
+    "lng": -64.803836,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-3918811669",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "",
+    "lat": 46.096752,
+    "lng": -64.793218,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-4053934267",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "141 Abegweit Boulevard, Borden-Carleton, Prince Edward Island",
+    "lat": 46.254909,
+    "lng": -63.689941,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-4275591129",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 46.882923,
+    "lng": -60.488621,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-4281283689",
+    "brand": "XTR",
+    "name": "XTR",
+    "address": "",
+    "lat": 45.405691,
+    "lng": -66.196853,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-4341163356",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "231 Herring Cove Road, Halifax, Nova Scotia",
+    "lat": 44.621277,
+    "lng": -63.617725,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-4344850889",
+    "brand": "Wilson’s Gas Stop",
+    "name": "Wilson’s Gas Stop",
+    "address": "3291 Highway 2, Fall River, Nova Scotia",
+    "lat": 44.817739,
+    "lng": -63.612244,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-4411880098",
+    "brand": "Fast fuel",
+    "name": "Fast fuel",
+    "address": "949 Bedford Highway, Bedford, Nova Scotia",
+    "lat": 44.714858,
+    "lng": -63.677551,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-4632014986",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "5203 Highway 7, Porters Lake, Nova Scotia",
+    "lat": 44.744959,
+    "lng": -63.284351,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-4937025572",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "1199 Hammonds Plains Road, Hammonds Plains, Nova Scotia",
+    "lat": 44.724541,
+    "lng": -63.735675,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-4937025573",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "",
+    "lat": 44.724568,
+    "lng": -63.737775,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-4952504569",
+    "brand": "Somerset Market and Gas Bar",
+    "name": "Somerset Market and Gas Bar",
+    "address": "4302 Brooklyn Street, Somerset, Nova Scotia",
+    "lat": 45.073793,
+    "lng": -64.749079,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-4954870282",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "",
+    "lat": 44.654898,
+    "lng": -63.528961,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-4990237322",
+    "brand": "Petro-Canada",
+    "name": "Petro Canada",
+    "address": "105 Main Street, Dartmouth, Nova Scotia",
+    "lat": 44.681902,
+    "lng": -63.541358,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5041275738",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 46.645835,
+    "lng": -60.95133,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5052178749",
+    "brand": "Shoreline",
+    "name": "Shoreline",
+    "address": "",
+    "lat": 46.240278,
+    "lng": -64.52872,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5079686623",
+    "brand": "Fitzgeralds",
+    "name": "Fitzgeralds",
+    "address": "",
+    "lat": 46.8081,
+    "lng": -60.322467,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5115081245",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "",
+    "lat": 44.726154,
+    "lng": -63.702491,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5284058627",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "134 Main Street, Souris, Prince Edward Island",
+    "lat": 46.354048,
+    "lng": -62.250563,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5284058630",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "2065 Route 2, Fortune Bridge, Prince Edward Island",
+    "lat": 46.350679,
+    "lng": -62.388159,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5284066147",
+    "brand": "Wilsons",
+    "name": "Wilsons",
+    "address": "3212 East Point Road, Souris, Prince Edward Island",
+    "lat": 46.404627,
+    "lng": -62.078199,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5284069911",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "1351 Dundas Road, Dundas, Prince Edward Island",
+    "lat": 46.316749,
+    "lng": -62.508096,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5284077580",
+    "brand": "XTR",
+    "name": "XTR",
+    "address": "8325A Commercial Road, Montague, Prince Edward Island",
+    "lat": 46.058691,
+    "lng": -62.606671,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5284082024",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "575 Main Street, Montague, Prince Edward Island",
+    "lat": 46.163122,
+    "lng": -62.645795,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5284082026",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "5335 A A MacDonald Highway, Montague, Prince Edward Island",
+    "lat": 46.174779,
+    "lng": -62.649665,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5284082071",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "4545 Wharf Road, Cardigan, Prince Edward Island",
+    "lat": 46.231005,
+    "lng": -62.618136,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5284082072",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "4506 Chapel Road, Cardigan, Prince Edward Island",
+    "lat": 46.23271,
+    "lng": -62.618787,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5284083040",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "5567 Route 2, St. Peters Bay, Prince Edward Island",
+    "lat": 46.417933,
+    "lng": -62.581456,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5284083041",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "7621 St Peters Road, Morell, Prince Edward Island",
+    "lat": 46.415984,
+    "lng": -62.701332,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5284087449",
+    "brand": "Irving",
+    "name": "Mount Stewart Irving",
+    "address": "10693 St Peters Road, Mt Stewart, Prince Edward Island",
+    "lat": 46.366949,
+    "lng": -62.875013,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5284089378",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "4985 Trans Canada Highway, Eldon, Prince Edward Island",
+    "lat": 46.094512,
+    "lng": -62.88818,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5284776033",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "200 Business Street, Tignish, Prince Edward Island",
+    "lat": 46.950919,
+    "lng": -64.033518,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5285777961",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "8323 Highway 1, Meteghan, Nova Scotia",
+    "lat": 44.191424,
+    "lng": -66.157332,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5285783771",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "99 Harbour Road, Miminegash, Prince Edward Island",
+    "lat": 46.879424,
+    "lng": -64.227969,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5285788060",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "499 Church Street, Alberton, Prince Edward Island",
+    "lat": 46.812952,
+    "lng": -64.065307,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5285788062",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "39893 Western Road, Elmsdale, Prince Edward Island",
+    "lat": 46.819958,
+    "lng": -64.138266,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5285788063",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "Union Road, St Louis, Prince Edward Island",
+    "lat": 46.887017,
+    "lng": -64.139555,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5285791650",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "38459 Western Road, Bloomfield Station, Prince Edward Island",
+    "lat": 46.761624,
+    "lng": -64.180753,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5287940079",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "13284 St Peters Road, Bedford, Prince Edward Island",
+    "lat": 46.328099,
+    "lng": -63.017921,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5287942868",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "4541 Portage Road, Oyster Bed Bridge, Prince Edward Island",
+    "lat": 46.388197,
+    "lng": -63.236618,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5288131813",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "9557 Trans Canada Highway, Mount Albion, Prince Edward Island",
+    "lat": 46.221542,
+    "lng": -62.971879,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5288131814",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "419 St Peters Road, Charlottetown, Prince Edward Island",
+    "lat": 46.278145,
+    "lng": -63.102921,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5288140278",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "31441 Western Road, Richmond, Prince Edward Island",
+    "lat": 46.507373,
+    "lng": -63.991477,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5288146278",
+    "brand": "Wilsons",
+    "name": "Wilsons",
+    "address": "32 Exhibition Drive, Charlottetown, Prince Edward Island",
+    "lat": 46.249022,
+    "lng": -63.116498,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5288146279",
+    "brand": "Irving",
+    "name": "Irving Oil",
+    "address": "76 St Peters Road, Charlottetown, Prince Edward Island",
+    "lat": 46.252181,
+    "lng": -63.121052,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5288146280",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "124 Capital Drive, Charlottetown, Prince Edward Island",
+    "lat": 46.264184,
+    "lng": -63.157268,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5288146281",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "58 Capital Drive, North River, Prince Edward Island",
+    "lat": 46.255664,
+    "lng": -63.190739,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5288146282",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "473 Malpeque Road, Winsloe, Prince Edward Island",
+    "lat": 46.289805,
+    "lng": -63.172218,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5288146283",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "411 Main Street, Cornwall, Prince Edward Island",
+    "lat": 46.229993,
+    "lng": -63.216413,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5288273125",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "833 Ellerslie Road, Ellerslie, Prince Edward Island",
+    "lat": 46.601333,
+    "lng": -63.958771,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5288283266",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "7550 Route 13, Cavendish, Prince Edward Island",
+    "lat": 46.491077,
+    "lng": -63.378118,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5288288659",
+    "brand": "Mobil",
+    "name": "Mobil",
+    "address": "23924 Trans Canada Highway, Borden-Carleton, Prince Edward Island",
+    "lat": 46.253901,
+    "lng": -63.685864,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5288309555",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "15415 Trans Canada Highway, Cornwall, Prince Edward Island",
+    "lat": 46.217003,
+    "lng": -63.295514,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5288345459",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "100 Route 2, Kensington, Prince Edward Island",
+    "lat": 46.423067,
+    "lng": -63.683195,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5288345465",
+    "brand": "Petro-T",
+    "name": "Petro T",
+    "address": "415 Sherbrooke Road, Summerside, Prince Edward Island",
+    "lat": 46.423016,
+    "lng": -63.782697,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5288551861",
+    "brand": "XTR",
+    "name": "XTR",
+    "address": "6336 Cabot Trail, North East Margaree, Nova Scotia",
+    "lat": 46.326889,
+    "lng": -61.004742,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5288561940",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "15771 Central Avenue, Inverness, Nova Scotia",
+    "lat": 46.228492,
+    "lng": -61.307477,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5288561941",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "15855 Central Avenue, Inverness, Nova Scotia",
+    "lat": 46.232103,
+    "lng": -61.304569,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5289752658",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "226 High Road, Port Hood, Nova Scotia",
+    "lat": 46.012134,
+    "lng": -61.520948,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5289767095",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "705 Reeves Street, Port Hawkesbury, Nova Scotia",
+    "lat": 45.614512,
+    "lng": -61.351547,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5289767096",
+    "brand": "Sobeys Fast Fuel",
+    "name": "Sobeys Fast Fuel",
+    "address": "634 Reeves Street, Port Hawkesbury, Nova Scotia",
+    "lat": 45.615317,
+    "lng": -61.35197,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5289767097",
+    "brand": "Canadian Tire",
+    "name": "Canadian Tire",
+    "address": "411 Highway 4, Port Hastings, Nova Scotia",
+    "lat": 45.640877,
+    "lng": -61.387292,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5289767901",
+    "brand": "Maclean's General Store",
+    "name": "Maclean's General Store",
+    "address": "1620 Northside River Denys Road, River Denys, Nova Scotia",
+    "lat": 45.83535,
+    "lng": -61.17698,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5289778279",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "9508 Highway 105, Whycocomagh, Nova Scotia",
+    "lat": 45.974975,
+    "lng": -61.11911,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5289778280",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "Highway 105, Whycocomagh, Nova Scotia",
+    "lat": 45.97553,
+    "lng": -61.123735,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5289778281",
+    "brand": "Irving",
+    "name": "We'koqma'q One Stop",
+    "address": "9243 Highway 105, Whycocomagh 2, Nova Scotia",
+    "lat": 45.970675,
+    "lng": -61.13397,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5290092728",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "632 Main Street, Glace Bay, Nova Scotia",
+    "lat": 46.197032,
+    "lng": -59.957886,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5290092729",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "2 Sampson Street, Glace Bay, Nova Scotia",
+    "lat": 46.201397,
+    "lng": -59.957432,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5290092730",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "5771 Union Highway, River Ryan, Nova Scotia",
+    "lat": 46.218615,
+    "lng": -60.081283,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5290092731",
+    "brand": "Sobeys Fast Fuel",
+    "name": "Sobeys Fast Fuel",
+    "address": "5202 Union Street, Scotchtown, Nova Scotia",
+    "lat": 46.239731,
+    "lng": -60.095129,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5291452284",
+    "brand": "Caper Gas",
+    "name": "Caper Gas",
+    "address": "1430 George Street, Sydney, Nova Scotia",
+    "lat": 46.117898,
+    "lng": -60.171754,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5291452285",
+    "brand": "Wilsons",
+    "name": "Wilsons",
+    "address": "101 Membertou Street, Membertou, Nova Scotia",
+    "lat": 46.117384,
+    "lng": -60.196423,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5291452287",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "539 Grand Lake Road, Sydney, Nova Scotia",
+    "lat": 46.146848,
+    "lng": -60.153497,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5291452289",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "440 Prince Street, Sydney, Nova Scotia",
+    "lat": 46.140236,
+    "lng": -60.178986,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5291452290",
+    "brand": "Needs Convenience",
+    "name": "Needs Convenience",
+    "address": "352 Prince Street, Sydney, Nova Scotia",
+    "lat": 46.139367,
+    "lng": -60.183749,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5291452293",
+    "brand": "Caper Gas",
+    "name": "Caper Gas",
+    "address": "1453 Victoria Road, Sydney, Nova Scotia",
+    "lat": 46.169578,
+    "lng": -60.187783,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5291452294",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "1251 Kings Road, Sydney, Nova Scotia",
+    "lat": 46.107904,
+    "lng": -60.223304,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5291461387",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "195 Reserve Street, Glace Bay, Nova Scotia",
+    "lat": 46.190672,
+    "lng": -59.980258,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5291461388",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "2283 Sydney Road, Reserve Mines, Nova Scotia",
+    "lat": 46.180657,
+    "lng": -60.017013,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5291467925",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "5790 Highway 22, Catalone, Nova Scotia",
+    "lat": 45.985821,
+    "lng": -59.993514,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5291671612",
+    "brand": "Caper Gas",
+    "name": "Caper Gas",
+    "address": "6 Stoney Point Road, Orangedale, Nova Scotia",
+    "lat": 45.900908,
+    "lng": -61.090577,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5291676936",
+    "brand": "Wilsons",
+    "name": "Wilsons",
+    "address": "84 Main Street, Canso, Nova Scotia",
+    "lat": 45.335799,
+    "lng": -60.996792,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5291694646",
+    "brand": "Caper Gas",
+    "name": "Caper Gas",
+    "address": "12093 Highway 4, Chapel Island FN, Nova Scotia",
+    "lat": 45.68434,
+    "lng": -60.762881,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5291696778",
+    "brand": "Caper Gas",
+    "name": "S&M Services (Caper Gas)",
+    "address": "10015 Grenville Street, St. Peter's, Nova Scotia",
+    "lat": 45.656935,
+    "lng": -60.873152,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5291696780",
+    "brand": "Caper Gas",
+    "name": "Caper Gas",
+    "address": "3150 Highway 320, D'Escousse, Nova Scotia",
+    "lat": 45.588155,
+    "lng": -60.971847,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5291722400",
+    "brand": "Irving Oil",
+    "name": "Irving Oil",
+    "address": "2393 Highway 206, Arichat, Nova Scotia",
+    "lat": 45.511343,
+    "lng": -61.024108,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5291722401",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "1665 Highway 206, West Arichat, Nova Scotia",
+    "lat": 45.511843,
+    "lng": -61.07111,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5291897479",
+    "brand": "Caper Gas",
+    "name": "Caper Gas",
+    "address": "11 Highway 223, Little Narrows, Nova Scotia",
+    "lat": 45.991801,
+    "lng": -60.983533,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5292006763",
+    "brand": "Murphy's General Store",
+    "name": "Murphy's General Store",
+    "address": "6381 Highway 316, Larrys River, Nova Scotia",
+    "lat": 45.218139,
+    "lng": -61.374907,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5292071171",
+    "brand": "Paq'Tnkek Gas Bar",
+    "name": "Paq'Tnkek Gas Bar",
+    "address": "6 Saqamaw Road, Bayfield Road, Nova Scotia",
+    "lat": 45.603038,
+    "lng": -61.736979,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5292110087",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "4802 Highway 4, Lower South River, Nova Scotia",
+    "lat": 45.597375,
+    "lng": -61.90753,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5292110089",
+    "brand": "Sobeys Fast Fuel",
+    "name": "Sobeys Fast Fuel",
+    "address": "124 Beech Hill Road, Antigonish, Nova Scotia",
+    "lat": 45.61145,
+    "lng": -61.970496,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5292110090",
+    "brand": "Gulf",
+    "name": "Gulf",
+    "address": "5229 Highway 7, Salt Springs, Nova Scotia",
+    "lat": 45.589723,
+    "lng": -62.003872,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5292116667",
+    "brand": "Wilsons",
+    "name": "Wilsons",
+    "address": "8208 Highway 7, Sherbrooke, Nova Scotia",
+    "lat": 45.144866,
+    "lng": -61.978206,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5292116668",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "8152 Highway 7, Sherbrooke, Nova Scotia",
+    "lat": 45.143358,
+    "lng": -61.98111,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5292118770",
+    "brand": "Coast Gas",
+    "name": "Coast Gas",
+    "address": "4549 Highway 7, Spanish Ship Bay, Nova Scotia",
+    "lat": 45.025061,
+    "lng": -62.024714,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5292417313",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "454 River Road, Riverhead, Nova Scotia",
+    "lat": 43.575502,
+    "lng": -65.603393,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5292417314",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "3714 Highway 3, Barrington Passage, Nova Scotia",
+    "lat": 43.521713,
+    "lng": -65.616134,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5294018059",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "41 Falls Lane, Shelburne",
+    "lat": 43.77286,
+    "lng": -65.329776,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5294018060",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "27 Falls Lane, Shelburne",
+    "lat": 43.772674,
+    "lng": -65.331445,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5294043499",
+    "brand": "XTR",
+    "name": "XTR",
+    "address": "464 Brighton Road, Lockeport",
+    "lat": 43.716659,
+    "lng": -65.123117,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5294048543",
+    "brand": "Wedgeport Clover Farm",
+    "name": "Wedgeport Clover Farm",
+    "address": "2371 Highway 334, Wedgeport, Nova Scotia",
+    "lat": 43.750186,
+    "lng": -65.985775,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5294048544",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "9575 Highway 3, Arcadia, Nova Scotia",
+    "lat": 43.832416,
+    "lng": -66.032338,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5294057946",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "4137 Highway 308, Tusket, Nova Scotia",
+    "lat": 43.866354,
+    "lng": -65.969851,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5294057948",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "168 Haley Road, Yarmouth, Nova Scotia",
+    "lat": 43.838497,
+    "lng": -66.093351,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5294057949",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "868 Highway 340, South Ohio, Nova Scotia",
+    "lat": 43.919893,
+    "lng": -66.064831,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5294147924",
+    "brand": "Ritestop",
+    "name": "Ritestop",
+    "address": "3964 Highway 340, Carleton, Nova Scotia",
+    "lat": 44.004192,
+    "lng": -65.92926,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5294148738",
+    "brand": "Kemptville Corner Store",
+    "name": "Kemptville Corner Store",
+    "address": "2174 Highway 203, Kemptville, Nova Scotia",
+    "lat": 44.045698,
+    "lng": -65.83516,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5294155182",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "137 Bristol Avenue, Liverpool, Nova Scotia",
+    "lat": 44.04478,
+    "lng": -64.721729,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5294155183",
+    "brand": "XTR",
+    "name": "XTR",
+    "address": "374 Highway 8, Milton, Nova Scotia",
+    "lat": 44.064987,
+    "lng": -64.75591,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5294156210",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "999 Highway 1, Little Brook, Nova Scotia",
+    "lat": 44.302558,
+    "lng": -66.121536,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5294162958",
+    "brand": "Wilsons",
+    "name": "Wilsons",
+    "address": "53077 Highway 210, Greenfield, Nova Scotia",
+    "lat": 44.271916,
+    "lng": -64.841343,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5294572526",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "90 Highway 3, Hubbards, Nova Scotia",
+    "lat": 44.636966,
+    "lng": -64.070767,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5294583614",
+    "brand": "Chester Irving Gas Station",
+    "name": "Chester Irving Gas Station",
+    "address": "3839 North Street, Chester, Nova Scotia",
+    "lat": 44.546411,
+    "lng": -64.236374,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5294583615",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "5404 Highway 3, Chester Basin, Nova Scotia",
+    "lat": 44.5641,
+    "lng": -64.308796,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5294583616",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "5316 Highway 3, Chester Basin, Nova Scotia",
+    "lat": 44.567756,
+    "lng": -64.307085,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5294584613",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "1 Falkland Avenue, Lunenburg, Nova Scotia",
+    "lat": 44.378173,
+    "lng": -64.316766,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5294591688",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "5048 Highway 331, Crescent Beach, Nova Scotia",
+    "lat": 44.24068,
+    "lng": -64.409151,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5294591689",
+    "brand": "Wilsons",
+    "name": "Wilsons",
+    "address": "5752 Highway 331, Petite Riviere Bridge, Nova Scotia",
+    "lat": 44.233651,
+    "lng": -64.447547,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5294598768",
+    "brand": "Ringer's Garage",
+    "name": "Ringer's Garage",
+    "address": "11814 Highway 8, Kempt, Nova Scotia",
+    "lat": 44.42898,
+    "lng": -65.119876,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5294603991",
+    "brand": "Race Tac",
+    "name": "Race Tac",
+    "address": "9645 Highway 8, Caledonia, Nova Scotia",
+    "lat": 44.378115,
+    "lng": -65.019783,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5294604869",
+    "brand": "Coast gas",
+    "name": "Coast gas",
+    "address": "8160 Highway 217, Centreville, Nova Scotia",
+    "lat": 44.544609,
+    "lng": -66.012466,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5294653834",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "75 Queen Street, Digby, Nova Scotia",
+    "lat": 44.618196,
+    "lng": -65.756634,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5294653835",
+    "brand": "XTR",
+    "name": "XTR",
+    "address": "974 Highway 1, Conway, Nova Scotia",
+    "lat": 44.597047,
+    "lng": -65.780983,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5294653836",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "256 Highway 303, Digby, Nova Scotia",
+    "lat": 44.609465,
+    "lng": -65.770323,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5294656089",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "4544 Highway 1, Weymouth",
+    "lat": 44.40806,
+    "lng": -65.995941,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5294656090",
+    "brand": "MacAlpine's Auto Service",
+    "name": "MacAlpine's Auto Service",
+    "address": "5411 Highway 1, Weymouth North",
+    "lat": 44.444903,
+    "lng": -65.987465,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5294656091",
+    "brand": "Wilsons",
+    "name": "Wilsons",
+    "address": "3640 Highway 1, Saint Bernard",
+    "lat": 44.399878,
+    "lng": -66.045556,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5295681666",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "9543 Highway 8, Lequille, Nova Scotia",
+    "lat": 44.729284,
+    "lng": -65.491307,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5295704465",
+    "brand": "Savage Oil",
+    "name": "Savage Oil",
+    "address": "4 Freeman Street, Middleton, Nova Scotia",
+    "lat": 44.941205,
+    "lng": -65.083883,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5295704466",
+    "brand": "Federated Co-operatives",
+    "name": "Co-op",
+    "address": "44 Veterans Lane, Middleton, Nova Scotia",
+    "lat": 44.942749,
+    "lng": -65.084553,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5295704467",
+    "brand": "XTR",
+    "name": "XTR",
+    "address": "449 Main Street, Lawrencetown, Nova Scotia",
+    "lat": 44.883205,
+    "lng": -65.156609,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5295722122",
+    "brand": "NDM Burgess Service Centre",
+    "name": "Race Track",
+    "address": "",
+    "lat": 44.813179,
+    "lng": -63.608738,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5295722123",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "2945 Highway 2, Fall River, Nova Scotia",
+    "lat": 44.80493,
+    "lng": -63.604806,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5295724254",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "15048 Highway 1, Kingston, Nova Scotia",
+    "lat": 44.976821,
+    "lng": -64.970784,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5296485235",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "4237 Highway 12, South Alton, Nova Scotia",
+    "lat": 45.022765,
+    "lng": -64.538069,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5296485236",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "3220 Highway 1, ColdBrook, Nova Scotia",
+    "lat": 45.067519,
+    "lng": -64.565983,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5296485237",
+    "brand": "Sobeys",
+    "name": "Fast Fuel",
+    "address": "7203 Highway 1, ColdBrook, Nova Scotia",
+    "lat": 45.068242,
+    "lng": -64.565524,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5296485238",
+    "brand": "Wilsons",
+    "name": "Wilsons",
+    "address": "2 Toney Boulevard, Cambridge 32, Nova Scotia",
+    "lat": 45.066371,
+    "lng": -64.652361,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5296495205",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "5254 Highway 10, New Germany, Nova Scotia",
+    "lat": 44.546712,
+    "lng": -64.724347,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5296495812",
+    "brand": "Wilsons",
+    "name": "Wilsons",
+    "address": "1225 East Dalhousie Road, East Dalhousie, Nova Scotia",
+    "lat": 44.71786,
+    "lng": -64.729144,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5296508062",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "15054 Highway 3, Hebbville, Nova Scotia",
+    "lat": 44.361726,
+    "lng": -64.526498,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5296508064",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "489 LaHave Street, Bridgewater, Nova Scotia",
+    "lat": 44.379713,
+    "lng": -64.51804,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5296508065",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "264 North Street, Bridgewater, Nova Scotia",
+    "lat": 44.390502,
+    "lng": -64.523823,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5296508066",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "3916 Highway 325, Bridgewater, Nova Scotia",
+    "lat": 44.375939,
+    "lng": -64.608322,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5296513132",
+    "brand": "Coast Gas",
+    "name": "Coast Gas",
+    "address": "4869 Highway 12, New Ross, Nova Scotia",
+    "lat": 44.738318,
+    "lng": -64.456755,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5296522349",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "11261 Highway 3, Lunenburg, Nova Scotia",
+    "lat": 44.377311,
+    "lng": -64.339904,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5296522350",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "33 Edgewater Street, Mahone Bay, Nova Scotia",
+    "lat": 44.449863,
+    "lng": -64.380752,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5296522352",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "1074 Highway 331, Conquerall Bank, Nova Scotia",
+    "lat": 44.360945,
+    "lng": -64.4597,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5297460731",
+    "brand": "Oultons Cardlock",
+    "name": "Oultons Cardlock",
+    "address": "Highway 14, Garlands Crossing, Nova Scotia",
+    "lat": 44.973695,
+    "lng": -64.103666,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5297460732",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "4100 Highway 1, Garlands Crossing, Nova Scotia",
+    "lat": 44.976426,
+    "lng": -64.114856,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5297460733",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "169 Wentworth Road, Windsor, Nova Scotia",
+    "lat": 44.989942,
+    "lng": -64.119838,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5297460734",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "2001 Highway 1, Falmouth, Nova Scotia",
+    "lat": 44.996655,
+    "lng": -64.154714,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5297460735",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "3328 Highway 215, Centre Burlington, Nova Scotia",
+    "lat": 45.067264,
+    "lng": -64.101643,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5297461257",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "645 Highway 1, Mount Uniacke",
+    "lat": 44.894136,
+    "lng": -63.831922,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5297476109",
+    "brand": "Wilsons",
+    "name": "Wilsons",
+    "address": "3610 Hammonds Plains Road, Upper Tantallon, Nova Scotia",
+    "lat": 44.704567,
+    "lng": -63.856714,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5297488441",
+    "brand": "Coast Gas",
+    "name": "Coast Gas",
+    "address": "5491 Highway 236, Upper Kennetcook, Nova Scotia",
+    "lat": 45.202268,
+    "lng": -63.655617,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5297976313",
+    "brand": "McNeill's Shell",
+    "name": "McNeill's Shell",
+    "address": "707 Highway 2, Elmsdale, Nova Scotia",
+    "lat": 44.964706,
+    "lng": -63.508907,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5298236306",
+    "brand": "XTR",
+    "name": "XTR Fuels",
+    "address": "4 Odd Fellows Hall Road, Walton, Nova Scotia",
+    "lat": 45.230113,
+    "lng": -64.005937,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5298257845",
+    "brand": "Belmont Country Store",
+    "name": "Belmont Country Store",
+    "address": "1085 Belmont Road, Belmont, Nova Scotia",
+    "lat": 45.423047,
+    "lng": -63.386784,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5298257846",
+    "brand": "Coast Gas",
+    "name": "Coast Gas",
+    "address": "1242 Plains Road, Debert, Nova Scotia",
+    "lat": 45.436487,
+    "lng": -63.456895,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5298265268",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "282 Pictou Road, Bible Hill, Nova Scotia",
+    "lat": 45.381067,
+    "lng": -63.240762,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5298265269",
+    "brand": "Canadian Tire",
+    "name": "Canadian Tire",
+    "address": "104 Main Street, Truro, Nova Scotia",
+    "lat": 45.371869,
+    "lng": -63.2699,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5298265270",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "30 Main Street, Truro, Nova Scotia",
+    "lat": 45.369005,
+    "lng": -63.272104,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5298285377",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "4036 Gairloch Road, Union Centre, Nova Scotia",
+    "lat": 45.53009,
+    "lng": -62.755088,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5298362186",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "874 Abercrombie Road, New Glasgow, Nova Scotia",
+    "lat": 45.608622,
+    "lng": -62.653994,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5298375895",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "836 East River Road, New Glasgow, Nova Scotia",
+    "lat": 45.572534,
+    "lng": -62.64208,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5298375896",
+    "brand": "V Filling Station",
+    "name": "V Filling Station",
+    "address": "437 Merigomish Road, New Glasgow, Nova Scotia",
+    "lat": 45.582449,
+    "lng": -62.636205,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5298375897",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "322 Bridge Avenue, New Glasgow",
+    "lat": 45.562869,
+    "lng": -62.648319,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5298375901",
+    "brand": "Shell",
+    "name": "Kevin's Service Centre",
+    "address": "2711 Westville Road, New Glasgow, Nova Scotia",
+    "lat": 45.578161,
+    "lng": -62.677557,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5298386047",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "2801 Highway 2, Shubenacadie, Nova Scotia",
+    "lat": 45.08546,
+    "lng": -63.408709,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5298386048",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "2301 Highway 2, Milford Station, Nova Scotia",
+    "lat": 45.054501,
+    "lng": -63.432519,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5298580119",
+    "brand": "Ultramar",
+    "name": "Shell",
+    "address": "7 Treaty Trail, Millbrook, Nova Scotia",
+    "lat": 45.334664,
+    "lng": -63.30422,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5298585810",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "3376 Highway 4, Glenholme, Nova Scotia",
+    "lat": 45.404013,
+    "lng": -63.535387,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5298589090",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "3554 Highway 209, Advocate Harbour, Nova Scotia",
+    "lat": 45.339053,
+    "lng": -64.786354,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5298598022",
+    "brand": "Gulf",
+    "name": "Gulf",
+    "address": "8604 Main Street, Alma, New Brunswick",
+    "lat": 45.600877,
+    "lng": -64.946096,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5298599306",
+    "brand": "Fuel Service",
+    "name": "Fuel Service",
+    "address": "2200 Highway 246, Oliver, Nova Scotia",
+    "lat": 45.656421,
+    "lng": -63.328894,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5298599801",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "389 Main Street, Tatamagouche, Nova Scotia",
+    "lat": 45.707419,
+    "lng": -63.284407,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5298599802",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "1744 Highway 6, Tatamagouche, Nova Scotia",
+    "lat": 45.723016,
+    "lng": -63.311647,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5298601797",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "10367 Durham Street, Pugwash, Nova Scotia",
+    "lat": 45.850684,
+    "lng": -63.655815,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5298601798",
+    "brand": "Wilson's Gas Station",
+    "name": "Wilson's Gas Station",
+    "address": "10193 Durham Street, Pugwash, Nova Scotia",
+    "lat": 45.849877,
+    "lng": -63.661866,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5298601799",
+    "brand": "Wilsons",
+    "name": "Wilsons",
+    "address": "7668 Highway 6, Port Howe, Nova Scotia",
+    "lat": 45.863387,
+    "lng": -63.762846,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5299314640",
+    "brand": "Wilsons",
+    "name": "Wilsons",
+    "address": "13415 Highway 4, Wentworth, Nova Scotia",
+    "lat": 45.662478,
+    "lng": -63.549537,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5299359661",
+    "brand": "XTR",
+    "name": "XTR",
+    "address": "88 McGee Street, Springhill, Nova Scotia",
+    "lat": 45.640732,
+    "lng": -64.065831,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5299376826",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "139 Victoria Street East, Amherst, Nova Scotia",
+    "lat": 45.835571,
+    "lng": -64.211253,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5299384385",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "4 Cattail Ridge, Sackville, New Brunswick",
+    "lat": 45.894315,
+    "lng": -64.351253,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5299384386",
+    "brand": "XTR",
+    "name": "XTR",
+    "address": "6 Cherry Burton Road, Dorchester, New Brunswick",
+    "lat": 45.887118,
+    "lng": -64.498294,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5300882192",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "767 North Napan Road, Miramichi, New Brunswick",
+    "lat": 47.006429,
+    "lng": -65.41969,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5300882193",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "189 King Street, Miramichi, New Brunswick",
+    "lat": 47.019588,
+    "lng": -65.442552,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5300882194",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "186 King Street, Miramichi, New Brunswick",
+    "lat": 47.019881,
+    "lng": -65.444827,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5300882195",
+    "brand": "Canadian Tire",
+    "name": "Canadian Tire",
+    "address": "105 Duke Street, Miramichi, New Brunswick",
+    "lat": 47.028775,
+    "lng": -65.470619,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5300882196",
+    "brand": "Papa Joe's",
+    "name": "Papa Joe's",
+    "address": "59 Nelson Street, Miramichi, New Brunswick",
+    "lat": 46.978715,
+    "lng": -65.548629,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5300882197",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "1050 1050 Water St, Miramichi, New Brunswick",
+    "lat": 47.015287,
+    "lng": -65.50636,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5300882198",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "2325 King George Highway, Miramichi, New Brunswick",
+    "lat": 47.025333,
+    "lng": -65.502167,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5300882199",
+    "brand": "Co-op",
+    "name": "Co-op",
+    "address": "100 Coughlan Street, Miramichi, New Brunswick",
+    "lat": 46.984593,
+    "lng": -65.539949,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5300882200",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "1709 King George Highway, Miramichi, New Brunswick",
+    "lat": 47.021483,
+    "lng": -65.533573,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5300904581",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "1765 Route 425, Sunny Corner",
+    "lat": 46.945794,
+    "lng": -65.814527,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5300908847",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "101 King George Highway, Miramichi, New Brunswick",
+    "lat": 46.973909,
+    "lng": -65.586898,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5300908848",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "247 Williamstown Road, Miramichi, New Brunswick",
+    "lat": 46.922948,
+    "lng": -65.653227,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5300908849",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "35 Route 425, Eel Ground, New Brunswick",
+    "lat": 46.969026,
+    "lng": -65.627158,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5300908850",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "363 King George Highway, Miramichi, New Brunswick",
+    "lat": 46.989668,
+    "lng": -65.575163,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5300917402",
+    "brand": "Route 118 Convenience",
+    "name": "Route 118 Convenience",
+    "address": "1777 Route 118, Doyles Brook",
+    "lat": 46.829921,
+    "lng": -65.76155,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5300917403",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "3179 Route 108, Renous, New Brunswick",
+    "lat": 46.810853,
+    "lng": -65.816817,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5300961650",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "3576 Route 10, Albrights Corner",
+    "lat": 46.021915,
+    "lng": -66.190304,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5301512825",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "11107 Rue Principale, Rogersville, New Brunswick",
+    "lat": 46.731467,
+    "lng": -65.426171,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5301512953",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "1370 Chemin Saint-Ignace, Saint-Ignace, New Brunswick",
+    "lat": 46.708459,
+    "lng": -65.047977,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5302078256",
+    "brand": "Fast Gas",
+    "name": "Fast Gas",
+    "address": "3823 Route 115, Notre-Dame, New Brunswick",
+    "lat": 46.303779,
+    "lng": -64.737003,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5302089784",
+    "brand": "Federated Co-operatives",
+    "name": "Co-Op",
+    "address": "191 Irving Boulevard, Bouctouche, New Brunswick",
+    "lat": 46.464063,
+    "lng": -64.73487,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5302089785",
+    "brand": "Wilsons",
+    "name": "Wilsons",
+    "address": "14 Reserve Road, Bouctouche, New Brunswick",
+    "lat": 46.454142,
+    "lng": -64.761745,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5302095694",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "6102 Route 134, Bouctouche, New Brunswick",
+    "lat": 46.445406,
+    "lng": -64.685063,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5302098544",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "2748 Route 515, Sainte-Marie-de-Kent, New Brunswick",
+    "lat": 46.402888,
+    "lng": -64.844398,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5302098545",
+    "brand": "XTR",
+    "name": "XTR",
+    "address": "2310 Route 515, Sainte-Marie-de-Kent, New Brunswick",
+    "lat": 46.416529,
+    "lng": -64.82727,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5302107691",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "333 Rue Main, Shediac, New Brunswick",
+    "lat": 46.218886,
+    "lng": -64.544559,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5302118137",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "2657 Chemin Acadie, Cap-Pele",
+    "lat": 46.214882,
+    "lng": -64.269805,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5302118138",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "2660 Chemin Acadie, Cap-Pele",
+    "lat": 46.21542,
+    "lng": -64.269743,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5302118139",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "2252 Acadie Road, Cap-Pele",
+    "lat": 46.221445,
+    "lng": -64.321218,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5302121134",
+    "brand": "Rite Stop",
+    "name": "Rite Stop",
+    "address": "2030 Shediac Road, Moncton, New Brunswick",
+    "lat": 46.147753,
+    "lng": -64.672815,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5302124351",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "603 Rue Centrale, Memramcook, New Brunswick",
+    "lat": 45.973348,
+    "lng": -64.565758,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5302124352",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "143 Ch La Vallee, Memramcook, New Brunswick",
+    "lat": 45.998413,
+    "lng": -64.571074,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5302126586",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "2995 Main Street, Hillsborough, New Brunswick",
+    "lat": 45.911906,
+    "lng": -64.637805,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5302334274",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "878 Route 845, Kingston",
+    "lat": 45.503032,
+    "lng": -65.975126,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5302347171",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "588 Main Street, Hampton, New Brunswick",
+    "lat": 45.523827,
+    "lng": -65.829173,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5302372242",
+    "brand": "Federated Co-operatives",
+    "name": "Co-Op",
+    "address": "25 Union Street, Sussex",
+    "lat": 45.719257,
+    "lng": -65.518188,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5302372243",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "210 Main Street, Sussex, New Brunswick",
+    "lat": 45.724844,
+    "lng": -65.526408,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5302373239",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "13502 Route 10, Berwick",
+    "lat": 45.778996,
+    "lng": -65.598392,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5302374173",
+    "brand": "Rite Stop",
+    "name": "Rite Stop",
+    "address": "1092 Route 705, Wickham",
+    "lat": 45.644926,
+    "lng": -66.072335,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5302398875",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "11 Smith Street, Petitcodiac, New Brunswick",
+    "lat": 45.931751,
+    "lng": -65.16862,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5302509792",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "2870 Mackay Highway, Rothesay",
+    "lat": 45.375483,
+    "lng": -65.98084,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5302509796",
+    "brand": "Canadian Tire",
+    "name": "Canadian Tire",
+    "address": "162 Hampton Road, Rothesay",
+    "lat": 45.402633,
+    "lng": -65.972788,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5302509797",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "1700 Rothesay Road, Saint John",
+    "lat": 45.347452,
+    "lng": -66.017547,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5302510572",
+    "brand": "Wilsons",
+    "name": "Wilsons",
+    "address": "1385 Bridge Drive, Cambridge-Narrows",
+    "lat": 45.82644,
+    "lng": -65.939606,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5304734782",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "3295 Mountain Road, Moncton, New Brunswick",
+    "lat": 46.132619,
+    "lng": -64.909163,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5304745853",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "1535 Route 114, Lower Coverdale, New Brunswick",
+    "lat": 46.022855,
+    "lng": -64.71123,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5304745855",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "662 Salisbury Road, Moncton, New Brunswick",
+    "lat": 46.06245,
+    "lng": -64.844524,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5304756325",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "",
+    "lat": 45.252094,
+    "lng": -66.098821,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5304756326",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "",
+    "lat": 45.256679,
+    "lng": -66.099785,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5304756328",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "217 River Valley Drive, Grand Bay",
+    "lat": 45.303261,
+    "lng": -66.195328,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5316560577",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "",
+    "lat": 46.242266,
+    "lng": -60.232112,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5333278121",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "",
+    "lat": 45.610615,
+    "lng": -62.00111,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5757452805",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "",
+    "lat": 44.258313,
+    "lng": -66.129682,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5759631194",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "220 Victoria Road, Dartmouth, Nova Scotia",
+    "lat": 44.677421,
+    "lng": -63.580143,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5856736432",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "126 Main Street, Rexton, New Brunswick",
+    "lat": 46.646799,
+    "lng": -64.87533,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5897208491",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "",
+    "lat": 45.942211,
+    "lng": -65.831859,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-5897208492",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 45.942213,
+    "lng": -65.831375,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-6320895932",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "30 Damascus Road, Bedford, Nova Scotia",
+    "lat": 44.750076,
+    "lng": -63.639369,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-6597633571",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "1622 Sackville Drive, Middle Sackville, Nova Scotia",
+    "lat": 44.794538,
+    "lng": -63.722941,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-6817646612",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "",
+    "lat": 45.737268,
+    "lng": -65.501547,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-6892598555",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "Nova Scotia",
+    "lat": 45.395522,
+    "lng": -63.207983,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-7152612963",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "2200 Hammonds Plains Road, Hammonds Plains, Nova Scotia",
+    "lat": 44.735018,
+    "lng": -63.791482,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-7515666124",
+    "brand": "Irving",
+    "name": "Sobeys Fast Fuel",
+    "address": "173 Herring Cove Road, Halifax, Nova Scotia",
+    "lat": 44.626057,
+    "lng": -63.617273,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-7613431900",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "975 Wilkinson Avenue, Dartmouth, Nova Scotia",
+    "lat": 44.71039,
+    "lng": -63.568811,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-7638531889",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "1611 Bedford Highway, Bedford, Nova Scotia",
+    "lat": 44.734866,
+    "lng": -63.654866,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-7985655478",
+    "brand": "Irving Oil",
+    "name": "Old Town",
+    "address": "",
+    "lat": 45.301392,
+    "lng": -65.996783,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-8089701765",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "",
+    "lat": 44.554008,
+    "lng": -64.325919,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-8542956238",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "319 Wentworth Road, Windsor, Nova Scotia",
+    "lat": 44.992147,
+    "lng": -64.11276,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-8607317483",
+    "brand": "Wilsons Gas Stops",
+    "name": "Wilsons",
+    "address": "",
+    "lat": 44.67743,
+    "lng": -63.591518,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-8612132966",
+    "brand": "Needs Fast Fuel",
+    "name": "Needs Fast Fuel",
+    "address": "",
+    "lat": 45.248522,
+    "lng": -66.102859,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-8858786294",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "540 Granville Street, Bridgetown, Nova Scotia",
+    "lat": 44.845841,
+    "lng": -65.269129,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-8920705229",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "",
+    "lat": 45.041981,
+    "lng": -64.734668,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-8920705230",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "",
+    "lat": 45.042053,
+    "lng": -64.73518,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-8999738954",
+    "brand": "L’sitkuk Gas Bar",
+    "name": "L’sitkuk Gas Bar",
+    "address": "185 Reservation Road, Bear River, Nova Scotia",
+    "lat": 44.559204,
+    "lng": -65.630059,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-9042625518",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "Prince Edward Island",
+    "lat": 46.415501,
+    "lng": -63.291665,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-9104870110",
+    "brand": "Wilsons",
+    "name": "Wilsons",
+    "address": "",
+    "lat": 45.20679,
+    "lng": -66.170392,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-9208644816",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "3600 Dutch Village Road, Halifax, Nova Scotia",
+    "lat": 44.657554,
+    "lng": -63.63274,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-9223567651",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "",
+    "lat": 45.28723,
+    "lng": -66.079599,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-9254771613",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "389 Bedford Highway, Halifax, Nova Scotia",
+    "lat": 44.683624,
+    "lng": -63.660571,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-9353993030",
+    "brand": "Esso",
+    "name": "Hogan Court Esso",
+    "address": "56 Hogan Court, Bedford, Nova Scotia",
+    "lat": 44.696237,
+    "lng": -63.690939,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-9397333111",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "",
+    "lat": 46.668068,
+    "lng": -64.867076,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-9652579535",
+    "brand": "Irving Oil",
+    "name": "Irving Oil",
+    "address": "",
+    "lat": 45.45551,
+    "lng": -66.341999,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-9943824435",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "",
+    "lat": 45.649122,
+    "lng": -61.4391,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-9970578318",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "498 Route 111, Willow Grove",
+    "lat": 45.332822,
+    "lng": -65.839049,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-10028636522",
+    "brand": "XTR",
+    "name": "Xtr",
+    "address": "",
+    "lat": 45.1762,
+    "lng": -63.722432,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-10069871792",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 44.315202,
+    "lng": -64.565156,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-10091195673",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "4793 Highway 1, Granville Ferry, Nova Scotia",
+    "lat": 44.763682,
+    "lng": -65.499134,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-10170430220",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "33 Cow Bay Road, Eastern Passage, Nova Scotia",
+    "lat": 44.611899,
+    "lng": -63.491982,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-10257992757",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 44.584071,
+    "lng": -64.662505,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-10257992758",
+    "brand": "Mader's Clover Farm Supermarket",
+    "name": "Wilsons Gas Stop",
+    "address": "",
+    "lat": 44.583888,
+    "lng": -64.662521,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-10286197635",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 45.332911,
+    "lng": -66.020599,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-10679926539",
+    "brand": "Petro Canada",
+    "name": "Petro Canada",
+    "address": "",
+    "lat": 45.609318,
+    "lng": -61.620329,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-10724707049",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "",
+    "lat": 45.367955,
+    "lng": -63.316435,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-10740009837",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "",
+    "lat": 45.251263,
+    "lng": -66.099782,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-10923300722",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "",
+    "lat": 45.352723,
+    "lng": -65.542904,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-10931579118",
+    "brand": "Race Trac",
+    "name": "Race Trac",
+    "address": "",
+    "lat": 45.743337,
+    "lng": -64.74004,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-10931869139",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "",
+    "lat": 46.217716,
+    "lng": -64.299918,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-10940213743",
+    "brand": "Caper Gas",
+    "name": "Caper Gas",
+    "address": "",
+    "lat": 46.642612,
+    "lng": -60.404228,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-11018936740",
+    "brand": "Mobil",
+    "name": "Mobil",
+    "address": "128 South Albion Street, Amherst, Nova Scotia",
+    "lat": 45.814745,
+    "lng": -64.203193,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-11018954598",
+    "brand": "Mobil",
+    "name": "Mobil",
+    "address": "3627 Joseph Howe Drive, Halifax, Nova Scotia",
+    "lat": 44.658388,
+    "lng": -63.62874,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-11018954601",
+    "brand": "Mobil",
+    "name": "Mobil",
+    "address": "1145 Barrington Street, Halifax, Nova Scotia",
+    "lat": 44.638891,
+    "lng": -63.569552,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-11084635754",
+    "brand": "Gulf",
+    "name": "Gulf",
+    "address": "",
+    "lat": 45.962505,
+    "lng": -63.883625,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-11185203420",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "",
+    "lat": 45.2568,
+    "lng": -66.100738,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-11196072913",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 43.834501,
+    "lng": -66.086049,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-11225916804",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "1808 Highway 14, Vaughan, Nova Scotia",
+    "lat": 44.841045,
+    "lng": -64.230411,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-11278628915",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "7686 Highway 7, Musquodoboit Harbour, Nova Scotia",
+    "lat": 44.784499,
+    "lng": -63.150411,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-11306260881",
+    "brand": "Federated Co-operatives",
+    "name": "Co-op",
+    "address": "5477 Highway 289, Upper Stewiacke, Nova Scotia",
+    "lat": 45.224295,
+    "lng": -62.990937,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-11606446523",
+    "brand": "Fast Fuel",
+    "name": "Fast Fuel",
+    "address": "",
+    "lat": 45.722927,
+    "lng": -65.529116,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-11699344563",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "",
+    "lat": 44.646564,
+    "lng": -63.67394,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-11802099077",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 46.093692,
+    "lng": -64.692884,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-11849602477",
+    "brand": "XTR",
+    "name": "XTR",
+    "address": "",
+    "lat": 45.054433,
+    "lng": -63.763698,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-11870465818",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "4207 Loch Lomond Road, Saint John",
+    "lat": 45.33031,
+    "lng": -65.892268,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-12133255251",
+    "brand": "ESSO",
+    "name": "ESSO",
+    "address": "86 Bayside Road, Afton, Nova Scotia",
+    "lat": 45.593115,
+    "lng": -61.740927,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-12346337490",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "5 Plaza Boulevard, Moncton, New Brunswick",
+    "lat": 46.114298,
+    "lng": -64.826273,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-12346339127",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "151 Horsman Road, Moncton, New Brunswick",
+    "lat": 46.098523,
+    "lng": -64.859544,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-12555939358",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "",
+    "lat": 45.368054,
+    "lng": -63.31441,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-12557000599",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "",
+    "lat": 45.253878,
+    "lng": -63.279791,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-12619870301",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "4701 Route 134",
+    "lat": 46.340011,
+    "lng": -64.619269,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-13322700109",
+    "brand": "Coast Gas",
+    "name": "Coast Gas",
+    "address": "",
+    "lat": 45.644321,
+    "lng": -62.550659,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-13326297334",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "1971 Highway 6, River John, Nova Scotia",
+    "lat": 45.75633,
+    "lng": -63.050026,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-13369919280",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "7151 Chebucto Road, Halifax, Nova Scotia",
+    "lat": 44.642591,
+    "lng": -63.619968,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-13384215412",
+    "brand": "Coast Gas",
+    "name": "Coast Gas",
+    "address": "",
+    "lat": 46.607768,
+    "lng": -63.866835,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-13670507037",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "466 Aldershot Road, North Kentville, Nova Scotia",
+    "lat": 45.091643,
+    "lng": -64.501121,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-13809836472",
+    "brand": "Sobeys",
+    "name": "Fast Fuel",
+    "address": "639R Highway 7, Westphal, Nova Scotia",
+    "lat": 44.695117,
+    "lng": -63.497734,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-13831381895",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "646 Highway 7, Westphal, Nova Scotia",
+    "lat": 44.695052,
+    "lng": -63.496554,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-13988798102",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "161 Chemin Mapleton Road",
+    "lat": 46.111413,
+    "lng": -64.824148,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-14031511902",
+    "brand": "Costco Gas Station",
+    "name": "Costco Gas Station",
+    "address": "140 Granite Drive",
+    "lat": 46.129401,
+    "lng": -64.776003,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-14045860001",
+    "brand": "Sobeys",
+    "name": "Fast Fuel",
+    "address": "130 North Foord Street, Stellarton, Nova Scotia",
+    "lat": 45.570335,
+    "lng": -62.659851,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-14095038501",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "42 Shemogue Road",
+    "lat": 46.052899,
+    "lng": -64.09352,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-14098037354",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "134 North Foord Street, Stellarton, Nova Scotia",
+    "lat": 45.569629,
+    "lng": -62.660195,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-14122496910",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "",
+    "lat": 44.643739,
+    "lng": -63.603535,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-14334972446",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "",
+    "lat": 45.348187,
+    "lng": -65.555287,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-14370694715",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "232 Wentworth Road, Windsor, Nova Scotia",
+    "lat": 44.990116,
+    "lng": -64.115693,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-node-14375929039",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "Prince Edward Island",
+    "lat": 46.35636,
+    "lng": -62.259785,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-39700232",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "2 Stratford Road, Stratford, Prince Edward Island",
+    "lat": 46.229206,
+    "lng": -63.100548,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-69319153",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "503 Old Sambro Road, Halifax, Nova Scotia",
+    "lat": 44.594172,
+    "lng": -63.638934,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-71697422",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 46.130639,
+    "lng": -64.882711,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-98830044",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "116 Wyse Road, Dartmouth, Nova Scotia",
+    "lat": 44.670644,
+    "lng": -63.577725,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-121344005",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "1036 Mountain Road, Moncton, New Brunswick",
+    "lat": 46.10387,
+    "lng": -64.818664,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-121347059",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "Moncton",
+    "lat": 46.103191,
+    "lng": -64.817475,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-121350578",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "884 Mountain Road, Moncton, New Brunswick",
+    "lat": 46.100825,
+    "lng": -64.811711,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-121475446",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "1515 Mountain Road, Moncton, New Brunswick",
+    "lat": 46.114683,
+    "lng": -64.837072,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-121476855",
+    "brand": "Quick Mart",
+    "name": "Quick Mart",
+    "address": "Moncton",
+    "lat": 46.111472,
+    "lng": -64.823933,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-126009318",
+    "brand": "Mobil",
+    "name": "Mobil",
+    "address": "165 Main Street, Moncton, New Brunswick",
+    "lat": 46.092688,
+    "lng": -64.766475,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-130301832",
+    "brand": "Superstore Gas Bar",
+    "name": "Superstore Gas Bar",
+    "address": "470 Main Street, Kingston, Nova Scotia",
+    "lat": 44.985258,
+    "lng": -64.953361,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-164979682",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "",
+    "lat": 45.306168,
+    "lng": -66.195489,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-175673953",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "27 Mason Lane, Elmsdale",
+    "lat": 44.976962,
+    "lng": -63.507274,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-175673955",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "",
+    "lat": 44.976792,
+    "lng": -63.50723,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-175951648",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "",
+    "lat": 45.273423,
+    "lng": -66.076643,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-176598643",
+    "brand": "Irving",
+    "name": "Irving Circle-K",
+    "address": "701 Millidge Avenue, Saint John",
+    "lat": 45.294849,
+    "lng": -66.097722,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-178156929",
+    "brand": "Mobil",
+    "name": "Mobil",
+    "address": "394 Westville Road, New Glasgow, Nova Scotia",
+    "lat": 45.581323,
+    "lng": -62.657891,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-178729551",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "",
+    "lat": 45.299981,
+    "lng": -66.00623,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-178729617",
+    "brand": "Irving Oil",
+    "name": "Irving Oil",
+    "address": "",
+    "lat": 45.298868,
+    "lng": -66.007536,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-179537026",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "112 Main Street West, Saint John",
+    "lat": 45.256422,
+    "lng": -66.095585,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-179835572",
+    "brand": "Mobil",
+    "name": "Mobil",
+    "address": "",
+    "lat": 43.842471,
+    "lng": -66.10147,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-179835578",
+    "brand": "Superstore",
+    "name": "Superstore",
+    "address": "103 Starrs Road, Yarmouth, Nova Scotia",
+    "lat": 43.842663,
+    "lng": -66.101491,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-179856606",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "449 Highway 303, Conway, Nova Scotia",
+    "lat": 44.598796,
+    "lng": -65.770296,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-179856615",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "510 Highway 303, Conway, Nova Scotia",
+    "lat": 44.598378,
+    "lng": -65.771234,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-180006119",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "2986 Fredericton Road, Salisbury, New Brunswick",
+    "lat": 46.05098,
+    "lng": -65.061318,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-180006122",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "2986 Fredericton Road, Salisbury, New Brunswick",
+    "lat": 46.051291,
+    "lng": -65.062032,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-180006124",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "2995 Fredericton Road, Salisbury, New Brunswick",
+    "lat": 46.051208,
+    "lng": -65.059921,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-180354176",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "65 Starrs Road, Yarmouth, Nova Scotia",
+    "lat": 43.844306,
+    "lng": -66.109043,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-180354181",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "632 Main Street, Yarmouth, Nova Scotia",
+    "lat": 43.851682,
+    "lng": -66.114729,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-181684257",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 44.659073,
+    "lng": -63.602041,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-183099842",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "5204R Highway 7, Porters Lake, Nova Scotia",
+    "lat": 44.744233,
+    "lng": -63.284902,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-183322648",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "174 Ochterloney Street, Dartmouth, Nova Scotia",
+    "lat": 44.671004,
+    "lng": -63.563133,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-184622656",
+    "brand": "Needs",
+    "name": "Needs",
+    "address": "",
+    "lat": 45.280484,
+    "lng": -66.035922,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-188997757",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "167 Bristol Avenue, Liverpool, Nova Scotia",
+    "lat": 44.045364,
+    "lng": -64.722618,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-193368173",
+    "brand": "Canadian Tire",
+    "name": "Canadian Tire",
+    "address": "",
+    "lat": 45.249995,
+    "lng": -66.101742,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-194120576",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "4105 Loch Lomond Road, Saint John",
+    "lat": 45.331103,
+    "lng": -65.895808,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-222354381",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "8 Riverside Drive, Charlottetown, Prince Edward Island",
+    "lat": 46.243828,
+    "lng": -63.112714,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-224129974",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "160 Main Street, Dartmouth, Nova Scotia",
+    "lat": 44.682201,
+    "lng": -63.536726,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-232816694",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "13910 Highway 6, Wallace, Nova Scotia",
+    "lat": 45.813506,
+    "lng": -63.473738,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-239463567",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "1167 Highway 1, Grand Pré, Nova Scotia",
+    "lat": 45.103088,
+    "lng": -64.305371,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-239598125",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "1 Jubilee Drive, Stratford, Prince Edward Island",
+    "lat": 46.222893,
+    "lng": -63.086462,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-239783897",
+    "brand": "Canadian Tire",
+    "name": "Canadian Tire",
+    "address": "146 South Albion Street, Amherst, Nova Scotia",
+    "lat": 45.810775,
+    "lng": -64.201691,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-239783901",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "205 South Albion Street, Amherst, Nova Scotia",
+    "lat": 45.813651,
+    "lng": -64.203704,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-239783925",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "213 South Albion Street, Amherst, Nova Scotia",
+    "lat": 45.812113,
+    "lng": -64.202929,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-243757537",
+    "brand": "Irving",
+    "name": "Irving Circle K",
+    "address": "248 Highway 214, Elmsdale",
+    "lat": 44.974996,
+    "lng": -63.507767,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-243757538",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "",
+    "lat": 44.975027,
+    "lng": -63.507462,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-243758492",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "48 Bell Boulevard, Goffs, Nova Scotia",
+    "lat": 44.882319,
+    "lng": -63.520827,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-247137729",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "10095 Highway 1, Greenwich, Nova Scotia",
+    "lat": 45.084846,
+    "lng": -64.397475,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-247283001",
+    "brand": "West Nova Fuels",
+    "name": "West Nova Fuels",
+    "address": "",
+    "lat": 45.085531,
+    "lng": -64.398641,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-251794315",
+    "brand": "Sobeys FastFuel",
+    "name": "Sobeys FastFuel",
+    "address": "",
+    "lat": 45.067018,
+    "lng": -64.451216,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-251794316",
+    "brand": "Sobeys FastFuel",
+    "name": "Sobeys FastFuel",
+    "address": "9138 Commercial Street, New Minas, Nova Scotia",
+    "lat": 45.066823,
+    "lng": -64.451254,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-255422644",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "644 University Avenue, Charlottetown, Prince Edward Island",
+    "lat": 46.263173,
+    "lng": -63.145762,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-264216983",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "8981 Commercial Street, New Minas, Nova Scotia",
+    "lat": 45.068419,
+    "lng": -64.461171,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-264927708",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "5477 Prospect Road, New Minas, Nova Scotia",
+    "lat": 45.056707,
+    "lng": -64.470403,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-290826080",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "11603 Highway 19, Mabou, Nova Scotia",
+    "lat": 46.074148,
+    "lng": -61.386118,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-303411391",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "713 King George Highway, Miramichi, New Brunswick",
+    "lat": 47.00886,
+    "lng": -65.564342,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-305118220",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "",
+    "lat": 45.430847,
+    "lng": -65.94456,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-305480307",
+    "brand": "Needs Fast Fuel",
+    "name": "Needs Fast Fuel",
+    "address": "1 Market Street, Quispamsis",
+    "lat": 45.415408,
+    "lng": -65.946264,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-307763532",
+    "brand": "Sobeys",
+    "name": "FastFuel",
+    "address": "318 Young Street, Truro, Nova Scotia",
+    "lat": 45.352509,
+    "lng": -63.275801,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-307806659",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "7 Robie Street, Truro, Nova Scotia",
+    "lat": 45.36798,
+    "lng": -63.317825,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-309316993",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "301 Elmwood Drive, Moncton, New Brunswick",
+    "lat": 46.113608,
+    "lng": -64.77319,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-314028179",
+    "brand": "Irving",
+    "name": "Irving Gas Station",
+    "address": "1207 Cole Harbour Road, Cole Harbour, Nova Scotia",
+    "lat": 44.673026,
+    "lng": -63.481154,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-321449136",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "85 Harrisville Boulevard, Moncton, New Brunswick",
+    "lat": 46.131399,
+    "lng": -64.728426,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-321520384",
+    "brand": "Needs Fast Fuel",
+    "name": "Needs Fast Fuel",
+    "address": "29 Elmwood Drive, Moncton, New Brunswick",
+    "lat": 46.103512,
+    "lng": -64.773434,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-321520929",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "1410 Elmwood Drive, Moncton, New Brunswick",
+    "lat": 46.149718,
+    "lng": -64.777208,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-321619292",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "64 Rue Champlain, Dieppe, New Brunswick",
+    "lat": 46.093787,
+    "lng": -64.755806,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-321981778",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "660 Elmwood Drive, Moncton, New Brunswick",
+    "lat": 46.12457,
+    "lng": -64.77112,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-324145008",
+    "brand": "Canadian Tire",
+    "name": "Canadian Tire",
+    "address": "165 Main Street, Antigonish, Nova Scotia",
+    "lat": 45.622823,
+    "lng": -61.987458,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-324145010",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "308 Main Street, Antigonish, Nova Scotia",
+    "lat": 45.62271,
+    "lng": -61.992651,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-330397366",
+    "brand": "Canadian Tire",
+    "name": "Canadian Tire Gas Bar",
+    "address": "506 Coverdale Road, Riverview, New Brunswick",
+    "lat": 46.062847,
+    "lng": -64.80783,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-330696506",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "222A Main Street, Sackville, New Brunswick",
+    "lat": 45.908677,
+    "lng": -64.374127,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-332765113",
+    "brand": "Point Park Petro Canada",
+    "name": "Point Park Petro Canada",
+    "address": "500 Hillsborough Road, Riverview",
+    "lat": 46.075015,
+    "lng": -64.763723,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-332979093",
+    "brand": "Circle K",
+    "name": "Circle K",
+    "address": "270 Coverdale Road, Riverview, New Brunswick",
+    "lat": 46.068055,
+    "lng": -64.793532,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-338695150",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "3084 Highway 4, Post Road, Nova Scotia",
+    "lat": 45.612892,
+    "lng": -62.009318,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-338695152",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "3805 Highway 4, Nova Scotia",
+    "lat": 45.613417,
+    "lng": -62.009548,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-338695157",
+    "brand": "Mobil",
+    "name": "Mobil",
+    "address": "6 Market Street, Antigonish, Nova Scotia",
+    "lat": 45.610721,
+    "lng": -62.014872,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-353039207",
+    "brand": "Mobil",
+    "name": "Mobile",
+    "address": "648 Portland Street, Dartmouth, Nova Scotia",
+    "lat": 44.671399,
+    "lng": -63.5256,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-353207118",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "653 Main Street, Sussex, New Brunswick",
+    "lat": 45.722721,
+    "lng": -65.506441,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-353294018",
+    "brand": "Sobeys",
+    "name": "Sobeys Fast Fuel",
+    "address": "",
+    "lat": 45.72562,
+    "lng": -65.530959,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-358577243",
+    "brand": "Sobeys Fast Fuels",
+    "name": "Sobeys Fast Fuels",
+    "address": "543 Portland Street, Dartmouth, Nova Scotia",
+    "lat": 44.671044,
+    "lng": -63.539191,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-358577270",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "600 Portland Street, Dartmouth, Nova Scotia",
+    "lat": 44.670508,
+    "lng": -63.530506,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-361588807",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "Prince Edward Island",
+    "lat": 46.404459,
+    "lng": -62.078362,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-361790173",
+    "brand": "ESSO",
+    "name": "Miller's Murry River Esso",
+    "address": "9440 Main Street South, Murray River, Prince Edward Island",
+    "lat": 46.01274,
+    "lng": -62.609918,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-362395640",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "7227 Rustico Road, North Rustico, Prince Edward Island",
+    "lat": 46.45836,
+    "lng": -63.313598,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-362436753",
+    "brand": "Irving",
+    "name": "Irving Oil",
+    "address": "154 St Peters Road, Sherwood, Prince Edward Island",
+    "lat": 46.26079,
+    "lng": -63.118359,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-362439200",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "59 Victoria Street East, Kensington, Prince Edward Island",
+    "lat": 46.437029,
+    "lng": -63.637157,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-362439203",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "61 Victoria Street West, Kensington, Prince Edward Island",
+    "lat": 46.43688,
+    "lng": -63.637915,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-362800468",
+    "brand": "Shell",
+    "name": "O'Leary Farmer's Co-op Convenience",
+    "address": "505 Main Street, OLeary, Prince Edward Island",
+    "lat": 46.707071,
+    "lng": -64.225832,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-363028239",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "15 Rue Acadie, Bouctouche, New Brunswick",
+    "lat": 46.468772,
+    "lng": -64.713093,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-364017846",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "909 Cole Harbour Road, Cole Harbour, Nova Scotia",
+    "lat": 44.671657,
+    "lng": -63.500123,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-364218827",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "1 rue Acadie, Richibucto",
+    "lat": 46.674151,
+    "lng": -64.868087,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-365591733",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "131 Irving Boulevard, Bouctouche, New Brunswick",
+    "lat": 46.468386,
+    "lng": -64.727596,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-366167020",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "7015 Bayers Road, Halifax, Nova Scotia",
+    "lat": 44.654059,
+    "lng": -63.625023,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-377210608",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "2731 Mountain Road, Moncton, New Brunswick",
+    "lat": 46.133353,
+    "lng": -64.885663,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-388739212",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "230 Euston Street, Charlottetown, Prince Edward Island",
+    "lat": 46.240333,
+    "lng": -63.125436,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-390239174",
+    "brand": "Mobil",
+    "name": "Mobil",
+    "address": "46 Elm Street, Truro, Nova Scotia",
+    "lat": 45.368207,
+    "lng": -63.287213,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-390242210",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "537 Malpeque Road, Winsloe, Prince Edward Island",
+    "lat": 46.292584,
+    "lng": -63.17705,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-390242211",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "",
+    "lat": 46.292747,
+    "lng": -63.176798,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-399460458",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "390 Pleasant Street, Dartmouth, Nova Scotia",
+    "lat": 44.64783,
+    "lng": -63.545797,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-403112716",
+    "brand": "Esso",
+    "name": "Cole Harbour Esso",
+    "address": "908 Cole Harbour Road, Cole Harbour, Nova Scotia",
+    "lat": 44.670818,
+    "lng": -63.499607,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-405122102",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "81 Main Street West, Stewiacke, Nova Scotia",
+    "lat": 45.139773,
+    "lng": -63.360981,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-412031214",
+    "brand": "XTR",
+    "name": "Shane's Service Centre",
+    "address": "2825 Highway 2, Shubenacadie, Nova Scotia",
+    "lat": 45.086826,
+    "lng": -63.407688,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-425187307",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 45.355078,
+    "lng": -63.294319,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-428976289",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "4602 Main Street, Oxford, Nova Scotia",
+    "lat": 45.725439,
+    "lng": -63.879332,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-431659852",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "111 Kearney Lake Road, Halifax, Nova Scotia",
+    "lat": 44.684145,
+    "lng": -63.672327,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-431659855",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "",
+    "lat": 44.683943,
+    "lng": -63.67241,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-438458457",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "15437 Cabot Trail, Cheticamp, Nova Scotia",
+    "lat": 46.636468,
+    "lng": -61.007987,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-440806454",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "13 Blowers Street, North Sydney, Nova Scotia",
+    "lat": 46.211655,
+    "lng": -60.24858,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-442100928",
+    "brand": "Wilsons",
+    "name": "Wilson's GasBar",
+    "address": "655 Sackville Drive, Lower Sackville, Nova Scotia",
+    "lat": 44.769733,
+    "lng": -63.688541,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-443272470",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "220 Cobequid Road, Lower Sackville, Nova Scotia",
+    "lat": 44.760287,
+    "lng": -63.659677,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-445259574",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "86 Truro Heights Connector, Truro, Nova Scotia",
+    "lat": 45.349598,
+    "lng": -63.310873,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-446117080",
+    "brand": "Esso",
+    "name": "Roop's Esso",
+    "address": "638 Highway 2, Brookfield, Nova Scotia",
+    "lat": 45.253902,
+    "lng": -63.280096,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-447026616",
+    "brand": "Esso",
+    "name": "Freemans Esso",
+    "address": "820 Main Street, Kingston, Nova Scotia",
+    "lat": 44.991536,
+    "lng": -64.938685,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-447026654",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "553 Central Avenue, Greenwood, Nova Scotia",
+    "lat": 44.964075,
+    "lng": -64.947682,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-447051565",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "Prince Edward Island",
+    "lat": 46.457978,
+    "lng": -63.328391,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-448536814",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "19782 Route 2, Hunter River, Prince Edward Island",
+    "lat": 46.355561,
+    "lng": -63.349443,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-452123940",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "741 Central Avenue, Greenwood",
+    "lat": 44.96969,
+    "lng": -64.938444,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-452123942",
+    "brand": "Sobeys Fast Fuel",
+    "name": "Sobeys Fast Fuel",
+    "address": "716 Central Avenue, Greenwood, Nova Scotia",
+    "lat": 44.968364,
+    "lng": -64.938696,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-454002413",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "15029 Highway 3, Hebbville, Nova Scotia",
+    "lat": 44.363704,
+    "lng": -64.525279,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-458580117",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "2500 Cowan Street, Westville, Nova Scotia",
+    "lat": 45.576335,
+    "lng": -62.725737,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-459033055",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "22677 Highway 7, Sheet Harbour, Nova Scotia",
+    "lat": 44.919025,
+    "lng": -62.53152,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-460369446",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "3 Walker Drive, Charlottetown, Prince Edward Island",
+    "lat": 46.255164,
+    "lng": -63.113561,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-462241671",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "5210 St Margarets Bay Road, Upper Tantallon, Nova Scotia",
+    "lat": 44.688164,
+    "lng": -63.879989,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-462587890",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "2816 Gottingen Street, Halifax, Nova Scotia",
+    "lat": 44.660024,
+    "lng": -63.595473,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-462852138",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "2113 Highway 1, Falmouth, Nova Scotia",
+    "lat": 44.994338,
+    "lng": -64.148189,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-463338609",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "10 Highfield Park Drive, Dartmouth, Nova Scotia",
+    "lat": 44.690998,
+    "lng": -63.584556,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-467328010",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "219 Pleasant Street, Dartmouth, Nova Scotia",
+    "lat": 44.659375,
+    "lng": -63.551159,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-467342858",
+    "brand": "Coast Gas",
+    "name": "Coast Gas",
+    "address": "200 Pleasant Street, Dartmouth, Nova Scotia",
+    "lat": 44.6604,
+    "lng": -63.55263,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-469211077",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "22512 Highway 7, Sheet Harbour, Nova Scotia",
+    "lat": 44.924196,
+    "lng": -62.539926,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-472439025",
+    "brand": "Needs Convenience",
+    "name": "Fast Fuel",
+    "address": "303A Prince Albert Road, Dartmouth, Nova Scotia",
+    "lat": 44.678804,
+    "lng": -63.5517,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-476151565",
+    "brand": "Canadian Tire",
+    "name": "Canadian Tire Gas+",
+    "address": "566 Main Street, Dartmouth, Nova Scotia",
+    "lat": 44.693072,
+    "lng": -63.500671,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-476157489",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "211 Main Street, Sackville, New Brunswick",
+    "lat": 45.907796,
+    "lng": -64.372561,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-477207610",
+    "brand": "Ultramar",
+    "name": "Ultramar Pipeline Cardlock",
+    "address": "31 Akerley Boulevard, Dartmouth, Nova Scotia",
+    "lat": 44.709347,
+    "lng": -63.606286,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-477396980",
+    "brand": "Petro",
+    "name": "Petro-Pass",
+    "address": "50A Isnor Drive, Dartmouth, Nova Scotia",
+    "lat": 44.705915,
+    "lng": -63.597642,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-478745889",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "229 Countryview Drive, Dartmouth, Nova Scotia",
+    "lat": 44.706701,
+    "lng": -63.563872,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-480211121",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "200 Waverley Road, Dartmouth, Nova Scotia",
+    "lat": 44.692697,
+    "lng": -63.545713,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-483672602",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "72 Cow Bay Road, Eastern Passage, Nova Scotia",
+    "lat": 44.612691,
+    "lng": -63.490137,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-487547232",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "240 Victoria Road, Dartmouth, Nova Scotia",
+    "lat": 44.679355,
+    "lng": -63.583641,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-488083180",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "626 Windmill Road, Dartmouth, Nova Scotia",
+    "lat": 44.698224,
+    "lng": -63.604222,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-488515416",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "Nova Scotia",
+    "lat": 44.6719,
+    "lng": -63.492975,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-488519231",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "4071 Evangeline Trail, Garlands Crossing, Nova Scotia",
+    "lat": 44.974459,
+    "lng": -64.110247,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-489387412",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "475 University Avenue, Charlottetown, Prince Edward Island",
+    "lat": 46.252169,
+    "lng": -63.139519,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-489675436",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "977 Cole Harbour Road, Cole Harbour, Nova Scotia",
+    "lat": 44.671932,
+    "lng": -63.493059,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-490215954",
+    "brand": "Fast Fuels",
+    "name": "Fast Fuels",
+    "address": "639 Highway 7, Westphal, Nova Scotia",
+    "lat": 44.695193,
+    "lng": -63.497635,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-492754662",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "8390 Highway 105, Baddeck, Nova Scotia",
+    "lat": 46.084571,
+    "lng": -60.789505,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-493560202",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "1830 St Margarets Bay Road, Timberlea, Nova Scotia",
+    "lat": 44.645763,
+    "lng": -63.712913,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-497959878",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "",
+    "lat": 46.242603,
+    "lng": -60.231985,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-501714901",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "640 Windmill Road, Dartmouth, Nova Scotia",
+    "lat": 44.698793,
+    "lng": -63.604916,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-503380539",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "150 Victoria Street, Lunenburg, Nova Scotia",
+    "lat": 44.376137,
+    "lng": -64.325565,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-503380556",
+    "brand": "Sobeys Fast Fuel",
+    "name": "Sobeys Fast Fuel",
+    "address": "3660 Hammonds Plains Road, Upper Tantallon, Nova Scotia",
+    "lat": 44.703486,
+    "lng": -63.858702,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-505957110",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "1072 Prince Street, Truro, Nova Scotia",
+    "lat": 45.364012,
+    "lng": -63.267627,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-506255093",
+    "brand": "Wilsons",
+    "name": "Wilsons",
+    "address": "29 Walker Street, Truro, Nova Scotia",
+    "lat": 45.366877,
+    "lng": -63.272459,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-506567633",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "141 Willow Street, Truro, Nova Scotia",
+    "lat": 45.360593,
+    "lng": -63.28899,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-511992847",
+    "brand": "Turner's One Stop",
+    "name": "Turner's One Stop",
+    "address": "59 Hwy 695, Jemseg, New Brunswick",
+    "lat": 45.832772,
+    "lng": -66.105719,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-516283413",
+    "brand": "Canadian Tire",
+    "name": "Canadian Tire",
+    "address": "173 Main Street, Shediac, New Brunswick",
+    "lat": 46.217069,
+    "lng": -64.564454,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-516307136",
+    "brand": "Wilson's Fuels",
+    "name": "Wilson's Fuels",
+    "address": "158 Main Street, Shediac, New Brunswick",
+    "lat": 46.217586,
+    "lng": -64.564756,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-517127070",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "584 Main Street, Shediac, New Brunswick",
+    "lat": 46.224487,
+    "lng": -64.514128,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-517127110",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "644 Main Street, Shediac, New Brunswick",
+    "lat": 46.225864,
+    "lng": -64.507464,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-517326201",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "7815 Highway 14, Brooklyn, Nova Scotia",
+    "lat": 45.006325,
+    "lng": -64.01152,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-517326205",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "7955 Highway 215, Brooklyn, Nova Scotia",
+    "lat": 45.01302,
+    "lng": -64.011355,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-519989912",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "282 Highway 2, Enfield, Nova Scotia",
+    "lat": 44.944231,
+    "lng": -63.535747,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-520379799",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "519 Granville Street, Summerside, Prince Edward Island",
+    "lat": 46.418393,
+    "lng": -63.779529,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-520379803",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "495 Granville Street, Summerside, Prince Edward Island",
+    "lat": 46.416379,
+    "lng": -63.780116,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-529284449",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "330 Dieppe Boulevard, Dieppe, New Brunswick",
+    "lat": 46.104368,
+    "lng": -64.707215,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-529284670",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "429 Adélard-Savoie Boulevard, Dieppe, New Brunswick",
+    "lat": 46.107695,
+    "lng": -64.70793,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-531133558",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "4515 Rue Principale, Saint-Antoine, New Brunswick",
+    "lat": 46.361741,
+    "lng": -64.750526,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-531134138",
+    "brand": "Wilson's",
+    "name": "Wilson's",
+    "address": "",
+    "lat": 46.362237,
+    "lng": -64.751362,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-531472532",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "2 Westwood Boulevard, Upper Tantallon, Nova Scotia",
+    "lat": 44.704967,
+    "lng": -63.855812,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-531741406",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "4 French Village Station Road, Upper Tantallon, Nova Scotia",
+    "lat": 44.690396,
+    "lng": -63.875986,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-541025923",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "47 Wellington Street, Miramichi, New Brunswick",
+    "lat": 47.028769,
+    "lng": -65.468834,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-547033106",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "Prince Edward Island",
+    "lat": 46.81982,
+    "lng": -64.138532,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-547304561",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "25 Capital Drive, Cornwall, Prince Edward Island",
+    "lat": 46.257171,
+    "lng": -63.187846,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-547315887",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "607 South Drive, Summerside, Prince Edward Island",
+    "lat": 46.401311,
+    "lng": -63.809928,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-547316660",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "23357 Trans Canada Highway, Borden-Carleton, Prince Edward Island",
+    "lat": 46.258394,
+    "lng": -63.650981,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-547318325",
+    "brand": "Wilsons",
+    "name": "Wilsons",
+    "address": "1104 Colville Road, North Wiltshire, Prince Edward Island",
+    "lat": 46.289536,
+    "lng": -63.289108,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-547318588",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "62 Anderson Road, Kinkora, Prince Edward Island",
+    "lat": 46.322411,
+    "lng": -63.600465,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-547321240",
+    "brand": "Mobil",
+    "name": "Mobil",
+    "address": "",
+    "lat": 46.393228,
+    "lng": -63.77014,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-547321243",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "671 Water Street East, Summerside, Prince Edward Island",
+    "lat": 46.397588,
+    "lng": -63.763281,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-547321245",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "820 Water Street East, Summerside, Prince Edward Island",
+    "lat": 46.401885,
+    "lng": -63.745136,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-547321620",
+    "brand": "Wilsons",
+    "name": "Wilsons",
+    "address": "60 Long Creek Road, New Dominion, Prince Edward Island",
+    "lat": 46.174927,
+    "lng": -63.243243,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-547321729",
+    "brand": "Irving",
+    "name": "Ingonish Irving Oil",
+    "address": "35683 Cabot Trail, Ingonish, Nova Scotia",
+    "lat": 46.701846,
+    "lng": -60.360611,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-547336695",
+    "brand": "Copper Gas",
+    "name": "Copper Gas",
+    "address": "37718 Cabot Trail, Ingonish Beach, Nova Scotia",
+    "lat": 46.642647,
+    "lng": -60.404411,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-547337220",
+    "brand": "Coast Gas",
+    "name": "Boudreau's",
+    "address": "14582 Cabot Trail, Cheticamp, Nova Scotia",
+    "lat": 46.602468,
+    "lng": -61.018629,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-547337751",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "231 Cranton Cross Road, Margaree Centre, Nova Scotia",
+    "lat": 46.347123,
+    "lng": -60.998969,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-547446693",
+    "brand": "A D Auto Sales and Service",
+    "name": "A D Auto Sales and Service",
+    "address": "4514 Highway 19, Judique, Nova Scotia",
+    "lat": 45.875194,
+    "lng": -61.490051,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-547448927",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "10526 Highway 105, Wagmatcook First Nation, Nova Scotia",
+    "lat": 46.081963,
+    "lng": -60.913324,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-547480288",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "1283 Highway 105, Bras d'Or, Nova Scotia",
+    "lat": 46.253494,
+    "lng": -60.298892,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-547640367",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "",
+    "lat": 46.180512,
+    "lng": -60.017021,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-547667530",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "4620 Shore Road, Eskasoni, Nova Scotia",
+    "lat": 45.943757,
+    "lng": -60.613975,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-547671878",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "12012 Highway 4, St Peter's, Nova Scotia",
+    "lat": 45.683048,
+    "lng": -60.766604,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-547696414",
+    "brand": "Caper Gas",
+    "name": "Caper Gas",
+    "address": "474 Highway 320, Louisdale, Nova Scotia",
+    "lat": 45.607373,
+    "lng": -61.078359,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-547710748",
+    "brand": "Gulf Oil",
+    "name": "Dave's",
+    "address": "4274 Half Island Cove Road, Half Island Cove, Nova Scotia",
+    "lat": 45.346513,
+    "lng": -61.199802,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-547711891",
+    "brand": "XTR",
+    "name": "XTR",
+    "address": "10016 Highway 16, Guysborough",
+    "lat": 45.384565,
+    "lng": -61.504633,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-547717483",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "10125 Highway 4, Monastery, Nova Scotia",
+    "lat": 45.609416,
+    "lng": -61.620064,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-547722165",
+    "brand": "MacDonald's Convenience",
+    "name": "MacDonald's Convenience",
+    "address": "3899 Highway 316, St Andrews",
+    "lat": 45.558718,
+    "lng": -61.890523,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-547733211",
+    "brand": "XTR",
+    "name": "XTR",
+    "address": "3138 Shore Road, Lower Barneys River, Nova Scotia",
+    "lat": 45.667059,
+    "lng": -62.344142,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-547733401",
+    "brand": "XTR",
+    "name": "XTR",
+    "address": "6 Thorburn Road, Greenwood, Nova Scotia",
+    "lat": 45.556283,
+    "lng": -62.574252,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-547734118",
+    "brand": "Mike's Harbour Beach Market",
+    "name": "Mike's Harbour Beach Market",
+    "address": "5169 Little Harbour Road, Little Harbour",
+    "lat": 45.644443,
+    "lng": -62.550639,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-547757916",
+    "brand": "XTR",
+    "name": "XTR",
+    "address": "2720 Main Street, Clark's Harbour, Nova Scotia",
+    "lat": 43.446121,
+    "lng": -65.633637,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-547758213",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "2239 Highway 3, Barrington, Nova Scotia",
+    "lat": 43.566252,
+    "lng": -65.57111,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-547950040",
+    "brand": "XTR",
+    "name": "XTR",
+    "address": "1556 Highway 335, Lower West Pubnico",
+    "lat": 43.637152,
+    "lng": -65.801271,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-547951662",
+    "brand": "Sobeys Fast Fuel",
+    "name": "Sobeys Fast Fuel",
+    "address": "90 Ohio Road, Shelburne",
+    "lat": 43.778283,
+    "lng": -65.338396,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-547955082",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "1630 Highway 103, Sable River, Nova Scotia",
+    "lat": 43.841904,
+    "lng": -65.055117,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-547955516",
+    "brand": "Wilsons",
+    "name": "Wilsons",
+    "address": "7047 Highway 3, Ste-Anne-du-Ruisseau, Nova Scotia",
+    "lat": 43.833272,
+    "lng": -65.921211,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-547964777",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "509 Main Street, Yarmouth, Nova Scotia",
+    "lat": 43.843354,
+    "lng": -66.117746,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-547964781",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "",
+    "lat": 43.842804,
+    "lng": -66.104269,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-547965493",
+    "brand": "XTR",
+    "name": "XTR",
+    "address": "4896 White Point Road, Liverpool",
+    "lat": 44.021979,
+    "lng": -64.723275,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-547967432",
+    "brand": "AFN",
+    "name": "AFN",
+    "address": "5163 Highway 210, Greenfield, Nova Scotia",
+    "lat": 44.268177,
+    "lng": -64.843389,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-548007434",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "9108 Highway 7, Head of Jeddore, Nova Scotia",
+    "lat": 44.778476,
+    "lng": -63.084579,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-548009485",
+    "brand": "Wilsons",
+    "name": "Wilsons",
+    "address": "35 Beech Hill Road, Chester Basin",
+    "lat": 44.554321,
+    "lng": -64.326094,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-548010317",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "16280 Highway 103, Bridgewater, Nova Scotia",
+    "lat": 44.31512,
+    "lng": -64.565343,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-548139616",
+    "brand": "Wilsons",
+    "name": "Wilsons",
+    "address": "1245 River Road, Bear River, Nova Scotia",
+    "lat": 44.575464,
+    "lng": -65.640949,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-548140494",
+    "brand": "Wilsons Fuels",
+    "name": "Wilsons Fuels",
+    "address": "4718 Highway 1, Granville Ferry",
+    "lat": 44.761594,
+    "lng": -65.503177,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-548142920",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "9337 Highway 10, Middleton, Nova Scotia",
+    "lat": 44.926208,
+    "lng": -65.04872,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-548142924",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "1036 Brooklyn Road, Middleton, Nova Scotia",
+    "lat": 44.948253,
+    "lng": -65.090048,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-548144844",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "2079 Highway 1, Auburn, Nova Scotia",
+    "lat": 45.018002,
+    "lng": -64.869272,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-548235267",
+    "brand": "Lakeville General Store (Closed Permanently)",
+    "name": "Lakeville General Store (Closed Permanently)",
+    "address": "6709 Highway 221, Lakeville",
+    "lat": 45.113785,
+    "lng": -64.598245,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-548236367",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "7166 Highway 1, ColdBrook, Nova Scotia",
+    "lat": 45.067389,
+    "lng": -64.56766,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-548237519",
+    "brand": "XTR",
+    "name": "Gaspereau Gas and Convenience",
+    "address": "548 Gaspereau River Road, Gaspereau, Nova Scotia",
+    "lat": 45.067794,
+    "lng": -64.352158,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-548237522",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "",
+    "lat": 45.068478,
+    "lng": -64.468288,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-548239106",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "2742 Highway 325, Wileville",
+    "lat": 44.371905,
+    "lng": -64.53788,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-548239108",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "463 North Street, Bridgewater, Nova Scotia",
+    "lat": 44.391849,
+    "lng": -64.527518,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-548239111",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "2 North Street, Bridgewater, Nova Scotia",
+    "lat": 44.384681,
+    "lng": -64.51501,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-548239113",
+    "brand": "Canadian Tire",
+    "name": "Canadian Tire",
+    "address": "16 Highway 10, Bridgewater, Nova Scotia",
+    "lat": 44.398956,
+    "lng": -64.535302,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-548239383",
+    "brand": "Mader's Clover Farm Supermarket",
+    "name": "Mader's Clover Farm Supermarket",
+    "address": "1383 Barss Corner Road, Lake William",
+    "lat": 44.583985,
+    "lng": -64.662764,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-548241531",
+    "brand": "Petro-Canada",
+    "name": "LakeSide Variety Store",
+    "address": "1808 Highway 14, Vaughan, Nova Scotia",
+    "lat": 44.840911,
+    "lng": -64.230334,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-548241677",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "6121 Highway 1, Ellershouse",
+    "lat": 44.960031,
+    "lng": -63.997918,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-548348341",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "31 Highway 1, Mount Uniacke, Nova Scotia",
+    "lat": 44.845651,
+    "lng": -63.801334,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-548405665",
+    "brand": "Irving",
+    "name": "Irving Oil",
+    "address": "442 Bell Boulevard, Goffs, Nova Scotia",
+    "lat": 44.882132,
+    "lng": -63.520533,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-548436466",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "7349 Highway 354, North Noel Road, Nova Scotia",
+    "lat": 45.222338,
+    "lng": -63.745007,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-548436467",
+    "brand": "Coast Gas",
+    "name": "Coast Gas",
+    "address": "5196 Highway 215, Densmores Mills, Nova Scotia",
+    "lat": 45.302044,
+    "lng": -63.709878,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-548439323",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "6 Highway 336, Upper Musquodoboit, Nova Scotia",
+    "lat": 45.13765,
+    "lng": -62.949711,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-548439887",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "12311 Highway 224, Middle Musquodoboit, Nova Scotia",
+    "lat": 45.043155,
+    "lng": -63.14641,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-548449404",
+    "brand": "Federated Co-operatives",
+    "name": "Co-op",
+    "address": "307 Marsh Street, New Glasgow",
+    "lat": 45.583343,
+    "lng": -62.641374,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-548449405",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "6496 Pictou Landing Road, Pictou Landing, Nova Scotia",
+    "lat": 45.673975,
+    "lng": -62.653328,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-548449409",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "3001 Highway 376, Haliburton, Nova Scotia",
+    "lat": 45.677843,
+    "lng": -62.745624,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-548449413",
+    "brand": "Irving",
+    "name": "Tankstelle Irving",
+    "address": "91 Church Street, Pictou, Nova Scotia",
+    "lat": 45.676794,
+    "lng": -62.713023,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-548450717",
+    "brand": "Sobeys",
+    "name": "Fast Fuel",
+    "address": "119 North Foord Street, Stellarton, Nova Scotia",
+    "lat": 45.573319,
+    "lng": -62.657127,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-548451273",
+    "brand": "Indian Brook Gas Bar",
+    "name": "Indian Brook Gas Bar",
+    "address": "224 Robinson Road, Micmac",
+    "lat": 45.085252,
+    "lng": -63.454192,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-548472158",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "88 Main Street West, Stewiacke, Nova Scotia",
+    "lat": 45.139172,
+    "lng": -63.3623,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-548472261",
+    "brand": "Wilsons",
+    "name": "Keith's Gas Bar (Wilson's)",
+    "address": "945 Willow Street, Millbrook, Nova Scotia",
+    "lat": 45.328719,
+    "lng": -63.289192,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-548473139",
+    "brand": "Wilson's Gas Stop",
+    "name": "Wilson's Gas Stop",
+    "address": "8743 Highway 2, Great Village, Nova Scotia",
+    "lat": 45.416596,
+    "lng": -63.598972,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-548473144",
+    "brand": "Petro-Canada",
+    "name": "Petro Canada",
+    "address": "10639 Highway 2, Masstown, Nova Scotia",
+    "lat": 45.392765,
+    "lng": -63.494473,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-548551676",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "9768 Highway 4, Thomson Station, Nova Scotia",
+    "lat": 45.694827,
+    "lng": -63.771023,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-548555148",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "15549 Highway 2, Springhill Junction, Nova Scotia",
+    "lat": 45.669909,
+    "lng": -64.06883,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-548555153",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "82 Junction Road, Springhill, Nova Scotia",
+    "lat": 45.657677,
+    "lng": -64.060832,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-548555741",
+    "brand": "XTR",
+    "name": "XTR",
+    "address": "3714 Barronsfield Road, River Hebert",
+    "lat": 45.712976,
+    "lng": -64.376816,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-548556836",
+    "brand": "Irving",
+    "name": "Aulac Circle-K Irving",
+    "address": "170 Aulac Road, Aulac, New Brunswick",
+    "lat": 45.870115,
+    "lng": -64.279467,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-548557137",
+    "brand": "Lake's General Store",
+    "name": "Lake's General Store",
+    "address": "1509 Route 955, Murray Corner",
+    "lat": 46.172221,
+    "lng": -63.958227,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-548728915",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "416 Main Street, Doaktown, New Brunswick",
+    "lat": 46.55616,
+    "lng": -66.126653,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-548787254",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "11045 Rue Principale, Rogersville, New Brunswick",
+    "lat": 46.726748,
+    "lng": -65.422442,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-548787323",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "9825 Route 134, Saint-Charles, New Brunswick",
+    "lat": 46.708921,
+    "lng": -64.899794,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-548856277",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "",
+    "lat": 46.206918,
+    "lng": -64.80079,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-548856977",
+    "brand": "Esso",
+    "name": "Tony's Esso",
+    "address": "22 Viaduc Road, Shediac Bridge, New Brunswick",
+    "lat": 46.27744,
+    "lng": -64.579217,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-548858871",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "2223 Rue Amirault, Dieppe, New Brunswick",
+    "lat": 46.054004,
+    "lng": -64.681412,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-548859137",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "2799 Main Street, Hillsborough, New Brunswick",
+    "lat": 45.927045,
+    "lng": -64.648209,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-548870433",
+    "brand": "Harbour One Stop",
+    "name": "Harbour One Stop",
+    "address": "Douglas Harbour, Douglas Harbour",
+    "lat": 45.921523,
+    "lng": -66.098686,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-548885819",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "280 Route 100, Nauwigewauk, New Brunswick",
+    "lat": 45.478393,
+    "lng": -65.886605,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-548886449",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "1387 Route 124, Midland, New Brunswick",
+    "lat": 45.661416,
+    "lng": -65.796524,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-548886611",
+    "brand": "Norton One Stop",
+    "name": "Norton One Stop",
+    "address": "NB-1 Exit 175, Norton",
+    "lat": 45.635654,
+    "lng": -65.692471,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-548889000",
+    "brand": "Irving",
+    "name": "McCready's Irving",
+    "address": "10995 Route 10, Coles Island",
+    "lat": 45.942395,
+    "lng": -65.831852,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-548889206",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "",
+    "lat": 46.174183,
+    "lng": -65.882921,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-548892147",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "16 Smith Street, Petitcodiac, New Brunswick",
+    "lat": 45.932688,
+    "lng": -65.167726,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-548892153",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "11 Smith Street, Petitcodiac, New Brunswick",
+    "lat": 45.931593,
+    "lng": -65.168836,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-548905210",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "174 Hampton Road, Quispamsis",
+    "lat": 45.404001,
+    "lng": -65.971013,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-548905212",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "89 Marr Road, Rothesay",
+    "lat": 45.390362,
+    "lng": -65.968117,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-548905215",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "126 French Village Road, Rothesay",
+    "lat": 45.385189,
+    "lng": -65.931672,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-548905217",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "8 Millenium Drive, Quispamsis",
+    "lat": 45.417782,
+    "lng": -65.943023,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-548905316",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "1649 Route 102, Gagetown, New Brunswick",
+    "lat": 45.821956,
+    "lng": -66.213068,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-548905581",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 46.027995,
+    "lng": -65.038286,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-548911663",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "378 Route 102, Burton, New Brunswick",
+    "lat": 45.874143,
+    "lng": -66.377301,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-549150383",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "2600 Mountain Road, Moncton, New Brunswick",
+    "lat": 46.130325,
+    "lng": -64.881739,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-549151072",
+    "brand": "Needs Fast Fuel",
+    "name": "Needs Fast Fuel",
+    "address": "500 Pinewood Road, Riverview",
+    "lat": 46.052498,
+    "lng": -64.797279,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-549151078",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "748 Coverdale Road, Riverview, New Brunswick",
+    "lat": 46.059953,
+    "lng": -64.819481,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-549151086",
+    "brand": "Shell",
+    "name": "Shell Station",
+    "address": "1017 Coverdale Road, Riverview, New Brunswick",
+    "lat": 46.047975,
+    "lng": -64.84709,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-552388101",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "",
+    "lat": 45.610571,
+    "lng": -62.001506,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-552468965",
+    "brand": "Muin Gas",
+    "name": "Muin Gas",
+    "address": "183 Castle Bay Road, Eskasoni",
+    "lat": 45.927481,
+    "lng": -60.652138,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-553291983",
+    "brand": "Wilsons Gas Stops",
+    "name": "Wilsons Gas Stops",
+    "address": "",
+    "lat": 46.092108,
+    "lng": -64.777519,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-556816427",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "100 Shediac Road, Moncton, New Brunswick",
+    "lat": 46.102655,
+    "lng": -64.7637,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-557058787",
+    "brand": "Canadian Tire",
+    "name": "Canadian Tire Gas plus",
+    "address": "",
+    "lat": 46.096763,
+    "lng": -64.75627,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-572752739",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "",
+    "lat": 46.22677,
+    "lng": -64.502018,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-578173488",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "365 Elmwood Drive, Moncton, New Brunswick",
+    "lat": 46.115797,
+    "lng": -64.772295,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-590210364",
+    "brand": "Bluewave Energy",
+    "name": "Bluewave Energy",
+    "address": "9120 Highway 224, Greenwood, Nova Scotia",
+    "lat": 45.122081,
+    "lng": -62.983079,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-591922897",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "2599 Rocky Lake Drive, Waverley",
+    "lat": 44.785385,
+    "lng": -63.598015,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-598996152",
+    "brand": "Sobeys",
+    "name": "Sobeys Fast Fuel",
+    "address": "1985 Mountain Road, Moncton, New Brunswick",
+    "lat": 46.123507,
+    "lng": -64.855116,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-599172732",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "20 Lonsdale Drive, Moncton, New Brunswick",
+    "lat": 46.120994,
+    "lng": -64.847697,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-599481127",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "11 Park Street, Kentville, Nova Scotia",
+    "lat": 45.077991,
+    "lng": -64.504736,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-601777956",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "9319 Commercial Street, New Minas, Nova Scotia",
+    "lat": 45.069911,
+    "lng": -64.441495,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-612045209",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "15 Shadowave Drive, Salisbury",
+    "lat": 46.047819,
+    "lng": -65.05739,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-612377422",
+    "brand": "Irving Oil",
+    "name": "Thimot's Irving",
+    "address": "",
+    "lat": 44.205727,
+    "lng": -66.14013,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-613873543",
+    "brand": "Comeau Fuels (commercial only)",
+    "name": "Comeau Fuels (commercial only)",
+    "address": "",
+    "lat": 44.259552,
+    "lng": -66.129114,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-614220469",
+    "brand": "Federated Co-operatives",
+    "name": "COOP",
+    "address": "",
+    "lat": 46.655281,
+    "lng": -64.755186,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-615091025",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "505 Edinburgh Drive, Moncton, New Brunswick",
+    "lat": 46.086428,
+    "lng": -64.838938,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-627782342",
+    "brand": "Sobeys",
+    "name": "Sobeys",
+    "address": "",
+    "lat": 46.239724,
+    "lng": -60.09511,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-633072773",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "",
+    "lat": 46.19708,
+    "lng": -59.957883,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-634437079",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "472 Pleasant Drive, Minto",
+    "lat": 46.072953,
+    "lng": -66.060334,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-635052483",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 46.071365,
+    "lng": -66.063726,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-639782360",
+    "brand": "Wilsons",
+    "name": "Wilsons",
+    "address": "",
+    "lat": 45.638096,
+    "lng": -60.930391,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-657742761",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "1615 Route de Shédiac / Shediac Road, Moncton, New Brunswick",
+    "lat": 46.127811,
+    "lng": -64.699616,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-658461449",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "Riverview",
+    "lat": 46.06811,
+    "lng": -64.793851,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-658461465",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "414 Coverdale Road, Riverview, New Brunswick",
+    "lat": 46.06524,
+    "lng": -64.799475,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-672755187",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "800 Boulevard Dieppe, Dieppe, New Brunswick",
+    "lat": 46.093704,
+    "lng": -64.69279,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-673021982",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "Dieppe",
+    "lat": 46.085429,
+    "lng": -64.733243,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-673970629",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "20 Cabela Court, Moncton, New Brunswick",
+    "lat": 46.127105,
+    "lng": -64.832291,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-673971381",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "595 Lady Ada Boulevard, Moncton, New Brunswick",
+    "lat": 46.125588,
+    "lng": -64.830121,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-674013469",
+    "brand": "Petro-Canada",
+    "name": "Petro Canada",
+    "address": "Moncton",
+    "lat": 46.076327,
+    "lng": -64.802559,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-674013588",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "",
+    "lat": 46.07527,
+    "lng": -64.808112,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-682443759",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "",
+    "lat": 45.56284,
+    "lng": -62.64821,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-687352926",
+    "brand": "Fas Gas Plus",
+    "name": "Fas Gas Plus",
+    "address": "2525 Westville Road, Westville Road, Nova Scotia",
+    "lat": 45.574655,
+    "lng": -62.689307,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-702843202",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 46.600597,
+    "lng": -64.995554,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-727496832",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "11 Route 890, Four Corners",
+    "lat": 45.736412,
+    "lng": -65.500014,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-736220804",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "Nova Scotia",
+    "lat": 45.395807,
+    "lng": -63.20809,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-758210894",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "",
+    "lat": 46.724676,
+    "lng": -65.833149,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-758210895",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "59 Main Street, Blackville, New Brunswick",
+    "lat": 46.724687,
+    "lng": -65.833395,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-765816408",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "2616 Highway 3, Pubnico, Nova Scotia",
+    "lat": 43.707264,
+    "lng": -65.777921,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-768270245",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "4049 Eastern Avenue, Parrsboro, Nova Scotia",
+    "lat": 45.405522,
+    "lng": -64.325513,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-768411296",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "369 Main Street, Middleton, Nova Scotia",
+    "lat": 44.94363,
+    "lng": -65.067021,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-804512594",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "291 Highway 214, Elmsdale",
+    "lat": 44.980344,
+    "lng": -63.508651,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-819273284",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "45 Sweetgrass Road, Lockhartville, Nova Scotia",
+    "lat": 45.068589,
+    "lng": -64.220218,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-831853702",
+    "brand": "Irving",
+    "name": "Irving 24",
+    "address": "",
+    "lat": 46.176679,
+    "lng": -65.880903,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-845193220",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "Prince Edward Island",
+    "lat": 46.261486,
+    "lng": -63.168182,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-850939515",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "63 Main Street, Souris, Prince Edward Island",
+    "lat": 46.355392,
+    "lng": -62.25599,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-852042865",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 45.306016,
+    "lng": -65.984902,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-854686651",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "",
+    "lat": 45.283815,
+    "lng": -66.039494,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-865009896",
+    "brand": "Wilsons",
+    "name": "Wilsons",
+    "address": "",
+    "lat": 45.144829,
+    "lng": -61.97814,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-866738201",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "124 Kearney Lake Road, Halifax, Nova Scotia",
+    "lat": 44.683976,
+    "lng": -63.675583,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-889344101",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "180 Prospect Road",
+    "lat": 44.620475,
+    "lng": -63.664655,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-911866733",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "537 Main Street, Montague, Prince Edward Island",
+    "lat": 46.166871,
+    "lng": -62.649879,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-929984252",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "34 Highway 6, Amherst, Nova Scotia",
+    "lat": 45.819109,
+    "lng": -64.232917,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-956156631",
+    "brand": "Irving Oil",
+    "name": "Irving Oil",
+    "address": "",
+    "lat": 45.303771,
+    "lng": -65.992647,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-968551665",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "",
+    "lat": 45.219232,
+    "lng": -66.17128,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-996361242",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "",
+    "lat": 45.416961,
+    "lng": -65.942912,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-996361246",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "9 Millenium Drive, Quispamsis",
+    "lat": 45.417104,
+    "lng": -65.942942,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-998775493",
+    "brand": "Petro-Canada",
+    "name": "Petro Canada",
+    "address": "506 Hillsborough Road, Riverview, New Brunswick",
+    "lat": 46.075247,
+    "lng": -64.763691,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-1028143570",
+    "brand": "Costco",
+    "name": "Costco Gasoline",
+    "address": "140 Granite Drive",
+    "lat": 46.129693,
+    "lng": -64.776084,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-1034373818",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "45 Robie Street, Truro, Nova Scotia",
+    "lat": 45.368048,
+    "lng": -63.316396,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-1034389235",
+    "brand": "Esso",
+    "name": "Robie Street Esso",
+    "address": "121 Robie Street, Truro, Nova Scotia",
+    "lat": 45.368701,
+    "lng": -63.309364,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-1040731485",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "510 Highway 303, Conway, Nova Scotia",
+    "lat": 44.598465,
+    "lng": -65.771431,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-1079832331",
+    "brand": "RaceTrac",
+    "name": "RaceTrac",
+    "address": "9967 Route 6, Stanley Bridge, Prince Edward Island",
+    "lat": 46.461189,
+    "lng": -63.454705,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-1100914100",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "100 Main Street, Blackville, New Brunswick",
+    "lat": 46.730474,
+    "lng": -65.830191,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-1105119527",
+    "brand": "Irving",
+    "name": "Irving Big Stop",
+    "address": "",
+    "lat": 45.870642,
+    "lng": -64.280436,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-1120931597",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "150 Victoria Street, Lunenburg, Nova Scotia",
+    "lat": 44.376334,
+    "lng": -64.325519,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-1159451784",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "",
+    "lat": 44.709153,
+    "lng": -63.70862,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-1186542555",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "65 Rue Principale, Dieppe, New Brunswick",
+    "lat": 46.094326,
+    "lng": -64.75621,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-1210440515",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "",
+    "lat": 44.636991,
+    "lng": -64.070777,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-1213920794",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "160 Jane Street, Miramichi, New Brunswick",
+    "lat": 46.999249,
+    "lng": -65.56782,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-1222593012",
+    "brand": "RaceTrac",
+    "name": "RaceTrac",
+    "address": "",
+    "lat": 46.430999,
+    "lng": -63.86091,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-1224918466",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "96 Water Street, Summerside, Prince Edward Island",
+    "lat": 46.390254,
+    "lng": -63.782428,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-1246066741",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 46.34336,
+    "lng": -64.739851,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-1301182563",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "Prince Edward Island",
+    "lat": 46.458039,
+    "lng": -64.007481,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-1316568246",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "977 Cole Harbour Road, Cole Harbour, Nova Scotia",
+    "lat": 44.671817,
+    "lng": -63.493011,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-1326511618",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "",
+    "lat": 45.694608,
+    "lng": -62.753002,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-1357887488",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "",
+    "lat": 45.525209,
+    "lng": -65.827297,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-1381322599",
+    "brand": "Four Corners Convenience Store",
+    "name": "Four Corners Convenience Store",
+    "address": "443 Route 670, Ripples",
+    "lat": 45.987269,
+    "lng": -66.200438,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-1420401292",
+    "brand": "Irving Oil Ltd.",
+    "name": "Irving",
+    "address": "5197 East River Road, New Glasgow, Nova Scotia",
+    "lat": 45.56757,
+    "lng": -62.644443,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-1449958601",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "82 North Drive, Summerside, Prince Edward Island",
+    "lat": 46.425052,
+    "lng": -63.811047,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-1449958603",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "486 Granville Street, Summerside",
+    "lat": 46.415121,
+    "lng": -63.781411,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-1451378710",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "4 Marr Road, Rothesay",
+    "lat": 45.396096,
+    "lng": -65.98249,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-1483679336",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "139 Nichols Avenue, North Kentville, Nova Scotia",
+    "lat": 45.092703,
+    "lng": -64.492229,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-1499150544",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "",
+    "lat": 46.22224,
+    "lng": -63.084705,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-1499150563",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 46.222408,
+    "lng": -63.085026,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-1511644762",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "",
+    "lat": 46.051066,
+    "lng": -65.060149,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-1553059034",
+    "brand": "Irving",
+    "name": "Irving Oil",
+    "address": "1343 Route 133, Grand Barachois, New Brunswick",
+    "lat": 46.224005,
+    "lng": -64.422927,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-1582109018",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "",
+    "lat": 46.190845,
+    "lng": -59.980362,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-1582109020",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "",
+    "lat": 46.192063,
+    "lng": -59.971412,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-1582109025",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "",
+    "lat": 46.146851,
+    "lng": -60.153485,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-1582109027",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "",
+    "lat": 46.140202,
+    "lng": -60.179089,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-1582109030",
+    "brand": "fast fuel",
+    "name": "fast fuel",
+    "address": "",
+    "lat": 46.139497,
+    "lng": -60.183811,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-1582109033",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "",
+    "lat": 46.135444,
+    "lng": -60.191311,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-1582109034",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "",
+    "lat": 46.107922,
+    "lng": -60.223338,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-1582109036",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 46.117455,
+    "lng": -60.19656,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-1582109037",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "",
+    "lat": 46.120122,
+    "lng": -60.193357,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-1582109039",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "",
+    "lat": 46.167941,
+    "lng": -60.102828,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-1582113126",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "",
+    "lat": 46.218602,
+    "lng": -60.081414,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-1582113128",
+    "brand": "fast fuel",
+    "name": "fast fuel",
+    "address": "",
+    "lat": 46.239826,
+    "lng": -60.09282,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-1582424402",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "",
+    "lat": 46.200995,
+    "lng": -59.958212,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-1582425358",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "",
+    "lat": 46.174128,
+    "lng": -59.916456,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-1582428882",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "",
+    "lat": 46.024288,
+    "lng": -60.063008,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-1582428883",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "",
+    "lat": 46.015509,
+    "lng": -60.060314,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-1582430414",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "",
+    "lat": 45.98258,
+    "lng": -60.211818,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-1582434304",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "",
+    "lat": 46.087513,
+    "lng": -60.253164,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-1582434308",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "",
+    "lat": 46.030766,
+    "lng": -60.354528,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-1582520846",
+    "brand": "Canadian Tire",
+    "name": "Canadian Tire",
+    "address": "",
+    "lat": 46.153516,
+    "lng": -60.181344,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-1582521070",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "",
+    "lat": 46.105846,
+    "lng": -60.188563,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-1582521285",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "",
+    "lat": 46.206487,
+    "lng": -60.252035,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-1582521951",
+    "brand": "Sobey's",
+    "name": "Fast Fuel",
+    "address": "",
+    "lat": 46.213392,
+    "lng": -60.261291,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-1582523005",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "",
+    "lat": 46.253233,
+    "lng": -60.297792,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-1582523010",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "",
+    "lat": 46.253018,
+    "lng": -60.305979,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  },
+  {
+    "id": "osm-way-1582523012",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "",
+    "lat": 46.087787,
+    "lng": -60.780147,
+    "region": "NS",
+    "source": "osm-seed-ns"
+  }
+]

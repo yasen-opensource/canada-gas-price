@@ -1,0 +1,922 @@
+[
+  {
+    "id": "osm-node-2924136731",
+    "brand": "Ultramar",
+    "name": "Epekwitk Gas Bar",
+    "address": "Prince Edward Island",
+    "lat": 46.354706,
+    "lng": -62.907728,
+    "region": "PE",
+    "source": "osm-seed-pe"
+  },
+  {
+    "id": "osm-node-4053934267",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "141 Abegweit Boulevard, Borden-Carleton, Prince Edward Island",
+    "lat": 46.254909,
+    "lng": -63.689941,
+    "region": "PE",
+    "source": "osm-seed-pe"
+  },
+  {
+    "id": "osm-node-5284058627",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "134 Main Street, Souris, Prince Edward Island",
+    "lat": 46.354048,
+    "lng": -62.250563,
+    "region": "PE",
+    "source": "osm-seed-pe"
+  },
+  {
+    "id": "osm-node-5284058630",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "2065 Route 2, Fortune Bridge, Prince Edward Island",
+    "lat": 46.350679,
+    "lng": -62.388159,
+    "region": "PE",
+    "source": "osm-seed-pe"
+  },
+  {
+    "id": "osm-node-5284066147",
+    "brand": "Wilsons",
+    "name": "Wilsons",
+    "address": "3212 East Point Road, Souris, Prince Edward Island",
+    "lat": 46.404627,
+    "lng": -62.078199,
+    "region": "PE",
+    "source": "osm-seed-pe"
+  },
+  {
+    "id": "osm-node-5284069911",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "1351 Dundas Road, Dundas, Prince Edward Island",
+    "lat": 46.316749,
+    "lng": -62.508096,
+    "region": "PE",
+    "source": "osm-seed-pe"
+  },
+  {
+    "id": "osm-node-5284077580",
+    "brand": "XTR",
+    "name": "XTR",
+    "address": "8325A Commercial Road, Montague, Prince Edward Island",
+    "lat": 46.058691,
+    "lng": -62.606671,
+    "region": "PE",
+    "source": "osm-seed-pe"
+  },
+  {
+    "id": "osm-node-5284082024",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "575 Main Street, Montague, Prince Edward Island",
+    "lat": 46.163122,
+    "lng": -62.645795,
+    "region": "PE",
+    "source": "osm-seed-pe"
+  },
+  {
+    "id": "osm-node-5284082026",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "5335 A A MacDonald Highway, Montague, Prince Edward Island",
+    "lat": 46.174779,
+    "lng": -62.649665,
+    "region": "PE",
+    "source": "osm-seed-pe"
+  },
+  {
+    "id": "osm-node-5284082071",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "4545 Wharf Road, Cardigan, Prince Edward Island",
+    "lat": 46.231005,
+    "lng": -62.618136,
+    "region": "PE",
+    "source": "osm-seed-pe"
+  },
+  {
+    "id": "osm-node-5284082072",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "4506 Chapel Road, Cardigan, Prince Edward Island",
+    "lat": 46.23271,
+    "lng": -62.618787,
+    "region": "PE",
+    "source": "osm-seed-pe"
+  },
+  {
+    "id": "osm-node-5284083040",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "5567 Route 2, St. Peters Bay, Prince Edward Island",
+    "lat": 46.417933,
+    "lng": -62.581456,
+    "region": "PE",
+    "source": "osm-seed-pe"
+  },
+  {
+    "id": "osm-node-5284083041",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "7621 St Peters Road, Morell, Prince Edward Island",
+    "lat": 46.415984,
+    "lng": -62.701332,
+    "region": "PE",
+    "source": "osm-seed-pe"
+  },
+  {
+    "id": "osm-node-5284087449",
+    "brand": "Irving",
+    "name": "Mount Stewart Irving",
+    "address": "10693 St Peters Road, Mt Stewart, Prince Edward Island",
+    "lat": 46.366949,
+    "lng": -62.875013,
+    "region": "PE",
+    "source": "osm-seed-pe"
+  },
+  {
+    "id": "osm-node-5284089378",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "4985 Trans Canada Highway, Eldon, Prince Edward Island",
+    "lat": 46.094512,
+    "lng": -62.88818,
+    "region": "PE",
+    "source": "osm-seed-pe"
+  },
+  {
+    "id": "osm-node-5284776033",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "200 Business Street, Tignish, Prince Edward Island",
+    "lat": 46.950919,
+    "lng": -64.033518,
+    "region": "PE",
+    "source": "osm-seed-pe"
+  },
+  {
+    "id": "osm-node-5285783771",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "99 Harbour Road, Miminegash, Prince Edward Island",
+    "lat": 46.879424,
+    "lng": -64.227969,
+    "region": "PE",
+    "source": "osm-seed-pe"
+  },
+  {
+    "id": "osm-node-5285788060",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "499 Church Street, Alberton, Prince Edward Island",
+    "lat": 46.812952,
+    "lng": -64.065307,
+    "region": "PE",
+    "source": "osm-seed-pe"
+  },
+  {
+    "id": "osm-node-5285788062",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "39893 Western Road, Elmsdale, Prince Edward Island",
+    "lat": 46.819958,
+    "lng": -64.138266,
+    "region": "PE",
+    "source": "osm-seed-pe"
+  },
+  {
+    "id": "osm-node-5285788063",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "Union Road, St Louis, Prince Edward Island",
+    "lat": 46.887017,
+    "lng": -64.139555,
+    "region": "PE",
+    "source": "osm-seed-pe"
+  },
+  {
+    "id": "osm-node-5285791650",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "38459 Western Road, Bloomfield Station, Prince Edward Island",
+    "lat": 46.761624,
+    "lng": -64.180753,
+    "region": "PE",
+    "source": "osm-seed-pe"
+  },
+  {
+    "id": "osm-node-5287940079",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "13284 St Peters Road, Bedford, Prince Edward Island",
+    "lat": 46.328099,
+    "lng": -63.017921,
+    "region": "PE",
+    "source": "osm-seed-pe"
+  },
+  {
+    "id": "osm-node-5287942868",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "4541 Portage Road, Oyster Bed Bridge, Prince Edward Island",
+    "lat": 46.388197,
+    "lng": -63.236618,
+    "region": "PE",
+    "source": "osm-seed-pe"
+  },
+  {
+    "id": "osm-node-5288131813",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "9557 Trans Canada Highway, Mount Albion, Prince Edward Island",
+    "lat": 46.221542,
+    "lng": -62.971879,
+    "region": "PE",
+    "source": "osm-seed-pe"
+  },
+  {
+    "id": "osm-node-5288131814",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "419 St Peters Road, Charlottetown, Prince Edward Island",
+    "lat": 46.278145,
+    "lng": -63.102921,
+    "region": "PE",
+    "source": "osm-seed-pe"
+  },
+  {
+    "id": "osm-node-5288140278",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "31441 Western Road, Richmond, Prince Edward Island",
+    "lat": 46.507373,
+    "lng": -63.991477,
+    "region": "PE",
+    "source": "osm-seed-pe"
+  },
+  {
+    "id": "osm-node-5288146278",
+    "brand": "Wilsons",
+    "name": "Wilsons",
+    "address": "32 Exhibition Drive, Charlottetown, Prince Edward Island",
+    "lat": 46.249022,
+    "lng": -63.116498,
+    "region": "PE",
+    "source": "osm-seed-pe"
+  },
+  {
+    "id": "osm-node-5288146279",
+    "brand": "Irving",
+    "name": "Irving Oil",
+    "address": "76 St Peters Road, Charlottetown, Prince Edward Island",
+    "lat": 46.252181,
+    "lng": -63.121052,
+    "region": "PE",
+    "source": "osm-seed-pe"
+  },
+  {
+    "id": "osm-node-5288146280",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "124 Capital Drive, Charlottetown, Prince Edward Island",
+    "lat": 46.264184,
+    "lng": -63.157268,
+    "region": "PE",
+    "source": "osm-seed-pe"
+  },
+  {
+    "id": "osm-node-5288146281",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "58 Capital Drive, North River, Prince Edward Island",
+    "lat": 46.255664,
+    "lng": -63.190739,
+    "region": "PE",
+    "source": "osm-seed-pe"
+  },
+  {
+    "id": "osm-node-5288146282",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "473 Malpeque Road, Winsloe, Prince Edward Island",
+    "lat": 46.289805,
+    "lng": -63.172218,
+    "region": "PE",
+    "source": "osm-seed-pe"
+  },
+  {
+    "id": "osm-node-5288146283",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "411 Main Street, Cornwall, Prince Edward Island",
+    "lat": 46.229993,
+    "lng": -63.216413,
+    "region": "PE",
+    "source": "osm-seed-pe"
+  },
+  {
+    "id": "osm-node-5288273125",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "833 Ellerslie Road, Ellerslie, Prince Edward Island",
+    "lat": 46.601333,
+    "lng": -63.958771,
+    "region": "PE",
+    "source": "osm-seed-pe"
+  },
+  {
+    "id": "osm-node-5288283266",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "7550 Route 13, Cavendish, Prince Edward Island",
+    "lat": 46.491077,
+    "lng": -63.378118,
+    "region": "PE",
+    "source": "osm-seed-pe"
+  },
+  {
+    "id": "osm-node-5288288659",
+    "brand": "Mobil",
+    "name": "Mobil",
+    "address": "23924 Trans Canada Highway, Borden-Carleton, Prince Edward Island",
+    "lat": 46.253901,
+    "lng": -63.685864,
+    "region": "PE",
+    "source": "osm-seed-pe"
+  },
+  {
+    "id": "osm-node-5288309555",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "15415 Trans Canada Highway, Cornwall, Prince Edward Island",
+    "lat": 46.217003,
+    "lng": -63.295514,
+    "region": "PE",
+    "source": "osm-seed-pe"
+  },
+  {
+    "id": "osm-node-5288345459",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "100 Route 2, Kensington, Prince Edward Island",
+    "lat": 46.423067,
+    "lng": -63.683195,
+    "region": "PE",
+    "source": "osm-seed-pe"
+  },
+  {
+    "id": "osm-node-5288345465",
+    "brand": "Petro-T",
+    "name": "Petro T",
+    "address": "415 Sherbrooke Road, Summerside, Prince Edward Island",
+    "lat": 46.423016,
+    "lng": -63.782697,
+    "region": "PE",
+    "source": "osm-seed-pe"
+  },
+  {
+    "id": "osm-node-5302118137",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "2657 Chemin Acadie, Cap-Pele",
+    "lat": 46.214882,
+    "lng": -64.269805,
+    "region": "PE",
+    "source": "osm-seed-pe"
+  },
+  {
+    "id": "osm-node-5302118138",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "2660 Chemin Acadie, Cap-Pele",
+    "lat": 46.21542,
+    "lng": -64.269743,
+    "region": "PE",
+    "source": "osm-seed-pe"
+  },
+  {
+    "id": "osm-node-5302118139",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "2252 Acadie Road, Cap-Pele",
+    "lat": 46.221445,
+    "lng": -64.321218,
+    "region": "PE",
+    "source": "osm-seed-pe"
+  },
+  {
+    "id": "osm-node-9042625518",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "Prince Edward Island",
+    "lat": 46.415501,
+    "lng": -63.291665,
+    "region": "PE",
+    "source": "osm-seed-pe"
+  },
+  {
+    "id": "osm-node-10931869139",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "",
+    "lat": 46.217716,
+    "lng": -64.299918,
+    "region": "PE",
+    "source": "osm-seed-pe"
+  },
+  {
+    "id": "osm-node-11084635754",
+    "brand": "Gulf",
+    "name": "Gulf",
+    "address": "",
+    "lat": 45.962505,
+    "lng": -63.883625,
+    "region": "PE",
+    "source": "osm-seed-pe"
+  },
+  {
+    "id": "osm-node-13384215412",
+    "brand": "Coast Gas",
+    "name": "Coast Gas",
+    "address": "",
+    "lat": 46.607768,
+    "lng": -63.866835,
+    "region": "PE",
+    "source": "osm-seed-pe"
+  },
+  {
+    "id": "osm-node-14095038501",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "42 Shemogue Road",
+    "lat": 46.052899,
+    "lng": -64.09352,
+    "region": "PE",
+    "source": "osm-seed-pe"
+  },
+  {
+    "id": "osm-node-14375929039",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "Prince Edward Island",
+    "lat": 46.35636,
+    "lng": -62.259785,
+    "region": "PE",
+    "source": "osm-seed-pe"
+  },
+  {
+    "id": "osm-way-39700232",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "2 Stratford Road, Stratford, Prince Edward Island",
+    "lat": 46.229206,
+    "lng": -63.100548,
+    "region": "PE",
+    "source": "osm-seed-pe"
+  },
+  {
+    "id": "osm-way-222354381",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "8 Riverside Drive, Charlottetown, Prince Edward Island",
+    "lat": 46.243828,
+    "lng": -63.112714,
+    "region": "PE",
+    "source": "osm-seed-pe"
+  },
+  {
+    "id": "osm-way-239598125",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "1 Jubilee Drive, Stratford, Prince Edward Island",
+    "lat": 46.222893,
+    "lng": -63.086462,
+    "region": "PE",
+    "source": "osm-seed-pe"
+  },
+  {
+    "id": "osm-way-255422644",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "644 University Avenue, Charlottetown, Prince Edward Island",
+    "lat": 46.263173,
+    "lng": -63.145762,
+    "region": "PE",
+    "source": "osm-seed-pe"
+  },
+  {
+    "id": "osm-way-330696506",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "222A Main Street, Sackville, New Brunswick",
+    "lat": 45.908677,
+    "lng": -64.374127,
+    "region": "PE",
+    "source": "osm-seed-pe"
+  },
+  {
+    "id": "osm-way-361588807",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "Prince Edward Island",
+    "lat": 46.404459,
+    "lng": -62.078362,
+    "region": "PE",
+    "source": "osm-seed-pe"
+  },
+  {
+    "id": "osm-way-361790173",
+    "brand": "ESSO",
+    "name": "Miller's Murry River Esso",
+    "address": "9440 Main Street South, Murray River, Prince Edward Island",
+    "lat": 46.01274,
+    "lng": -62.609918,
+    "region": "PE",
+    "source": "osm-seed-pe"
+  },
+  {
+    "id": "osm-way-362395640",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "7227 Rustico Road, North Rustico, Prince Edward Island",
+    "lat": 46.45836,
+    "lng": -63.313598,
+    "region": "PE",
+    "source": "osm-seed-pe"
+  },
+  {
+    "id": "osm-way-362436753",
+    "brand": "Irving",
+    "name": "Irving Oil",
+    "address": "154 St Peters Road, Sherwood, Prince Edward Island",
+    "lat": 46.26079,
+    "lng": -63.118359,
+    "region": "PE",
+    "source": "osm-seed-pe"
+  },
+  {
+    "id": "osm-way-362439200",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "59 Victoria Street East, Kensington, Prince Edward Island",
+    "lat": 46.437029,
+    "lng": -63.637157,
+    "region": "PE",
+    "source": "osm-seed-pe"
+  },
+  {
+    "id": "osm-way-362439203",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "61 Victoria Street West, Kensington, Prince Edward Island",
+    "lat": 46.43688,
+    "lng": -63.637915,
+    "region": "PE",
+    "source": "osm-seed-pe"
+  },
+  {
+    "id": "osm-way-362800468",
+    "brand": "Shell",
+    "name": "O'Leary Farmer's Co-op Convenience",
+    "address": "505 Main Street, OLeary, Prince Edward Island",
+    "lat": 46.707071,
+    "lng": -64.225832,
+    "region": "PE",
+    "source": "osm-seed-pe"
+  },
+  {
+    "id": "osm-way-388739212",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "230 Euston Street, Charlottetown, Prince Edward Island",
+    "lat": 46.240333,
+    "lng": -63.125436,
+    "region": "PE",
+    "source": "osm-seed-pe"
+  },
+  {
+    "id": "osm-way-390242210",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "537 Malpeque Road, Winsloe, Prince Edward Island",
+    "lat": 46.292584,
+    "lng": -63.17705,
+    "region": "PE",
+    "source": "osm-seed-pe"
+  },
+  {
+    "id": "osm-way-390242211",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "",
+    "lat": 46.292747,
+    "lng": -63.176798,
+    "region": "PE",
+    "source": "osm-seed-pe"
+  },
+  {
+    "id": "osm-way-447051565",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "Prince Edward Island",
+    "lat": 46.457978,
+    "lng": -63.328391,
+    "region": "PE",
+    "source": "osm-seed-pe"
+  },
+  {
+    "id": "osm-way-448536814",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "19782 Route 2, Hunter River, Prince Edward Island",
+    "lat": 46.355561,
+    "lng": -63.349443,
+    "region": "PE",
+    "source": "osm-seed-pe"
+  },
+  {
+    "id": "osm-way-460369446",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "3 Walker Drive, Charlottetown, Prince Edward Island",
+    "lat": 46.255164,
+    "lng": -63.113561,
+    "region": "PE",
+    "source": "osm-seed-pe"
+  },
+  {
+    "id": "osm-way-476157489",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "211 Main Street, Sackville, New Brunswick",
+    "lat": 45.907796,
+    "lng": -64.372561,
+    "region": "PE",
+    "source": "osm-seed-pe"
+  },
+  {
+    "id": "osm-way-489387412",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "475 University Avenue, Charlottetown, Prince Edward Island",
+    "lat": 46.252169,
+    "lng": -63.139519,
+    "region": "PE",
+    "source": "osm-seed-pe"
+  },
+  {
+    "id": "osm-way-520379799",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "519 Granville Street, Summerside, Prince Edward Island",
+    "lat": 46.418393,
+    "lng": -63.779529,
+    "region": "PE",
+    "source": "osm-seed-pe"
+  },
+  {
+    "id": "osm-way-520379803",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "495 Granville Street, Summerside, Prince Edward Island",
+    "lat": 46.416379,
+    "lng": -63.780116,
+    "region": "PE",
+    "source": "osm-seed-pe"
+  },
+  {
+    "id": "osm-way-547033106",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "Prince Edward Island",
+    "lat": 46.81982,
+    "lng": -64.138532,
+    "region": "PE",
+    "source": "osm-seed-pe"
+  },
+  {
+    "id": "osm-way-547304561",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "25 Capital Drive, Cornwall, Prince Edward Island",
+    "lat": 46.257171,
+    "lng": -63.187846,
+    "region": "PE",
+    "source": "osm-seed-pe"
+  },
+  {
+    "id": "osm-way-547315887",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "607 South Drive, Summerside, Prince Edward Island",
+    "lat": 46.401311,
+    "lng": -63.809928,
+    "region": "PE",
+    "source": "osm-seed-pe"
+  },
+  {
+    "id": "osm-way-547316660",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "23357 Trans Canada Highway, Borden-Carleton, Prince Edward Island",
+    "lat": 46.258394,
+    "lng": -63.650981,
+    "region": "PE",
+    "source": "osm-seed-pe"
+  },
+  {
+    "id": "osm-way-547318325",
+    "brand": "Wilsons",
+    "name": "Wilsons",
+    "address": "1104 Colville Road, North Wiltshire, Prince Edward Island",
+    "lat": 46.289536,
+    "lng": -63.289108,
+    "region": "PE",
+    "source": "osm-seed-pe"
+  },
+  {
+    "id": "osm-way-547318588",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "62 Anderson Road, Kinkora, Prince Edward Island",
+    "lat": 46.322411,
+    "lng": -63.600465,
+    "region": "PE",
+    "source": "osm-seed-pe"
+  },
+  {
+    "id": "osm-way-547321240",
+    "brand": "Mobil",
+    "name": "Mobil",
+    "address": "",
+    "lat": 46.393228,
+    "lng": -63.77014,
+    "region": "PE",
+    "source": "osm-seed-pe"
+  },
+  {
+    "id": "osm-way-547321243",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "671 Water Street East, Summerside, Prince Edward Island",
+    "lat": 46.397588,
+    "lng": -63.763281,
+    "region": "PE",
+    "source": "osm-seed-pe"
+  },
+  {
+    "id": "osm-way-547321245",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "820 Water Street East, Summerside, Prince Edward Island",
+    "lat": 46.401885,
+    "lng": -63.745136,
+    "region": "PE",
+    "source": "osm-seed-pe"
+  },
+  {
+    "id": "osm-way-547321620",
+    "brand": "Wilsons",
+    "name": "Wilsons",
+    "address": "60 Long Creek Road, New Dominion, Prince Edward Island",
+    "lat": 46.174927,
+    "lng": -63.243243,
+    "region": "PE",
+    "source": "osm-seed-pe"
+  },
+  {
+    "id": "osm-way-548557137",
+    "brand": "Lake's General Store",
+    "name": "Lake's General Store",
+    "address": "1509 Route 955, Murray Corner",
+    "lat": 46.172221,
+    "lng": -63.958227,
+    "region": "PE",
+    "source": "osm-seed-pe"
+  },
+  {
+    "id": "osm-way-845193220",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "Prince Edward Island",
+    "lat": 46.261486,
+    "lng": -63.168182,
+    "region": "PE",
+    "source": "osm-seed-pe"
+  },
+  {
+    "id": "osm-way-850939515",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "63 Main Street, Souris, Prince Edward Island",
+    "lat": 46.355392,
+    "lng": -62.25599,
+    "region": "PE",
+    "source": "osm-seed-pe"
+  },
+  {
+    "id": "osm-way-911866733",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "537 Main Street, Montague, Prince Edward Island",
+    "lat": 46.166871,
+    "lng": -62.649879,
+    "region": "PE",
+    "source": "osm-seed-pe"
+  },
+  {
+    "id": "osm-way-1079832331",
+    "brand": "RaceTrac",
+    "name": "RaceTrac",
+    "address": "9967 Route 6, Stanley Bridge, Prince Edward Island",
+    "lat": 46.461189,
+    "lng": -63.454705,
+    "region": "PE",
+    "source": "osm-seed-pe"
+  },
+  {
+    "id": "osm-way-1222593012",
+    "brand": "RaceTrac",
+    "name": "RaceTrac",
+    "address": "",
+    "lat": 46.430999,
+    "lng": -63.86091,
+    "region": "PE",
+    "source": "osm-seed-pe"
+  },
+  {
+    "id": "osm-way-1224918466",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "96 Water Street, Summerside, Prince Edward Island",
+    "lat": 46.390254,
+    "lng": -63.782428,
+    "region": "PE",
+    "source": "osm-seed-pe"
+  },
+  {
+    "id": "osm-way-1301182563",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "Prince Edward Island",
+    "lat": 46.458039,
+    "lng": -64.007481,
+    "region": "PE",
+    "source": "osm-seed-pe"
+  },
+  {
+    "id": "osm-way-1449958601",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "82 North Drive, Summerside, Prince Edward Island",
+    "lat": 46.425052,
+    "lng": -63.811047,
+    "region": "PE",
+    "source": "osm-seed-pe"
+  },
+  {
+    "id": "osm-way-1449958603",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "486 Granville Street, Summerside",
+    "lat": 46.415121,
+    "lng": -63.781411,
+    "region": "PE",
+    "source": "osm-seed-pe"
+  },
+  {
+    "id": "osm-way-1499150544",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "",
+    "lat": 46.22224,
+    "lng": -63.084705,
+    "region": "PE",
+    "source": "osm-seed-pe"
+  },
+  {
+    "id": "osm-way-1499150563",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 46.222408,
+    "lng": -63.085026,
+    "region": "PE",
+    "source": "osm-seed-pe"
+  },
+  {
+    "id": "osm-way-1553059034",
+    "brand": "Irving",
+    "name": "Irving Oil",
+    "address": "1343 Route 133, Grand Barachois, New Brunswick",
+    "lat": 46.224005,
+    "lng": -64.422927,
+    "region": "PE",
+    "source": "osm-seed-pe"
+  }
+]

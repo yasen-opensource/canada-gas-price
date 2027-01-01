@@ -1,0 +1,3072 @@
+[
+  {
+    "id": "osm-node-33952867",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "",
+    "lat": 48.185213,
+    "lng": -58.779597,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-472251679",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "",
+    "lat": 47.249189,
+    "lng": -53.962305,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-475905938",
+    "brand": "Esso",
+    "name": "Newfoundland Drive Esso",
+    "address": "575 Newfoundland Drive",
+    "lat": 47.595303,
+    "lng": -52.725521,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-1236200755",
+    "brand": "Canadian Tire",
+    "name": "Canadian Tire",
+    "address": "390 Topsail Road",
+    "lat": 47.534998,
+    "lng": -52.746331,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-1236200757",
+    "brand": "Esso",
+    "name": "Topsail Road Esso",
+    "address": "500 Topsail Road",
+    "lat": 47.531339,
+    "lng": -52.756017,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-1264087773",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "365 Empire Avenue",
+    "lat": 47.557289,
+    "lng": -52.738735,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-1264087836",
+    "brand": "Esso",
+    "name": "Anderson Avenue Esso",
+    "address": "37 Anderson Avenue",
+    "lat": 47.565464,
+    "lng": -52.73701,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-1264426751",
+    "brand": "Irving",
+    "name": "Kilbride Circle K",
+    "address": "8 Bay Bulls Road",
+    "lat": 47.523722,
+    "lng": -52.748525,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-1264828651",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "",
+    "lat": 47.518926,
+    "lng": -52.808058,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-1267844178",
+    "brand": "North Atlantic",
+    "name": "North Atlantic",
+    "address": "446 Topsail Road",
+    "lat": 47.533175,
+    "lng": -52.751024,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-1656200298",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 49.923101,
+    "lng": -56.227301,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-1656200304",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 49.930615,
+    "lng": -56.206616,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-1780956348",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "31 Upper Nicholsville Road, Deer Lake",
+    "lat": 49.172353,
+    "lng": -57.433254,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-1780956355",
+    "brand": "Western Petroleum",
+    "name": "Western Petroleum",
+    "address": "",
+    "lat": 49.414721,
+    "lng": -56.083622,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-1781093201",
+    "brand": "Western Petroleum",
+    "name": "Megans",
+    "address": "",
+    "lat": 47.740645,
+    "lng": -53.934237,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-1827016452",
+    "brand": "North Atlantic",
+    "name": "North Atlantic",
+    "address": "",
+    "lat": 47.564447,
+    "lng": -52.761184,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-1952622028",
+    "brand": "S.R.L Hardy",
+    "name": "S.R.L Hardy",
+    "address": "",
+    "lat": 46.777416,
+    "lng": -56.17623,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-2352543432",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 50.613506,
+    "lng": -57.164011,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-2352570111",
+    "brand": "Esso",
+    "name": "House's Esso",
+    "address": "",
+    "lat": 50.64947,
+    "lng": -57.287846,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-2353347867",
+    "brand": "Irving Canada",
+    "name": "Irving Paradise",
+    "address": "1366 Topsail Road, Paradise",
+    "lat": 47.535274,
+    "lng": -52.847817,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-2530966368",
+    "brand": "Western Petroleum",
+    "name": "Hartery's Convenience",
+    "address": "",
+    "lat": 47.872472,
+    "lng": -55.846586,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-2544290434",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 47.92327,
+    "lng": -55.737466,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-2711004600",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 47.492253,
+    "lng": -55.4209,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-3050649841",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "3 West Link, Rocky Harbour",
+    "lat": 49.586307,
+    "lng": -57.905684,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-3337126247",
+    "brand": "Donovan's Irving",
+    "name": "Donovan's Irving",
+    "address": "",
+    "lat": 47.522217,
+    "lng": -52.838351,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-3412763656",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "62 Trans Canada Hwy, Deer Lake",
+    "lat": 49.188367,
+    "lng": -57.426399,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-3765165989",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 49.485721,
+    "lng": -55.823202,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-4372993691",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "",
+    "lat": 48.389426,
+    "lng": -53.628331,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-4373010090",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "101 Confederation Drive, Bonavista, Newfoundland and Labrador",
+    "lat": 48.651263,
+    "lng": -53.104344,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-4646089898",
+    "brand": "Hindy's",
+    "name": "Hindy's Gas Bar",
+    "address": "Baccalieu Trail",
+    "lat": 47.954346,
+    "lng": -53.330087,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-4864000471",
+    "brand": "Canadian Tire",
+    "name": "Canadian Tire Gas Bar",
+    "address": "",
+    "lat": 48.957604,
+    "lng": -57.921641,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-4944973173",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 48.255185,
+    "lng": -58.795476,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-4949636548",
+    "brand": "North Atlantic",
+    "name": "North Atlantic",
+    "address": "11 Trans Canada Hwy, Deer Lake",
+    "lat": 49.188071,
+    "lng": -57.428842,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-4949636549",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "52 Trans Canada Hwy, Deer Lake",
+    "lat": 49.186145,
+    "lng": -57.429138,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-4949636550",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "71 Viking Tr Hwy, Cormack",
+    "lat": 49.234133,
+    "lng": -57.463463,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-4949636551",
+    "brand": "Western Petroleum",
+    "name": "Western Petroleum",
+    "address": "67 Old Bonne Bay Road, Deer Lake",
+    "lat": 49.186918,
+    "lng": -57.420774,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-4990723007",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 49.664164,
+    "lng": -54.221439,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5003235676",
+    "brand": "Midway Gas Bar & Lounge",
+    "name": "Midway Gas Bar & Lounge",
+    "address": "",
+    "lat": 47.424543,
+    "lng": -54.877774,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5086039856",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "1429 Portugal Cove Road, Portugal Cove - St. Philips",
+    "lat": 47.611282,
+    "lng": -52.822591,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5115965854",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 47.599241,
+    "lng": -58.883652,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5177404124",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 48.990712,
+    "lng": -55.531226,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5283960952",
+    "brand": "Western Petroleum",
+    "name": "Western Petroleum",
+    "address": "NL-436, St Lunaire - Griquet",
+    "lat": 51.504221,
+    "lng": -55.474814,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5283966774",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "68 West Street, St Anthony",
+    "lat": 51.369921,
+    "lng": -55.598051,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5283966775",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "38 West Street, St Anthony",
+    "lat": 51.371704,
+    "lng": -55.598647,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5283973945",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "NL-430, Sandy Cove",
+    "lat": 51.33925,
+    "lng": -56.681074,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5283973946",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "1 Main Streat, Flowers Cove",
+    "lat": 51.305831,
+    "lng": -56.720175,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5283974876",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "St. Barbe Ferry Road, St. Barbe",
+    "lat": 51.20111,
+    "lng": -56.777612,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5283992086",
+    "brand": "Western Petroleum",
+    "name": "Western Petroleum",
+    "address": "1A-B Viking Tr, St. Paul's",
+    "lat": 49.868059,
+    "lng": -57.780533,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5283996036",
+    "brand": "Home Town",
+    "name": "Home Town",
+    "address": "Route 430, River of Ponds",
+    "lat": 50.528868,
+    "lng": -57.387329,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5284001430",
+    "brand": "Western Petroleum",
+    "name": "Rudys Gas & Convenience",
+    "address": "171 Main Street, Norris Point",
+    "lat": 49.530315,
+    "lng": -57.87715,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5284001431",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "West Link, Rocky Harbour",
+    "lat": 49.58646,
+    "lng": -57.905349,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5284001864",
+    "brand": "Western Petroleum",
+    "name": "Western Petroleum",
+    "address": "Bonne Bay Road, Woody Point",
+    "lat": 49.457368,
+    "lng": -57.903826,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5284003257",
+    "brand": "Coyley's",
+    "name": "Coyley's",
+    "address": "Wiltondale Highway, Wiltondale",
+    "lat": 49.395348,
+    "lng": -57.60664,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5284005381",
+    "brand": "Esso",
+    "name": "Davis' Gas Bar",
+    "address": "Route 420, Pollard's Point",
+    "lat": 49.757475,
+    "lng": -56.925532,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5284005731",
+    "brand": "Jackladder",
+    "name": "Jackladder",
+    "address": "Route 430 Big Bonne Bay Pond, Deer Lake",
+    "lat": 49.325833,
+    "lng": -57.530184,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5284007909",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "132 Route 410, Baie Verte",
+    "lat": 49.927425,
+    "lng": -56.212567,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5284008044",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "47 Water Street, La Scie",
+    "lat": 49.955489,
+    "lng": -55.597859,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5284103208",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "TCH Springdale Junction, Springdale",
+    "lat": 49.481518,
+    "lng": -56.191131,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5284111286",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "Little Bay Road, Springdale",
+    "lat": 49.498548,
+    "lng": -56.075511,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5284111287",
+    "brand": "Western Petroleum",
+    "name": "Western Petroleum",
+    "address": "70 Little Bay Road, Springdale",
+    "lat": 49.499321,
+    "lng": -56.076383,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5284111288",
+    "brand": "North Atlantic",
+    "name": "North Atlantic",
+    "address": "425 Little Bay Road, Springdale",
+    "lat": 49.513294,
+    "lng": -56.110664,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5284111289",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "Bayside Drive, King's Point",
+    "lat": 49.580786,
+    "lng": -56.183497,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5284112642",
+    "brand": "Western Petroleum",
+    "name": "Western Petroleum",
+    "address": "Main Streat, Hampden",
+    "lat": 49.377358,
+    "lng": -56.989675,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5284193192",
+    "brand": "North Atlantic Petroleum",
+    "name": "Glovertown North Atlantic",
+    "address": "56 Main Streat, Glovertown",
+    "lat": 48.672215,
+    "lng": -54.026857,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5284197142",
+    "brand": "Western Petroleum",
+    "name": "Western Petroleum",
+    "address": "459 J.R. Smallwood Boulevard, Gambo",
+    "lat": 48.800267,
+    "lng": -54.205444,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5284206320",
+    "brand": "North Atlantic",
+    "name": "North Atlantic",
+    "address": "100 Trans Canada Highway, Gander",
+    "lat": 48.948582,
+    "lng": -54.613721,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5284207621",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "104 Trans Canada Highway, Gander",
+    "lat": 48.949926,
+    "lng": -54.616874,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5284207625",
+    "brand": "Canadian Tire",
+    "name": "Canadian Tire",
+    "address": "240 Airport Boulevard, Gander",
+    "lat": 48.954916,
+    "lng": -54.604559,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5284241629",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "465 Main Streat, Lewisporte",
+    "lat": 49.215249,
+    "lng": -55.053724,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5284241631",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "226 Main Streat, Lewisporte",
+    "lat": 49.23811,
+    "lng": -55.060861,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5284247654",
+    "brand": "Irving",
+    "name": "Myril's Irving",
+    "address": "40 Water Street, Botwood",
+    "lat": 49.141078,
+    "lng": -55.342475,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5284265543",
+    "brand": "Canadian Tire",
+    "name": "Canadian Tire",
+    "address": "24 Cromer Avenue, Grand Falls-Windsor",
+    "lat": 48.946857,
+    "lng": -55.654249,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5284265544",
+    "brand": "TK Convenience",
+    "name": "TK Convenience",
+    "address": "2 Lincoln Road, Grand Falls-Windsor",
+    "lat": 48.947195,
+    "lng": -55.670563,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5284265545",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "47 Queensway, Grand Falls-Windsor",
+    "lat": 48.954335,
+    "lng": -55.652205,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5284322459",
+    "brand": "Western Petroleum",
+    "name": "Western Petroleum",
+    "address": "38 Main Street, Howley",
+    "lat": 49.168338,
+    "lng": -57.116852,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5284325007",
+    "brand": "North Atlantic",
+    "name": "North Atlantic",
+    "address": "Trans Canada Highway, Steady Brook",
+    "lat": 48.950313,
+    "lng": -57.825543,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5284395221",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "8 Confederation Drive, Corner Brook",
+    "lat": 48.942067,
+    "lng": -57.916489,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5284395222",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "14 Confederation Drive, Corner Brook",
+    "lat": 48.944574,
+    "lng": -57.917261,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5284395223",
+    "brand": "Fast Fuel",
+    "name": "Fast Fuel",
+    "address": "205 Riverside Drive, Corner Brook",
+    "lat": 48.953341,
+    "lng": -57.888852,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5284395224",
+    "brand": "R&R Superette Irving",
+    "name": "R&R Superette Irving",
+    "address": "2 Windsor Street, Corner Brook",
+    "lat": 48.936269,
+    "lng": -57.943555,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5284395225",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "95 Mt Bernard Avenue, Corner Brook",
+    "lat": 48.943884,
+    "lng": -57.942667,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5284395226",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "16 Union Street, Corner Brook",
+    "lat": 48.943171,
+    "lng": -57.949882,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5284395227",
+    "brand": "Fast Fuel",
+    "name": "Fast Fuel",
+    "address": "9 Country Road, Corner Brook",
+    "lat": 48.946494,
+    "lng": -57.961864,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5284395228",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "67 West Street, Corner Brook",
+    "lat": 48.951422,
+    "lng": -57.941389,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5284395229",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "3 Main Street, Corner Brook",
+    "lat": 48.952062,
+    "lng": -57.948821,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5284395230",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "5 Mill Road, Corner Brook",
+    "lat": 48.952687,
+    "lng": -57.948326,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5284395231",
+    "brand": "Western Petroleum",
+    "name": "Western Petroleum",
+    "address": "337 O' Connell Drive, Corner Brook",
+    "lat": 48.941253,
+    "lng": -57.973268,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5284395232",
+    "brand": "North Atlantic",
+    "name": "North Atlantic",
+    "address": "346 O'Connell Drive, Corner Brook",
+    "lat": 48.939841,
+    "lng": -57.974647,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5284395233",
+    "brand": "North Atlantic",
+    "name": "North Atlantic",
+    "address": "405-407 Main Street, Summerside",
+    "lat": 48.976612,
+    "lng": -57.972794,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5284488335",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 48.546864,
+    "lng": -58.585807,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5284488358",
+    "brand": "Canadian Tire",
+    "name": "Canadian Tire",
+    "address": "54 Prince Rupert Drive, Stephenville",
+    "lat": 48.5468,
+    "lng": -58.57812,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5284488360",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "20 Main Street, Stephenville",
+    "lat": 48.546767,
+    "lng": -58.584694,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5284488361",
+    "brand": "Canadian Tire",
+    "name": "Canadian Tire",
+    "address": "17 Main Street, Stephenville",
+    "lat": 48.546387,
+    "lng": -58.586494,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5284488362",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "5 Main Street, Stephenville",
+    "lat": 48.545641,
+    "lng": -58.587014,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5284495882",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "2 Main Street, Stephenville Crossing",
+    "lat": 48.504859,
+    "lng": -58.436199,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5284499736",
+    "brand": "Brushett's",
+    "name": "Brushett's",
+    "address": "Route 361, Milltown",
+    "lat": 47.923475,
+    "lng": -55.747204,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5284513834",
+    "brand": "Wilsons",
+    "name": "Wilsons",
+    "address": "Main Highway, Lamaline",
+    "lat": 46.868304,
+    "lng": -55.804327,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5284516113",
+    "brand": "North Atlantic",
+    "name": "North Atlantic",
+    "address": "10 Water Street, St Lawrence",
+    "lat": 46.920098,
+    "lng": -55.390574,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5284642362",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "104 Main Street, Burin",
+    "lat": 47.109182,
+    "lng": -55.197032,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5284645927",
+    "brand": "Canadian Tire",
+    "name": "Canadian Tire",
+    "address": "22 McGettigan Boulevard, Marystown",
+    "lat": 47.164516,
+    "lng": -55.155342,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5284661074",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "100 Canada Drive, Harbour Breton",
+    "lat": 47.469811,
+    "lng": -55.827721,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5284675046",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "Main Hwy Route 10, Fermeuse",
+    "lat": 46.9735,
+    "lng": -52.957165,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5284676671",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "Cape Broyle Route10 Main Rd, Cape Broyle",
+    "lat": 47.09149,
+    "lng": -52.958716,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5284677461",
+    "brand": "North Atlantic",
+    "name": "North Atlantic",
+    "address": "Salmonier Line, Mount Carmel",
+    "lat": 47.187202,
+    "lng": -53.391209,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5284709307",
+    "brand": "Orange Store",
+    "name": "Orange Store",
+    "address": "59 Blockhouse Road, Placentia",
+    "lat": 47.238507,
+    "lng": -53.967531,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5285806715",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "Trans Canada Highway, Doyles",
+    "lat": 47.819696,
+    "lng": -59.202619,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5285964712",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "Rt 230, Southern Bay",
+    "lat": 48.391197,
+    "lng": -53.629026,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5285969393",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "Rt 230, Lethbridge",
+    "lat": 48.369811,
+    "lng": -53.840078,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5285973822",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "1 Legion Road, Port Blandford",
+    "lat": 48.349953,
+    "lng": -54.170856,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5285973823",
+    "brand": "North Atlantic Petroleum",
+    "name": "Port Blandford",
+    "address": "Trans Canada Hwy, Port Blandford",
+    "lat": 48.359459,
+    "lng": -54.171241,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5285978802",
+    "brand": "North Atlantic",
+    "name": "North Atlantic",
+    "address": "274 Balbo Drive, Clarenville, Newfoundland and Labrador",
+    "lat": 48.206661,
+    "lng": -53.959796,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5285982491",
+    "brand": "North Atlantic",
+    "name": "North Atlantic",
+    "address": "Trans Canada Highway, Goobies",
+    "lat": 47.940738,
+    "lng": -53.946438,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5285982492",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "Trans Canada Highway, Goobies",
+    "lat": 47.944024,
+    "lng": -53.948265,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5285982493",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "Trans Canada Highway, Goobies",
+    "lat": 47.945707,
+    "lng": -53.95092,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5285984102",
+    "brand": "North Atlantic",
+    "name": "North Atlantic",
+    "address": "NL-80, Old Perlican",
+    "lat": 48.075098,
+    "lng": -53.000477,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5287760156",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "605 Southern Shore Highway, Bay Bulls",
+    "lat": 47.320241,
+    "lng": -52.818347,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5287760157",
+    "brand": "North Atlantic",
+    "name": "North Atlantic",
+    "address": "Witless Bay Southern Shore Highway, Witless Bay",
+    "lat": 47.299884,
+    "lng": -52.828013,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5287773678",
+    "brand": "North Atlantic",
+    "name": "North Atlantic",
+    "address": "Trans Canada Highway, Whitbourne",
+    "lat": 47.447637,
+    "lng": -53.548005,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5287773679",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "679 Trans Canada Highway, Whitbourne",
+    "lat": 47.449634,
+    "lng": -53.56027,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5287773680",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "Main Road, Blaketown",
+    "lat": 47.49411,
+    "lng": -53.551654,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5287784579",
+    "brand": "North Atlantic",
+    "name": "North Atlantic",
+    "address": "891-903 Conception Bay Highway, Conception Bay South",
+    "lat": 47.493775,
+    "lng": -53.025954,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5287790574",
+    "brand": "Barry's North Atlantic",
+    "name": "Barry's North Atlantic",
+    "address": "60 Main Road, Chapel Arm",
+    "lat": 47.517789,
+    "lng": -53.676432,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5287790575",
+    "brand": "Western Petroleum",
+    "name": "Western Petroleum",
+    "address": "15 Main Road, Bellevue",
+    "lat": 47.628858,
+    "lng": -53.735039,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5287792956",
+    "brand": "North Atlantic",
+    "name": "North Atlantic",
+    "address": "Main Road, Greens Harbour",
+    "lat": 47.6266,
+    "lng": -53.506816,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5287792957",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "NL-80, Green's Harbour",
+    "lat": 47.632449,
+    "lng": -53.506034,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5287792958",
+    "brand": "Western Petroleum",
+    "name": "Western Petroleum",
+    "address": "Newfoundland and Labrador 80, New Harbour",
+    "lat": 47.583894,
+    "lng": -53.533658,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5287800618",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "Baccalieu Trail, Heart's Delight",
+    "lat": 47.769239,
+    "lng": -53.467533,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5287800659",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "278 Conception Bay Highway, Bay Roberts",
+    "lat": 47.574007,
+    "lng": -53.28558,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5287800660",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "LT Stick Drive, Bay Roberts",
+    "lat": 47.568987,
+    "lng": -53.30252,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5287806479",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "22 Conception Bay Highway, Conception Bay South",
+    "lat": 47.520881,
+    "lng": -52.947364,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5287806480",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "32 Conception Bay Highway, Conception Bay South",
+    "lat": 47.521012,
+    "lng": -52.948527,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5287821090",
+    "brand": "Canadian Tire",
+    "name": "Canadian Tire",
+    "address": "16-18 Harvey Street, Harbour Grace",
+    "lat": 47.694729,
+    "lng": -53.214783,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5287821092",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "76-80 Harvey Street, Harbour Grace",
+    "lat": 47.693375,
+    "lng": -53.219053,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5287823341",
+    "brand": "Tapper's Oil",
+    "name": "Tapper's Oil",
+    "address": "1124 Torbay Road, Torbay, NL",
+    "lat": 47.646597,
+    "lng": -52.723675,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5287823342",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "Pouch Cove Line, Flatrock",
+    "lat": 47.701032,
+    "lng": -52.728177,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5287834593",
+    "brand": "North Atlantic",
+    "name": "North Atlantic",
+    "address": "Trans Canada Hwy, Goobies",
+    "lat": 47.854962,
+    "lng": -53.951636,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5287841377",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "358 Main Road, Goulds",
+    "lat": 47.464627,
+    "lng": -52.771626,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5287841379",
+    "brand": "North Atlantic",
+    "name": "North Atlantic",
+    "address": "253 Commonwealth Avenue, Mount Pearl",
+    "lat": 47.506113,
+    "lng": -52.792056,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5287841381",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "66 Old Bay Bulls Road, Mount Pearl",
+    "lat": 47.511404,
+    "lng": -52.822909,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5287841382",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "2630 Trans Canada Highway, St. John's",
+    "lat": 47.504098,
+    "lng": -52.85943,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5287938584",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "36 Blackmarsh Road, St. John's",
+    "lat": 47.552501,
+    "lng": -52.729438,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5287938585",
+    "brand": "North Atlantic",
+    "name": "North Atlantic",
+    "address": "154 Pennywell Road, St. John's",
+    "lat": 47.56116,
+    "lng": -52.723508,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5287938588",
+    "brand": "Canadian Tire",
+    "name": "Canadian Tire",
+    "address": "46 Torbay Road, St. John's",
+    "lat": 47.584174,
+    "lng": -52.706411,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5287938589",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "225 Logy Bay Rd, St. John's",
+    "lat": 47.599421,
+    "lng": -52.69721,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5287938594",
+    "brand": "North Atlantic",
+    "name": "North Atlantic",
+    "address": "660 Torbay Road, St. John's",
+    "lat": 47.616564,
+    "lng": -52.722675,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5615333947",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "",
+    "lat": 48.761541,
+    "lng": -54.228447,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5784796961",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "",
+    "lat": 48.161437,
+    "lng": -53.969105,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5810463836",
+    "brand": "Crosstown Kwikway",
+    "name": "Crosstown Kwikway",
+    "address": "",
+    "lat": 48.671157,
+    "lng": -53.983353,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5866407176",
+    "brand": "North Atlantic",
+    "name": "North Atlantic",
+    "address": "",
+    "lat": 47.383919,
+    "lng": -53.123926,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-5904244127",
+    "brand": "G&M Services",
+    "name": "G&M Services",
+    "address": "",
+    "lat": 49.393974,
+    "lng": -54.287555,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-6248020122",
+    "brand": "Crossroads North Atlantic",
+    "name": "Crossroads North Atlantic",
+    "address": "",
+    "lat": 47.528053,
+    "lng": -52.838295,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-6533993451",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "",
+    "lat": 49.498522,
+    "lng": -54.779625,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-6534011823",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "",
+    "lat": 48.145071,
+    "lng": -53.955815,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-6534013638",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "",
+    "lat": 47.512584,
+    "lng": -52.96829,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-6747124075",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 47.11296,
+    "lng": -56.384694,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-6753262376",
+    "brand": "Hardy",
+    "name": "Hardy",
+    "address": "",
+    "lat": 46.783624,
+    "lng": -56.169527,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-6915311015",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "",
+    "lat": 48.952508,
+    "lng": -54.620699,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-6949569408",
+    "brand": "Western Petrolium",
+    "name": "Avery's Gas Bar",
+    "address": "",
+    "lat": 49.52238,
+    "lng": -56.873933,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-7620843889",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "",
+    "lat": 47.546875,
+    "lng": -52.788746,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-8947277838",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "",
+    "lat": 46.912246,
+    "lng": -53.576078,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-10314041788",
+    "brand": "Western Petroleum",
+    "name": "Western Petroleum",
+    "address": "",
+    "lat": 47.622997,
+    "lng": -57.640982,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-10731259474",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 50.834675,
+    "lng": -58.968877,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-10732994426",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 51.225289,
+    "lng": -58.649215,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-10733181841",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 51.424817,
+    "lng": -57.82172,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-10733197242",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 51.475604,
+    "lng": -57.708397,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-10733197270",
+    "brand": "Dépanneur Barry's Oil and Gas",
+    "name": "Dépanneur Barry's Oil and Gas",
+    "address": "",
+    "lat": 51.475181,
+    "lng": -57.706054,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-10733640183",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 50.49742,
+    "lng": -59.477157,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-10957510358",
+    "brand": "Wilson's Gas Stop",
+    "name": "Wilson's Gas Stop",
+    "address": "",
+    "lat": 49.532428,
+    "lng": -54.742943,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-10961668272",
+    "brand": "North Atlantic",
+    "name": "North Atlantic",
+    "address": "",
+    "lat": 48.353438,
+    "lng": -53.86109,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-11827990831",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "",
+    "lat": 48.982428,
+    "lng": -53.907423,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-11828947221",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "",
+    "lat": 49.446747,
+    "lng": -53.958589,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-12150574914",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "",
+    "lat": 48.488389,
+    "lng": -53.079737,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-12181084038",
+    "brand": "Gas",
+    "name": "Gas",
+    "address": "",
+    "lat": 47.604707,
+    "lng": -59.174242,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-13065608929",
+    "brand": "Essence",
+    "name": "Essence",
+    "address": "",
+    "lat": 48.402966,
+    "lng": -53.993922,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-13078177621",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 51.604565,
+    "lng": -55.870851,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-13078199261",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 50.969343,
+    "lng": -56.91699,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-13109151796",
+    "brand": "Western petroleum",
+    "name": "Western petroleum",
+    "address": "",
+    "lat": 50.700721,
+    "lng": -57.351097,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-13131400868",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "",
+    "lat": 51.476174,
+    "lng": -56.958051,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-13137231546",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "",
+    "lat": 51.477894,
+    "lng": -56.95801,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-13140896132",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "142 Confederation Drive, Bonavista, Newfoundland and Labrador",
+    "lat": 48.647358,
+    "lng": -53.104806,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-13200166446",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "",
+    "lat": 48.957007,
+    "lng": -54.599134,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-14073610111",
+    "brand": "Oceanview Convenience Ltd.",
+    "name": "Oceanview Convenience Ltd.",
+    "address": "",
+    "lat": 47.718283,
+    "lng": -53.965656,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-14204603830",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "",
+    "lat": 51.413131,
+    "lng": -57.204552,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-node-14204604167",
+    "brand": "Station-service Blanc-Sablon Dépanneur",
+    "name": "Station-service Blanc-Sablon Dépanneur",
+    "address": "",
+    "lat": 51.42774,
+    "lng": -57.132672,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-110774433",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "1316 Topsail Road, Paradise",
+    "lat": 47.534443,
+    "lng": -52.841526,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-110774438",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "349 Main Road, Goulds",
+    "lat": 47.464394,
+    "lng": -52.77112,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-110774442",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "249 Park Avenue, Mount Pearl",
+    "lat": 47.520244,
+    "lng": -52.806974,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-110774450",
+    "brand": "Esso",
+    "name": "Highland Drive Esso",
+    "address": "390 Torbay Road, St. John's",
+    "lat": 47.605063,
+    "lng": -52.718024,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-110834093",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "632 Topsail Road, St. John's",
+    "lat": 47.525588,
+    "lng": -52.769112,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-168997342",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "194 Higgins Line, St. John's",
+    "lat": 47.594512,
+    "lng": -52.727249,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-169025887",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "32 Frecker Drive, St. John's",
+    "lat": 47.540055,
+    "lng": -52.757484,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-171573478",
+    "brand": "Irving",
+    "name": "Clarkes Supply Ltd",
+    "address": "100 Highway 70, Victoria",
+    "lat": 47.76188,
+    "lng": -53.23792,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-171573479",
+    "brand": "North Atlantic",
+    "name": "Irving",
+    "address": "229 Highway 70, Victoria",
+    "lat": 47.766654,
+    "lng": -53.24133,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-205853863",
+    "brand": "Canadian Tire",
+    "name": "Canadian Tire",
+    "address": "8 Merchant Drive, Mount Pearl",
+    "lat": 47.501047,
+    "lng": -52.809412,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-215337349",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "130 Trans Canada Highway, Clarenville",
+    "lat": 48.145023,
+    "lng": -53.955835,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-215473830",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "42 Elizabeth Avenue, St. John's",
+    "lat": 47.586605,
+    "lng": -52.708863,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-220142093",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "1206 Torbay Road, Torbay",
+    "lat": 47.652881,
+    "lng": -52.72501,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-227200433",
+    "brand": "North Atlantic",
+    "name": "Paradise North Atlantic",
+    "address": "1452 Topsail Road, Paradise",
+    "lat": 47.53325,
+    "lng": -52.854835,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-227200434",
+    "brand": "North Atlantic",
+    "name": "North Atlantic",
+    "address": "",
+    "lat": 47.533024,
+    "lng": -52.855072,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-228620366",
+    "brand": "Wilson's Gas Stop",
+    "name": "Wilson's Gas Stop",
+    "address": "738 Main Street, Lawn",
+    "lat": 46.949264,
+    "lng": -55.540289,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-246113313",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "100 High Street, Channel-Port aux Basques",
+    "lat": 47.590078,
+    "lng": -59.161923,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-246113889",
+    "brand": "North Atlantic",
+    "name": "North Atlantic",
+    "address": "20 High Street, Channel-Port aux Basques",
+    "lat": 47.589227,
+    "lng": -59.159171,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-247557926",
+    "brand": "Western Petroleum",
+    "name": "Brushetts Store and Gas Bar",
+    "address": "230 Route 361, Milltown",
+    "lat": 47.922341,
+    "lng": -55.745755,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-247773492",
+    "brand": "Dashwood's",
+    "name": "Dashwood's",
+    "address": "Route 360, Milltown",
+    "lat": 47.979355,
+    "lng": -55.60833,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-248094029",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 47.859205,
+    "lng": -55.790077,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-248277115",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "19 Miawpukek Drive",
+    "lat": 47.877134,
+    "lng": -55.723398,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-262404846",
+    "brand": "Western Petroleum",
+    "name": "Western Petroleum",
+    "address": "Seal Cove Road, Hermitage",
+    "lat": 47.548935,
+    "lng": -55.926541,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-266187749",
+    "brand": "Western Petroleum",
+    "name": "Jackman's One-Stop",
+    "address": "200 Canada Drive, Harbour Breton",
+    "lat": 47.469833,
+    "lng": -55.82016,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-283777172",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "NL-340, Summerford",
+    "lat": 49.498508,
+    "lng": -54.779762,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-303992150",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "678 Conception Bay Highway, Holyrood",
+    "lat": 47.405933,
+    "lng": -53.150176,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-303992982",
+    "brand": "3",
+    "name": "Ultramar",
+    "address": "199 Conception Bay Highway, Bay Roberts",
+    "lat": 47.580484,
+    "lng": -53.279207,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-303993396",
+    "brand": "North Atlantic",
+    "name": "North Atlantic Gas Bar",
+    "address": "139 Columbus Drive, Carbonear",
+    "lat": 47.727192,
+    "lng": -53.247239,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-304032627",
+    "brand": "Esso",
+    "name": "Butt's Esso",
+    "address": "240 Water Street W., Carbonear",
+    "lat": 47.738436,
+    "lng": -53.22953,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-312310008",
+    "brand": "Corner Auto Body",
+    "name": "Corner Auto Body",
+    "address": "74 Main Street, Grand Bank",
+    "lat": 47.095477,
+    "lng": -55.769676,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-352683091",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "108 George Street West",
+    "lat": 47.558741,
+    "lng": -52.712921,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-352683093",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "",
+    "lat": 47.558661,
+    "lng": -52.71302,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-373251112",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "695 Conception Bay Highway, Conception Bay South",
+    "lat": 47.512586,
+    "lng": -52.968289,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-444572672",
+    "brand": "Western Petroleum",
+    "name": "Western Petroleum",
+    "address": "74 Powell Drive, Carbonear",
+    "lat": 47.72654,
+    "lng": -53.237532,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-445494663",
+    "brand": "North Atlantic",
+    "name": "North Atlantic",
+    "address": "230 Confederation Drive, Bonavista",
+    "lat": 48.64155,
+    "lng": -53.103342,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-476844169",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "",
+    "lat": 49.013421,
+    "lng": -57.601284,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-502407263",
+    "brand": "Irving",
+    "name": "Top Ten",
+    "address": "38 Main Streat, Hawkes Bay",
+    "lat": 50.604991,
+    "lng": -57.171405,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-513801454",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 49.671172,
+    "lng": -54.395499,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-524272004",
+    "brand": "Canadian Tire",
+    "name": "Canadian Tire",
+    "address": "76 Kenmount Road, St. John's",
+    "lat": 47.557648,
+    "lng": -52.760065,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-546822722",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "Viking Trail, Plum Point",
+    "lat": 51.081828,
+    "lng": -56.877575,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-546838936",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "Little Bay Road, Springdale",
+    "lat": 49.498187,
+    "lng": -56.071255,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-546848058",
+    "brand": "Ultramar",
+    "name": "Rich's",
+    "address": "",
+    "lat": 49.288835,
+    "lng": -53.583675,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-546848174",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "",
+    "lat": 49.172948,
+    "lng": -53.558093,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-546848528",
+    "brand": "Western Petroleum",
+    "name": "Western Petroleum",
+    "address": "",
+    "lat": 49.121548,
+    "lng": -53.598664,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-546855681",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "80 NL-350, Botwood",
+    "lat": 49.119484,
+    "lng": -55.374881,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-546856574",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "100 Trans Canada Highway, Bishops Falls",
+    "lat": 49.008983,
+    "lng": -55.507676,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-546856576",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "310 Main Street, Bishops Falls",
+    "lat": 49.007797,
+    "lng": -55.503018,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-546858075",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "41 Union St, Grand Falls-Windsor",
+    "lat": 48.92955,
+    "lng": -55.650293,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-546864521",
+    "brand": "Western Petroleum",
+    "name": "Western Petroleum",
+    "address": "54 Hardy Avenue, Grand Falls-Windsor",
+    "lat": 48.95487,
+    "lng": -55.629833,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-546874109",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 48.941225,
+    "lng": -57.973244,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-546874114",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 48.939833,
+    "lng": -57.974634,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-546899621",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "59 Bayview Street, Fortune",
+    "lat": 47.074827,
+    "lng": -55.823751,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-546900382",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "83 Ville Marie Drive, Marystown",
+    "lat": 47.163616,
+    "lng": -55.153814,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-546900383",
+    "brand": "North Atlantic",
+    "name": "North Atlantic",
+    "address": "210 McGettigan Boulevard, Marystown",
+    "lat": 47.173667,
+    "lng": -55.151126,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-547057862",
+    "brand": "North Atlantic",
+    "name": "North Atlantic",
+    "address": "132 Trans Canada Highway, Clarenville, Newfoundland and Labrador",
+    "lat": 48.145191,
+    "lng": -53.958465,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-547263586",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "377 Conception Bay Highway, Holyrood",
+    "lat": 47.389846,
+    "lng": -53.121414,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-547264054",
+    "brand": "Ultramar",
+    "name": "Whitbourne Ultramar",
+    "address": "Trans Canada Highway, Whitbourne",
+    "lat": 47.448369,
+    "lng": -53.552893,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-547265218",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "695 Conception Bay Highway, Conception Bay South, NL",
+    "lat": 47.503081,
+    "lng": -53.011254,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-547265222",
+    "brand": "North Atlantic",
+    "name": "North Atlantic",
+    "address": "705 Conception Bay Highway, Conception Bay South, NL",
+    "lat": 47.502954,
+    "lng": -53.011938,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-547266321",
+    "brand": "Pitchers Take Out & Bakery",
+    "name": "Pitchers Take Out & Bakery",
+    "address": "",
+    "lat": 47.583751,
+    "lng": -53.533346,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-547266322",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 47.583876,
+    "lng": -53.53367,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-547267446",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "3 Conception Bay Highway, Bay Roberts",
+    "lat": 47.594943,
+    "lng": -53.282125,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-568738269",
+    "brand": "Essa",
+    "name": "Esso",
+    "address": "",
+    "lat": 48.672247,
+    "lng": -54.026815,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-568739424",
+    "brand": "Glovertown Irving",
+    "name": "Glovertown Irving",
+    "address": "",
+    "lat": 48.673397,
+    "lng": -54.033229,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-572716235",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "530-546 Water Street West, Harbour Grace",
+    "lat": 47.673313,
+    "lng": -53.255367,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-608115057",
+    "brand": "North Atlantic",
+    "name": "North Atlantic",
+    "address": "",
+    "lat": 47.518632,
+    "lng": -52.956999,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-610867983",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "34 Shoal Harbour Drive, Clarenville, Newfoundland and Labrador",
+    "lat": 48.172939,
+    "lng": -53.983435,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-615310909",
+    "brand": "Noel's Convience",
+    "name": "Noel's Convience",
+    "address": "",
+    "lat": 47.724024,
+    "lng": -53.227063,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-637751814",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "52 Kenmount Road, St. John's",
+    "lat": 47.559233,
+    "lng": -52.752959,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-647862981",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "172 Freshwater Road, St John's",
+    "lat": 47.563497,
+    "lng": -52.727265,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-647862982",
+    "brand": "Irving",
+    "name": "Circle K Irving",
+    "address": "172 Freshwater Road, St John's",
+    "lat": 47.563648,
+    "lng": -52.727181,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-647864834",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "22 Commonwealth Avenue, Mount Pearl",
+    "lat": 47.520116,
+    "lng": -52.807926,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-651789866",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "2 Stavanger Drive, St. John's",
+    "lat": 47.614371,
+    "lng": -52.721875,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-653115589",
+    "brand": "North Atlantic",
+    "name": "North Atlantic",
+    "address": "197 Elizabeth Avenue",
+    "lat": 47.574257,
+    "lng": -52.72465,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-659689142",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "71 Elizabeth Avenue, St. John's",
+    "lat": 47.581842,
+    "lng": -52.712576,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-719438557",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "",
+    "lat": 47.527061,
+    "lng": -52.87414,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-720172908",
+    "brand": "Ultramar",
+    "name": "Ultramar/ Tim Hortons",
+    "address": "",
+    "lat": 48.957066,
+    "lng": -54.598861,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-729399906",
+    "brand": "Costco",
+    "name": "Costco Gasoline",
+    "address": "",
+    "lat": 47.506963,
+    "lng": -52.833019,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-734190738",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "",
+    "lat": 47.108553,
+    "lng": -55.196226,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-734190739",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "",
+    "lat": 47.109281,
+    "lng": -55.197035,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-749025528",
+    "brand": "Davis Motors",
+    "name": "Davis Motors",
+    "address": "48 Main Street, Hare Bay",
+    "lat": 48.853584,
+    "lng": -54.014555,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-751431433",
+    "brand": "Parsons Petroleum",
+    "name": "Parsons Petroleum",
+    "address": "289 Main Street, Hare Bay",
+    "lat": 48.866534,
+    "lng": -53.992217,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-763420688",
+    "brand": "Irving",
+    "name": "Lidstone's Irving",
+    "address": "Majors Street, Roddickton-Bide Arm",
+    "lat": 50.878503,
+    "lng": -56.117286,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-775051653",
+    "brand": "North Atlantic",
+    "name": "North Atlantic",
+    "address": "",
+    "lat": 47.496571,
+    "lng": -52.811351,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-777883398",
+    "brand": "Petro-Canada",
+    "name": "Petro-Canada",
+    "address": "694 Water Street, St. John's",
+    "lat": 47.550127,
+    "lng": -52.718577,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-779454404",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 47.187206,
+    "lng": -53.39121,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-795460795",
+    "brand": "Orange Store",
+    "name": "Orange Store",
+    "address": "",
+    "lat": 47.551565,
+    "lng": -52.778976,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-831017971",
+    "brand": "North Atlantic",
+    "name": "North Atlantic",
+    "address": "340 Torbay Road, St. John's",
+    "lat": 47.603045,
+    "lng": -52.715748,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-890780550",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "142 Confederation Drive, Bonavista, Newfoundland and Labrador",
+    "lat": 48.647357,
+    "lng": -53.104596,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-979689143",
+    "brand": "North Atlantic",
+    "name": "North Atlantic",
+    "address": "10 World Parkway",
+    "lat": 47.61178,
+    "lng": -52.750153,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-987835681",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "",
+    "lat": 49.645413,
+    "lng": -54.757002,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-1053072793",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 51.475785,
+    "lng": -56.957781,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-1088807483",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "80 NL 350, Botwood, NL",
+    "lat": 49.16964,
+    "lng": -55.384097,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-1098277791",
+    "brand": "Midway",
+    "name": "Midway",
+    "address": "",
+    "lat": 47.424635,
+    "lng": -54.87801,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-1105407211",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "",
+    "lat": 49.314398,
+    "lng": -54.483797,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-1107676988",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "",
+    "lat": 48.942038,
+    "lng": -57.916534,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-1149977097",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 48.953385,
+    "lng": -57.888822,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-1165231283",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "184 Torbay Road",
+    "lat": 47.594921,
+    "lng": -52.709235,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-1167455890",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "",
+    "lat": 47.617053,
+    "lng": -52.723884,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-1171739058",
+    "brand": "Western Petroleum",
+    "name": "Western Petroleum",
+    "address": "",
+    "lat": 47.584238,
+    "lng": -53.544301,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-1212154250",
+    "brand": "Shell",
+    "name": "Shell",
+    "address": "54 Ropewalk Lane",
+    "lat": 47.556618,
+    "lng": -52.736456,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-1246065638",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 48.958148,
+    "lng": -55.652577,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-1273348016",
+    "brand": "Esso",
+    "name": "Saunders Gas Bar",
+    "address": "",
+    "lat": 49.287096,
+    "lng": -54.483581,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-1305569673",
+    "brand": "Ryan's Value Foods",
+    "name": "Ryan's Value Foods",
+    "address": "",
+    "lat": 46.9377,
+    "lng": -53.529651,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-1309102727",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 47.527317,
+    "lng": -52.874204,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-1309910658",
+    "brand": "Tapper's Gas Bar",
+    "name": "Tapper's Gas Bar",
+    "address": "1116 Torbay Road",
+    "lat": 47.646662,
+    "lng": -52.723623,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-1385098402",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 48.994865,
+    "lng": -58.100322,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-1410371957",
+    "brand": "North Atlantic",
+    "name": "North Atlantic",
+    "address": "",
+    "lat": 48.650165,
+    "lng": -53.75862,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-1416328980",
+    "brand": "Tina's Gas Bar",
+    "name": "Tina's Gas Bar",
+    "address": "100 Joe Batt's Arm Road",
+    "lat": 49.721588,
+    "lng": -54.165879,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-1422673237",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "",
+    "lat": 49.356915,
+    "lng": -54.493033,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-1422673238",
+    "brand": "Global Fuels",
+    "name": "Global Fuels",
+    "address": "",
+    "lat": 49.450597,
+    "lng": -54.558973,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-1431117148",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "2 Badger Road, Badger",
+    "lat": 48.980913,
+    "lng": -56.034143,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-1431903097",
+    "brand": "Irving",
+    "name": "Irving",
+    "address": "46 Hardy Avenue, Grand Falls-Windsor",
+    "lat": 48.953772,
+    "lng": -55.633607,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-1431903304",
+    "brand": "Ultramar",
+    "name": "Ultramar",
+    "address": "6 Cromer Avenue, Grand Falls-Windsor",
+    "lat": 48.943756,
+    "lng": -55.656529,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-1434307898",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "383 Main Streat, Lewisporte",
+    "lat": 49.223047,
+    "lng": -55.056087,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-1434506154",
+    "brand": "Taylor's Service Station",
+    "name": "Taylor's Service Station",
+    "address": "38 Main Road, King's Cove, Newfoundland and Labrador",
+    "lat": 48.561977,
+    "lng": -53.358662,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-1435053418",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 49.281431,
+    "lng": -54.904679,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-1445833990",
+    "brand": "Hurley's",
+    "name": "Hurley's",
+    "address": "",
+    "lat": 49.701939,
+    "lng": -54.06067,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-1447295173",
+    "brand": "Canadian Tire",
+    "name": "Canadian Tire",
+    "address": "Clarenville",
+    "lat": 48.162492,
+    "lng": -53.980697,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-1449626052",
+    "brand": "Home Town",
+    "name": "Home Town",
+    "address": "755 Main Road, Garnish",
+    "lat": 47.231262,
+    "lng": -55.370068,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-1497796046",
+    "brand": "Esso",
+    "name": "Esso",
+    "address": "68 Cranes Road, Upper Island Cove",
+    "lat": 47.646885,
+    "lng": -53.230752,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-1555365374",
+    "brand": "Fuel Station",
+    "name": "Fuel Station",
+    "address": "",
+    "lat": 48.550573,
+    "lng": -58.575862,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  },
+  {
+    "id": "osm-way-1577315967",
+    "brand": "Pitcher's Ultra Mart",
+    "name": "Pitcher's Ultra Mart",
+    "address": "",
+    "lat": 47.771111,
+    "lng": -53.980001,
+    "region": "NL",
+    "source": "osm-seed-nl"
+  }
+]
