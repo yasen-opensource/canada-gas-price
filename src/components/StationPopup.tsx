@@ -258,17 +258,17 @@ export default function StationPopup({ station }: { station: StationWithRef }) {
   };
 
   return (
-    <div className="min-w-[230px] space-y-2 text-sm">
+    <div className="min-w-[230px] space-y-2 text-sm text-slate-900">
       <div>
-        <div className="font-bold text-base">{stationLabel}</div>
+        <div className="font-bold text-base text-slate-950">{stationLabel}</div>
         {displayDate && (
-          <div className="text-xs text-gray-500">
+          <div className="text-xs text-slate-500">
             区域最近参考价 ({displayDate})
           </div>
         )}
       </div>
 
-      <div className="space-y-0.5 tabular-nums">
+      <div className="space-y-0.5 tabular-nums text-slate-800">
         <div>
           Regular: <strong>{formatPrice(regularVal)}</strong>
         </div>
@@ -314,7 +314,7 @@ export default function StationPopup({ station }: { station: StationWithRef }) {
       </div>
 
       {launchHint && (
-        <div className="space-y-1 text-[11px] text-amber-400">
+        <div className="space-y-1 text-[11px] text-amber-700">
           <div>{launchHint}</div>
           <div className="flex items-center gap-2">
             <button

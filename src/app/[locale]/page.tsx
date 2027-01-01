@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import dynamic from "next/dynamic";
 import SearchBar from "@/components/SearchBar";
@@ -9,6 +9,7 @@ import { useTranslations } from "next-intl";
 
 const STATIONS_STORAGE_KEY = "gas_stations_cache_v1";
 const MAP_VIEW_STORAGE_KEY = "gas_map_view_v1";
+// [lat, lng] in app state; converted to [lng, lat] for MapLibre GL JS
 const DEFAULT_CENTER: [number, number] = [45.5017, -73.5673];
 
 type PriceMap = {
@@ -24,8 +25,8 @@ type StationWithRef = Station & {
   priceAsOf?: string;
 };
 
-// 动态导入地图，关闭 SSR
-const MapView = dynamic(() => import("@/components/MapView"), {
+// Dynamic import of MapLibre GL JS wrapper with SSR disabled
+const StationMap = dynamic(() => import("@/components/StationMap"), {
   ssr: false,
   loading: () => (
     <div className="w-full h-[60vh] md:h-[70vh] bg-gray-200 rounded-xl flex items-center justify-center text-gray-500">
@@ -104,6 +105,9 @@ export default function HomePage() {
     null
   );
   const [stations, setStations] = useState<StationWithRef[]>([]);
+  const [selectedStationId, setSelectedStationId] = useState<string | null>(
+    null
+  );
   const [hydrated, setHydrated] = useState(false);
 
   // Restore saved viewport & stations on mount so "Back to map" has data immediately
@@ -163,9 +167,10 @@ export default function HomePage() {
     }
   }, []);
 
-  function handleSearch(lat: number, lng: number) {
+  const handleSearch = useCallback((lat: number, lng: number) => {
     const next: [number, number] = [lat, lng];
     setCenter(next);
+    setSelectedStationId(null);
     try {
       window.sessionStorage.setItem(
         MAP_VIEW_STORAGE_KEY,
@@ -174,7 +179,7 @@ export default function HomePage() {
     } catch {
       // ignore quota errors
     }
-  }
+  }, []);
 
   function handleUseLocation() {
     if (typeof navigator === "undefined" || !navigator.geolocation) {
@@ -198,6 +203,11 @@ export default function HomePage() {
     );
   }
 
+  const mapCenterLngLat = useMemo<[number, number]>(
+    () => [center[1], center[0]],
+    [center]
+  );
+
   return (
     <div className="space-y-4">
       <SearchBar onSearch={handleSearch} onUseLocation={handleUseLocation} />
@@ -208,12 +218,13 @@ export default function HomePage() {
 
       {/* 地图区域 - 强制给高度 */}
       <div className="w-full h-[60vh] md:h-[70vh] rounded-xl overflow-hidden border">
-        <MapView
+        <StationMap
           stations={stations}
-          center={center}
-          initialCenter={center}
-          userLocation={userLocation}
-          onStationsLoaded={handleStationsLoaded}
+          center={mapCenterLngLat}
+          zoom={12}
+          selectedStationId={selectedStationId}
+          onSelectStation={(st) => setSelectedStationId(String(st.id))}
+          className="h-full w-full"
         />
       </div>
 
@@ -221,7 +232,15 @@ export default function HomePage() {
       <div className="md:hidden space-y-2">
         <h2 className="font-semibold">{t("nearby")}</h2>
         {stations.slice(0, 8).map((s) => (
-          <div key={s.id} className="bg-white p-3 rounded-lg shadow-sm border">
+          <button
+            key={s.id}
+            type="button"
+            onClick={() => {
+              setCenter([s.lat, s.lng]);
+              setSelectedStationId(String(s.id));
+            }}
+            className="w-full text-left bg-white p-3 rounded-lg shadow-sm border"
+          >
             <div className="font-medium">{s.brand}</div>
             <div className="text-sm text-gray-600">{s.address}</div>
             <div className="text-blue-600 font-bold">
@@ -229,7 +248,7 @@ export default function HomePage() {
                 ? `${Number(s.prices.regular).toFixed(1)}¢`
                 : "—"}
             </div>
-          </div>
+          </button>
         ))}
       </div>
     </div>
