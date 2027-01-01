@@ -70,7 +70,12 @@ function detectRegionKey(lat: number, lng: number): RegionCode {
 async function loadCityHubs(): Promise<CityHub[]> {
   if (cityHubsCache) return cityHubsCache;
   try {
-    const filePath = path.join(process.cwd(), "public", "data", "canada-city-hubs.json");
+    const filePath = path.join(
+      process.cwd(),
+      "public",
+      "data",
+      "canada-city-hubs.json"
+    );
     const raw = await fs.readFile(filePath, "utf8");
     const parsed = JSON.parse(raw);
     if (Array.isArray(parsed)) {
@@ -92,14 +97,19 @@ async function loadCityHubs(): Promise<CityHub[]> {
 async function buildHubStations(
   originLat: number,
   originLng: number,
-  radiusKm: number
+  radiusKm: number,
+  includeAllCanada = false
 ) {
   const hubs = await loadCityHubs();
   if (hubs.length === 0) return [];
 
-  const regions = Array.from(new Set(hubs.map((h) => h.region || detectRegionKey(h.lat, h.lng))));
+  const regions = Array.from(
+    new Set(hubs.map((h) => h.region || detectRegionKey(h.lat, h.lng)))
+  );
   const priceEntries = await Promise.all(
-    regions.map(async (r) => [r, await getLatestOfficialPriceForRegion(r)] as const)
+    regions.map(
+      async (r) => [r, await getLatestOfficialPriceForRegion(r)] as const
+    )
   );
   const priceByRegion = new Map<RegionCode, AreaPriceRef>(priceEntries);
 
@@ -125,11 +135,13 @@ async function buildHubStations(
         source: "canada-city-hubs",
       };
     })
-    .filter((s) => radiusKm >= 150 || s.distance <= searchRadius)
+    .filter((s) => includeAllCanada || radiusKm >= 150 || s.distance <= searchRadius)
     .sort((a, b) => a.distance - b.distance);
 }
 
-async function getLatestOfficialPriceForRegion(region: RegionCode): Promise<AreaPriceRef> {
+async function getLatestOfficialPriceForRegion(
+  region: RegionCode
+): Promise<AreaPriceRef> {
   const now = Date.now();
   const cached = latestAreaPriceCache.get(region);
   if (cached && cached.expiresAt > now) {
@@ -153,7 +165,12 @@ async function getLatestOfficialPriceForRegion(region: RegionCode): Promise<Area
   return getFallbackPriceByRegion(region);
 }
 
-function haversineKm(lat1: number, lng1: number, lat2: number, lng2: number): number {
+function haversineKm(
+  lat1: number,
+  lng1: number,
+  lat2: number,
+  lng2: number
+): number {
   const R = 6371;
   const toRad = (d: number) => (d * Math.PI) / 180;
   const dLat = toRad(lat2 - lat1);
@@ -165,7 +182,9 @@ function haversineKm(lat1: number, lng1: number, lat2: number, lng2: number): nu
 }
 
 function formatOsmAddress(tags: Record<string, string>): string {
-  const street = [tags["addr:housenumber"], tags["addr:street"]].filter(Boolean).join(" ");
+  const street = [tags["addr:housenumber"], tags["addr:street"]]
+    .filter(Boolean)
+    .join(" ");
   const parts = [
     street,
     tags["addr:city"],
@@ -235,10 +254,15 @@ async function queryOverpass(query: string) {
     }
   }
 
-  throw lastError instanceof Error ? lastError : new Error("Overpass request failed");
+  throw lastError instanceof Error
+    ? lastError
+    : new Error("Overpass request failed");
 }
 
-function mergeStationsById<T extends { id: string }>(primary: T[], secondary: T[]): T[] {
+function mergeStationsById<T extends { id: string }>(
+  primary: T[],
+  secondary: T[]
+): T[] {
   const map = new Map<string, T>();
   for (const s of primary) map.set(String(s.id), s);
   for (const s of secondary) {
@@ -251,13 +275,12 @@ async function fetchRealStations(lat: number, lng: number, radiusKm: number) {
   const regionKey = detectRegionKey(lat, lng);
   const areaRef = await getLatestOfficialPriceForRegion(regionKey);
 
-  // At very wide zoom-out, skip heavy Overpass queries and return cross-Canada hubs directly.
-  if (radiusKm >= 150) {
-    const hubs = await buildHubStations(lat, lng, radiusKm);
+  if (radiusKm >= 1000) {
+    const hubs = await buildHubStations(lat, lng, radiusKm, true);
     return {
       stations: hubs,
       areaReference: areaRef,
-      region: regionKey,
+      region: "CA",
       asOf: areaRef.date,
       count: hubs.length,
       effectiveRadiusKm: radiusKm,
@@ -289,7 +312,9 @@ out center ${limit};
     .slice(0, limit);
 
   const hubStations =
-    effectiveRadiusKm > 60 ? await buildHubStations(lat, lng, effectiveRadiusKm) : [];
+    effectiveRadiusKm > 60
+      ? await buildHubStations(lat, lng, effectiveRadiusKm, false)
+      : [];
 
   const stations = mergeStationsById(osmStations, hubStations);
 
@@ -328,22 +353,28 @@ export async function GET(req: NextRequest) {
   const useMock = process.env.USE_MOCK_GAS_API === "true";
   const { searchParams } = new URL(req.url);
 
+  const scope = searchParams.get("scope");
   const lat = Number(searchParams.get("lat") || "45.5017");
   const lng = Number(searchParams.get("lng") || "-73.5673");
   const rawRadius = Number(searchParams.get("radius") || "15");
-  const radius = Math.min(250, Math.max(1, Number.isFinite(rawRadius) ? rawRadius : 15));
+  const radius = Math.min(
+    3000,
+    Math.max(1, Number.isFinite(rawRadius) ? rawRadius : 15)
+  );
 
   if (!Number.isFinite(lat) || !Number.isFinite(lng)) {
     return NextResponse.json({ error: "Invalid lat/lng" }, { status: 400 });
   }
 
-  const bucketRadius =
-    radius >= 150
-      ? 250
-      : radius <= 30
-        ? Math.round(radius / 5) * 5
-        : Math.round(radius / 25) * 25;
-  const cacheKey = `${lat.toFixed(1)}:${lng.toFixed(1)}:${bucketRadius}`;
+  const isNational = scope === "canada" || radius >= 1000;
+  const bucketRadius = isNational
+    ? 2800
+    : radius <= 30
+      ? Math.round(radius / 5) * 5
+      : Math.round(radius / 25) * 25;
+  const cacheKey = isNational
+    ? "canada:all:2800"
+    : `${lat.toFixed(1)}:${lng.toFixed(1)}:${bucketRadius}`;
 
   try {
     if (useMock) {
@@ -363,9 +394,12 @@ export async function GET(req: NextRequest) {
 
     let task = inflightStations.get(cacheKey);
     if (!task) {
-      task = fetchRealStations(lat, lng, radius)
+      task = fetchRealStations(lat, lng, isNational ? 2800 : radius)
         .then((payload) => {
-          stationCache.set(cacheKey, { expiresAt: Date.now() + CACHE_TTL_MS, payload });
+          stationCache.set(cacheKey, {
+            expiresAt: Date.now() + CACHE_TTL_MS,
+            payload,
+          });
           return payload;
         })
         .finally(() => {
@@ -381,7 +415,12 @@ export async function GET(req: NextRequest) {
 
     const regionKey = detectRegionKey(lat, lng);
     const areaRef = await getLatestOfficialPriceForRegion(regionKey);
-    const hubStations = await buildHubStations(lat, lng, Math.max(radius, 250));
+    const hubStations = await buildHubStations(
+      lat,
+      lng,
+      Math.max(radius, 250),
+      isNational
+    );
     const fallbackPayload = findNearestCachedPayload(lat, lng);
 
     const mergedFallback = mergeStationsById(
@@ -393,7 +432,7 @@ export async function GET(req: NextRequest) {
       {
         stations: mergedFallback,
         areaReference: areaRef,
-        region: regionKey,
+        region: isNational ? "CA" : regionKey,
         asOf: areaRef.date,
         count: mergedFallback.length,
         degraded: true,

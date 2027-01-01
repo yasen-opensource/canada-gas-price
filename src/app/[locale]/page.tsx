@@ -14,6 +14,8 @@ const MAP_VIEW_STORAGE_KEY = "gas_map_view_v1";
 const DEFAULT_CENTER: [number, number] = [45.5017, -73.5673];
 const DEFAULT_ZOOM = 12;
 const DEFAULT_RADIUS_KM = 15;
+const NATIONAL_RADIUS_THRESHOLD_KM = 1000;
+const NATIONAL_ZOOM_THRESHOLD = 5.5;
 
 type PriceMap = {
   regular?: number | null;
@@ -26,9 +28,9 @@ type PriceMap = {
 type StationWithRef = Station & {
   referencePrices?: PriceMap;
   priceAsOf?: string;
+  source?: string;
 };
 
-// Dynamic import of MapLibre GL JS wrapper with SSR disabled
 const StationMap = dynamic(() => import("@/components/StationMap"), {
   ssr: false,
   loading: () => (
@@ -50,7 +52,7 @@ function readStoredStations(): StationWithRef[] {
   }
 }
 
-function readStoredCenter(): [number, number] | null {
+function readStoredView(): { center: [number, number]; zoom: number } | null {
   if (typeof window === "undefined") return null;
   try {
     const raw = window.sessionStorage.getItem(MAP_VIEW_STORAGE_KEY);
@@ -62,7 +64,11 @@ function readStoredCenter(): [number, number] | null {
       Number.isFinite(Number(parsed.center[0])) &&
       Number.isFinite(Number(parsed.center[1]))
     ) {
-      return [Number(parsed.center[0]), Number(parsed.center[1])];
+      const z = Number(parsed.zoom);
+      return {
+        center: [Number(parsed.center[0]), Number(parsed.center[1])],
+        zoom: Number.isFinite(z) ? z : DEFAULT_ZOOM,
+      };
     }
   } catch {
     // ignore storage errors
@@ -82,23 +88,26 @@ function extractPriceValue(val: unknown): number | undefined {
 
 function normalizeStations(rawList: unknown): StationWithRef[] {
   const list = Array.isArray(rawList) ? rawList : [];
-  return list.map((s: any) => ({
-    id: String(s.id || `${s.lat}-${s.lng}`),
-    brand: s.brand || s.name || "Station",
-    name: s.name || s.brand || "Station",
-    address: s.address || "",
-    lat: Number(s.lat ?? s.latitude),
-    lng: Number(s.lng ?? s.longitude),
-    prices: {
-      regular: extractPriceValue(s.prices?.regular),
-      midgrade: extractPriceValue(s.prices?.midgrade),
-      premium: extractPriceValue(s.prices?.premium),
-      diesel: extractPriceValue(s.prices?.diesel),
-    },
-    referencePrices: s.referencePrices,
-    priceAsOf: s.priceAsOf,
-    postedAt: s.postedAt,
-  }));
+  return list
+    .map((s: any) => ({
+      id: String(s.id || `${s.lat}-${s.lng}`),
+      brand: s.brand || s.name || "Station",
+      name: s.name || s.brand || "Station",
+      address: s.address || "",
+      lat: Number(s.lat ?? s.latitude),
+      lng: Number(s.lng ?? s.longitude),
+      prices: {
+        regular: extractPriceValue(s.prices?.regular),
+        midgrade: extractPriceValue(s.prices?.midgrade),
+        premium: extractPriceValue(s.prices?.premium),
+        diesel: extractPriceValue(s.prices?.diesel),
+      },
+      referencePrices: s.referencePrices,
+      priceAsOf: s.priceAsOf,
+      postedAt: s.postedAt,
+      source: s.source,
+    }))
+    .filter((s) => Number.isFinite(s.lat) && Number.isFinite(s.lng));
 }
 
 function mergeStations(
@@ -116,7 +125,6 @@ export default function HomePage() {
   const [center, setCenter] = useState<[number, number]>(DEFAULT_CENTER);
   const [zoom, setZoom] = useState<number>(DEFAULT_ZOOM);
   const [radiusKm, setRadiusKm] = useState<number>(DEFAULT_RADIUS_KM);
-  // [lat, lng] in app state; converted to [lng, lat] for StationMap
   const [userLocation, setUserLocation] = useState<[number, number] | null>(
     null
   );
@@ -127,34 +135,46 @@ export default function HomePage() {
   );
   const [hydrated, setHydrated] = useState(false);
 
-  // 初始从 sessionStorage 恢复视口与站点，保证“返回地图”时立即可见
   useEffect(() => {
-    const savedCenter = readStoredCenter();
-    if (savedCenter) {
-      setCenter(savedCenter);
+    const savedView = readStoredView();
+    if (savedView) {
+      setCenter(savedView.center);
+      setZoom(savedView.zoom);
+      if (savedView.zoom <= NATIONAL_ZOOM_THRESHOLD) {
+        setRadiusKm(2800);
+      }
     }
     const savedStations = readStoredStations();
     if (savedStations.length > 0) {
-      setStations(savedStations);
+      setStations(normalizeStations(savedStations));
     }
     setHydrated(true);
   }, []);
 
-  const { data, isLoading, isError } = useQuery({
-    queryKey: [
-      "stations",
-      center[0].toFixed(2),
-      center[1].toFixed(2),
-      Math.min(80, Math.max(10, Math.round(radiusKm / 5) * 5)),
-    ],
+  const isNationalScope =
+    zoom <= NATIONAL_ZOOM_THRESHOLD || radiusKm >= NATIONAL_RADIUS_THRESHOLD_KM;
+
+  const { data, isLoading } = useQuery({
+    queryKey: isNationalScope
+      ? ["stations", "canada", "all", 2800]
+      : [
+          "stations",
+          "regional",
+          center[0].toFixed(1),
+          center[1].toFixed(1),
+          Math.min(250, Math.max(10, Math.round(radiusKm / 25) * 25)),
+        ],
     enabled: hydrated,
     staleTime: 10 * 60 * 1000,
     retry: 1,
     queryFn: async () => {
-      const safeRadius = Math.min(80, Math.max(10, radiusKm));
-      const res = await fetch(
-        `/api/stations?lat=${center[0]}&lng=${center[1]}&radius=${safeRadius}`
-      );
+      const url = isNationalScope
+        ? "/api/stations?scope=canada&radius=2800"
+        : `/api/stations?lat=${center[0]}&lng=${center[1]}&radius=${Math.min(
+            250,
+            Math.max(10, radiusKm)
+          )}`;
+      const res = await fetch(url);
       if (!res.ok) {
         throw new Error(`Stations API ${res.status}`);
       }
@@ -181,6 +201,16 @@ export default function HomePage() {
       return merged;
     });
   }, [data]);
+
+  const visibleStations = useMemo(() => {
+    if (zoom <= 5.5) {
+      return stations.filter(
+        (s) =>
+          String(s.id).startsWith("hub-") || s.source === "canada-city-hubs"
+      );
+    }
+    return stations;
+  }, [zoom, stations]);
 
   const handleViewportChange = useCallback((vp: MapViewport) => {
     const nextCenter: [number, number] = [vp.center[1], vp.center[0]]; // [lat, lng]
@@ -251,14 +281,13 @@ export default function HomePage() {
     <div className="space-y-4">
       <SearchBar onSearch={handleSearch} onUseLocation={handleUseLocation} />
 
-      {isLoading && stations.length === 0 && (
+      {isLoading && visibleStations.length === 0 && (
         <p className="text-sm text-gray-500">{t("loading")}</p>
       )}
 
-      {/* 地图区域 - 强制给高度 */}
       <div className="w-full h-[60vh] md:h-[70vh] rounded-xl overflow-hidden border">
         <StationMap
-          stations={stations}
+          stations={visibleStations}
           center={mapCenterLngLat}
           zoom={zoom}
           userLocation={userLocationLngLat}
@@ -270,15 +299,16 @@ export default function HomePage() {
         />
       </div>
 
-      {/* 手机端列表 */}
       <div className="md:hidden space-y-2">
         <h2 className="font-semibold">{t("nearby")}</h2>
-        {stations.slice(0, 8).map((s) => (
+        {visibleStations.slice(0, 8).map((s) => (
           <button
             key={s.id}
             type="button"
             onClick={() => {
               setCenter([s.lat, s.lng]);
+              setZoom(DEFAULT_ZOOM);
+              setRadiusKm(DEFAULT_RADIUS_KM);
               setSelectedStationId(String(s.id));
             }}
             className="w-full text-left bg-white p-3 rounded-lg shadow-sm border"

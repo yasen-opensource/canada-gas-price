@@ -855,6 +855,7 @@ export default function StationMap({
       style: resolvedStyle,
       center,
       zoom,
+      minZoom: 2,
       attributionControl: { compact: true },
     });
 
@@ -899,13 +900,16 @@ export default function StationMap({
       const c = map.getCenter();
       const b = map.getBounds();
       const ne = b.getNorthEast();
-      const radiusKm = Math.min(
-        250,
-        Math.max(10, Math.round(haversineKm(c.lat, c.lng, ne.lat, ne.lng)))
-      );
+      const zoomNow = map.getZoom();
+      const rawRadius = Math.round(haversineKm(c.lat, c.lng, ne.lat, ne.lng));
+      const radiusKm =
+        zoomNow <= 5.5
+          ? 2800
+          : Math.min(2800, Math.max(10, rawRadius));
+
       internalRef.current.onViewportChange({
         center: [c.lng, c.lat],
-        zoom: map.getZoom(),
+        zoom: zoomNow,
         radiusKm,
       });
     };
