@@ -8,11 +8,12 @@ import type {
   GeoJSONSource,
 } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
+import { QueryClientProvider, useQueryClient } from "@tanstack/react-query";
 import { createRoot, type Root } from "react-dom/client";
+import { flushSync } from "react-dom";
 import StationPopup from "@/components/StationPopup";
 import { resolveMapStyle, stripPoliticalLayers } from "@/lib/maplibre-style";
 import type { Station } from "@/lib/types";
-import { flushSync } from "react-dom";
 
 export type StationMapProps = {
   stations: Station[];
@@ -59,6 +60,7 @@ export default function StationMap({
   onSelectStation,
   className = "h-[520px] w-full rounded-xl overflow-hidden",
 }: StationMapProps) {
+  const queryClient = useQueryClient();
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<LibreMap | null>(null);
   const popupRef = useRef<LibrePopup | null>(null);
@@ -107,27 +109,31 @@ export default function StationMap({
 
     const root = createRoot(mountNode);
     flushSync(() => {
-        root.render(<StationPopup station={station} />);
+      root.render(
+        <QueryClientProvider client={queryClient}>
+          <StationPopup station={station} />
+        </QueryClientProvider>
+      );
     });
     popupRootRef.current = root;
 
     const popup = new maplibregl.Popup({
-        closeButton: true,
-        closeOnClick: true,
-        maxWidth: "320px",
-        offset: 14,
+      closeButton: true,
+      closeOnClick: true,
+      maxWidth: "320px",
+      offset: 14,
     })
-        .setLngLat([station.lng, station.lat])
-        .setDOMContent(mountNode)
-        .addTo(map);
+      .setLngLat([station.lng, station.lat])
+      .setDOMContent(mountNode)
+      .addTo(map);
 
     popup.on("close", () => {
-        unmountPopupRoot();
+      unmountPopupRoot();
     });
 
     popupRef.current = popup;
     onSelectStationRef.current?.(station);
-};
+  };
 
   // Initialize MapLibre GL JS once
   useEffect(() => {
