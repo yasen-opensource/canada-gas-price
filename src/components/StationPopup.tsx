@@ -2,7 +2,6 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { Link } from "@/i18n/routing";
 import { formatPrice } from "@/lib/utils";
 import {
   buildDirectionsTarget,
@@ -26,6 +25,15 @@ type StationWithRef = Station & {
   referencePrices?: PriceMap;
   priceAsOf?: string;
 };
+
+function getCurrentLocalePrefix(): string {
+  if (typeof window === "undefined") return "/en";
+  const firstSegment = window.location.pathname.split("/")[1];
+  if (firstSegment === "zh" || firstSegment === "fr" || firstSegment === "en") {
+    return `/${firstSegment}`;
+  }
+  return "/en";
+}
 
 function inferArea(address: string, lng: number, lat: number): string {
   const upper = (address || "").toUpperCase();
@@ -204,6 +212,10 @@ export default function StationPopup({ station }: { station: StationWithRef }) {
     stationLabel
   );
 
+  const detailsHref = `${getCurrentLocalePrefix()}/station/${encodeURIComponent(
+    String(station.id)
+  )}?lat=${station.lat}&lng=${station.lng}`;
+
   const handleProviderChange = (next: MapProvider) => {
     setProvider(next);
     setLaunchHint(null);
@@ -283,12 +295,12 @@ export default function StationPopup({ station }: { station: StationWithRef }) {
       </div>
 
       <div className="flex items-center gap-1.5 pt-1">
-        <Link
-          href={`/station/${encodeURIComponent(station.id)}?lat=${station.lat}&lng=${station.lng}`}
+        <a
+          href={detailsHref}
           className="text-center bg-blue-600 !text-white px-2.5 py-1.5 rounded-md text-xs font-medium hover:bg-blue-700 shrink-0"
         >
           Details
-        </Link>
+        </a>
         <a
           href={target.primaryUrl}
           target={target.isCustomScheme ? undefined : "_blank"}

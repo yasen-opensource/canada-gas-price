@@ -27,6 +27,7 @@ export type StationMapProps = {
   selectedStationId?: string | null;
   onSelectStation?: (station: Station) => void;
   userLocation?: [number, number] | null; // [lng, lat]
+  locateRequestKey?: number;
   className?: string;
 };
 
@@ -41,6 +42,10 @@ class PopupErrorBoundary extends React.Component<
 
   static getDerivedStateFromError(error: Error) {
     return { error };
+  }
+
+  componentDidCatch(error: Error) {
+    console.error("StationPopup render error:", error);
   }
 
   render() {
@@ -106,33 +111,40 @@ function syncUserLocationLayer(
   const existing = map.getSource("user-location") as GeoJSONSource | undefined;
   if (existing) {
     existing.setData(data);
-    return;
+  } else {
+    map.addSource("user-location", { type: "geojson", data });
   }
 
-  map.addSource("user-location", { type: "geojson", data });
+  if (!map.getLayer("user-location-halo")) {
+    map.addLayer({
+      id: "user-location-halo",
+      type: "circle",
+      source: "user-location",
+      paint: {
+        "circle-radius": 18,
+        "circle-color": "#2563eb",
+        "circle-opacity": 0.22,
+      },
+    });
+  } else {
+    map.moveLayer("user-location-halo");
+  }
 
-  map.addLayer({
-    id: "user-location-halo",
-    type: "circle",
-    source: "user-location",
-    paint: {
-      "circle-radius": 16,
-      "circle-color": "#2563eb",
-      "circle-opacity": 0.2,
-    },
-  });
-
-  map.addLayer({
-    id: "user-location-dot",
-    type: "circle",
-    source: "user-location",
-    paint: {
-      "circle-radius": 7,
-      "circle-color": "#2563eb",
-      "circle-stroke-width": 2.5,
-      "circle-stroke-color": "#ffffff",
-    },
-  });
+  if (!map.getLayer("user-location-dot")) {
+    map.addLayer({
+      id: "user-location-dot",
+      type: "circle",
+      source: "user-location",
+      paint: {
+        "circle-radius": 8,
+        "circle-color": "#2563eb",
+        "circle-stroke-width": 2.5,
+        "circle-stroke-color": "#ffffff",
+      },
+    });
+  } else {
+    map.moveLayer("user-location-dot");
+  }
 }
 
 export default function StationMap({
@@ -142,11 +154,13 @@ export default function StationMap({
   selectedStationId,
   onSelectStation,
   userLocation = null,
+  locateRequestKey = 0,
   className = "h-[520px] w-full rounded-xl overflow-hidden",
 }: StationMapProps) {
   const queryClient = useQueryClient();
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<LibreMap | null>(null);
+  const geolocateRef = useRef<maplibregl.GeolocateControl | null>(null);
   const popupRef = useRef<LibrePopup | null>(null);
   const popupRootRef = useRef<Root | null>(null);
   const loadedRef = useRef(false);
@@ -178,6 +192,22 @@ export default function StationMap({
     if (!map || !loadedRef.current) return;
     syncUserLocationLayer(map, userLocationRef.current);
   }, [userLocation]);
+
+  useEffect(() => {
+    if (!locateRequestKey) return;
+    const map = mapRef.current;
+    if (!map) return;
+
+    if (userLocationRef.current) {
+      map.easeTo({ center: userLocationRef.current, zoom: 13, duration: 500 });
+      if (loadedRef.current) {
+        syncUserLocationLayer(map, userLocationRef.current);
+      }
+      return;
+    }
+
+    geolocateRef.current?.trigger();
+  }, [locateRequestKey]);
 
   const unmountPopupRoot = () => {
     const root = popupRootRef.current;
@@ -270,6 +300,7 @@ export default function StationMap({
       console.warn("Geolocation failed:", e.message);
     });
 
+    geolocateRef.current = geolocate;
     map.addControl(geolocate, "top-left");
 
     const syncLayers = () => {
@@ -416,6 +447,7 @@ export default function StationMap({
 
     return () => {
       cancelled = true;
+      geolocateRef.current = null;
       unmountPopupRoot();
       popupRef.current?.remove();
       popupRef.current = null;
