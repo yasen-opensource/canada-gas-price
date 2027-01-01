@@ -27,19 +27,25 @@ const WORKER_URL = "/maplibre-gl-worker.mjs";
 
 function toGeoJson(
   stations: Station[]
-): GeoJSON.FeatureCollection<GeoJSON.Point, Station> {
+): GeoJSON.FeatureCollection<GeoJSON.Point, Record<string, unknown>> {
   return {
     type: "FeatureCollection",
     features: stations
       .filter((s) => Number.isFinite(s.lat) && Number.isFinite(s.lng))
       .map((s) => ({
         type: "Feature",
-        id: s.id,
         geometry: {
           type: "Point",
           coordinates: [s.lng, s.lat],
         },
-        properties: { ...s },
+        properties: {
+          id: String(s.id),
+          brand: s.brand,
+          name: s.name,
+          address: s.address,
+          lat: s.lat,
+          lng: s.lng,
+        },
       })),
   };
 }
@@ -58,11 +64,25 @@ export default function StationMap({
   const popupRootRef = useRef<Root | null>(null);
   const loadedRef = useRef(false);
 
+  const stationsRef = useRef<Station[]>(stations);
+  const onSelectStationRef = useRef(onSelectStation);
+
   const stationById = useMemo(() => {
     const map = new Map<string, Station>();
     for (const s of stations) map.set(String(s.id), s);
     return map;
   }, [stations]);
+
+  const stationByIdRef = useRef>(stationById);
+
+  useEffect(() => {
+    stationsRef.current = stations;
+    stationByIdRef.current = stationById;
+  }, [stations, stationById]);
+
+  useEffect(() => {
+    onSelectStationRef.current = onSelectStation;
+  }, [onSelectStation]);
 
   const unmountPopupRoot = () => {
     const root = popupRootRef.current;
@@ -99,7 +119,7 @@ export default function StationMap({
     });
 
     popupRef.current = popup;
-    onSelectStation?.(station);
+    onSelectStationRef.current?.(station);
   };
 
   // Initialize MapLibre GL JS once
@@ -138,7 +158,7 @@ export default function StationMap({
       if (!map.getSource("stations")) {
         map.addSource("stations", {
           type: "geojson",
-          data: toGeoJson(stations),
+          data: toGeoJson(stationsRef.current),
           cluster: true,
           clusterMaxZoom: 13,
           clusterRadius: 45,
@@ -214,8 +234,18 @@ export default function StationMap({
         map.on("click", "unclustered-point", (e) => {
           const feat = e.features?.[0];
           if (!feat) return;
+
           const id = String(feat.properties?.id ?? feat.id ?? "");
-          const match = stationById.get(id);
+          let match = stationByIdRef.current.get(id);
+
+          // Fallback by coordinate proximity if feature id/property didn't match
+          if (!match && feat.geometry?.type === "Point") {
+            const [lng, lat] = feat.geometry.coordinates as [number, number];
+            match = stationsRef.current.find(
+              (s) => Math.abs(s.lng - lng) < 1e-5 && Math.abs(s.lat - lat) < 1e-5
+            );
+          }
+
           if (match) {
             openStationPopup(match);
           }
@@ -236,6 +266,8 @@ export default function StationMap({
       }
 
       loadedRef.current = true;
+      const source = map.getSource("stations") as GeoJSONSource | undefined;
+      source?.setData(toGeoJson(stationsRef.current));
     };
 
     map.on("load", syncLayers);
@@ -274,7 +306,7 @@ export default function StationMap({
   // Programmatic selection (e.g. from "Nearby stations" list)
   useEffect(() => {
     if (!selectedStationId) return;
-    const station = stationById.get(String(selectedStationId));
+    const station = stationByIdRef.current.get(String(selectedStationId));
     if (!station) return;
     mapRef.current?.easeTo({
       center: [station.lng, station.lat],
