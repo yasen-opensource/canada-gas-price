@@ -73,7 +73,7 @@ export default function StationMap({
     return map;
   }, [stations]);
 
-  const stationByIdRef = useRef>(stationById);
+  const stationByIdRef = useRef(stationById);
 
   useEffect(() => {
     stationsRef.current = stations;
