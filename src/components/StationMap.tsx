@@ -3,7 +3,6 @@
 import React, { useEffect, useMemo, useRef } from "react";
 import * as maplibregl from "maplibre-gl";
 import type {
-  ExpressionSpecification,
   GeoJSONSource,
   GeoJSONSourceSpecification,
   Map as LibreMap,
@@ -54,6 +53,30 @@ const BRAND_THEMES: Record<string, BrandTheme> = {
     fg: "#ffffff",
     ring: "#ffffff",
     fontSize: 22,
+  },
+  "petro-plus": {
+    key: "petro-plus",
+    label: "P+",
+    bg: "#0f766e",
+    fg: "#ffffff",
+    ring: "#fef08a",
+    fontSize: 20,
+  },
+  "petro-t": {
+    key: "petro-t",
+    label: "PT",
+    bg: "#7c3aed",
+    fg: "#ffffff",
+    ring: "#ffffff",
+    fontSize: 21,
+  },
+  "super-gaz": {
+    key: "super-gaz",
+    label: "SG",
+    bg: "#ea580c",
+    fg: "#ffffff",
+    ring: "#ffffff",
+    fontSize: 21,
   },
   esso: {
     key: "esso",
@@ -155,9 +178,29 @@ const BRAND_THEMES: Record<string, BrandTheme> = {
 
 const BRAND_KEYS = Object.keys(BRAND_THEMES);
 
+const FALLBACK_PALETTE = [
+  { bg: "#0284c7", fg: "#ffffff", ring: "#ffffff" },
+  { bg: "#4f46e5", fg: "#ffffff", ring: "#ffffff" },
+  { bg: "#0d9488", fg: "#ffffff", ring: "#ffffff" },
+  { bg: "#b45309", fg: "#ffffff", ring: "#fef08a" },
+  { bg: "#be123c", fg: "#ffffff", ring: "#ffffff" },
+  { bg: "#334155", fg: "#ffffff", ring: "#ffffff" },
+];
+
+function hashString(input: string): number {
+  let hash = 0;
+  for (let i = 0; i < input.length; i++) {
+    hash = (hash * 31 + input.charCodeAt(i)) >>> 0;
+  }
+  return hash;
+}
+
 function resolveBrandKey(brand?: string, name?: string): string {
   const raw = `${brand || ""} ${name || ""}`.toLowerCase();
   if (raw.includes("petro-canada") || raw.includes("petro canada")) return "petro-canada";
+  if (raw.includes("petro-plus") || raw.includes("petro plus")) return "petro-plus";
+  if (raw.includes("petro-t") || raw.includes("petro t")) return "petro-t";
+  if (raw.includes("super gaz") || raw.includes("supergaz")) return "super-gaz";
   if (raw.includes("esso")) return "esso";
   if (raw.includes("shell")) return "shell";
   if (raw.includes("ultramar")) return "ultramar";
@@ -172,6 +215,38 @@ function resolveBrandKey(brand?: string, name?: string): string {
     return "couche";
   }
   return "default";
+}
+
+function buildDynamicTheme(labelSource: string): BrandTheme {
+  const cleaned = (labelSource || "Fuel").trim();
+  const hash = hashString(cleaned.toLowerCase());
+  const palette = FALLBACK_PALETTE[hash % FALLBACK_PALETTE.length];
+  const tokens = cleaned.split(/[\s\-/]+/).filter(Boolean);
+  const shortLabel =
+    tokens.length >= 2
+      ? `${tokens[0][0] ?? ""}${tokens[1][0] ?? ""}`.toUpperCase()
+      : cleaned.slice(0, 2).toUpperCase();
+
+  return {
+    key: `dyn-${encodeURIComponent(cleaned.toLowerCase())}`,
+    label: shortLabel || "⛽",
+    bg: palette.bg,
+    fg: palette.fg,
+    ring: palette.ring,
+    fontSize: 20,
+  };
+}
+
+function getStationIconId(station: Station): string {
+  const brandKey = resolveBrandKey(station.brand, station.name);
+  if (brandKey !== "default") {
+    return `brand-badge-${brandKey}`;
+  }
+  const label = (station.brand || station.name || "").trim();
+  if (!label || label.toLowerCase() === "station") {
+    return "brand-badge-default";
+  }
+  return `brand-dyn-${encodeURIComponent(label)}`;
 }
 
 function createCircularBrandImage(theme: BrandTheme): ImageData {
@@ -229,6 +304,19 @@ function ensureBrandIcon(map: LibreMap, brandKey: string): string {
   return iconId;
 }
 
+function ensureDynamicBrandIcon(map: LibreMap, iconId: string): void {
+  if (map.hasImage(iconId)) return;
+  const encoded = iconId.replace("brand-dyn-", "");
+  let decoded = "Fuel";
+  try {
+    decoded = decodeURIComponent(encoded);
+  } catch {
+    decoded = encoded;
+  }
+  const theme = buildDynamicTheme(decoded);
+  map.addImage(iconId, createCircularBrandImage(theme), { pixelRatio: 2 });
+}
+
 function registerAllBrandIcons(map: LibreMap) {
   for (const key of BRAND_KEYS) {
     ensureBrandIcon(map, key);
@@ -246,161 +334,125 @@ function buildClusterPropertiesSpec(): Record<string, unknown> {
   return props;
 }
 
-/**
- * 与 buildClusterPieExpression 保持完全一致的规范化签名（按 BRAND_KEYS 顺序，无尾逗号）
- */
-function buildCanonicalClusterSig(
-  props: Record<string, unknown>,
-  pointCount: number
-): string {
-  const parts: string[] = [];
-  for (const key of BRAND_KEYS) {
-    const c = Number(props[`cnt_${key}`] || 0);
-    if (c > 0) parts.push(`${key}:${c}`);
-  }
-  return `${pointCount}|${parts.join(",")}`;
+function polarToCartesian(cx: number, cy: number, r: number, angleRad: number) {
+  return {
+    x: cx + r * Math.cos(angleRad),
+    y: cy + r * Math.sin(angleRad),
+  };
 }
 
-function buildClusterPieExpression(): ExpressionSpecification {
-  const parts: ExpressionSpecification[] = [];
-  for (let i = 0; i < BRAND_KEYS.length; i++) {
-    const key = BRAND_KEYS[i];
-    const prop = `cnt_${key}`;
-    const hasPrev =
-      i === 0
-        ? (false as unknown as ExpressionSpecification)
-        : ([
-            "any",
-            ...BRAND_KEYS.slice(0, i).map(
-              (prevKey) => [">", ["coalesce", ["get", `cnt_${prevKey}`], 0], 0]
-            ),
-          ] as ExpressionSpecification);
-
-    const prefix: ExpressionSpecification =
-      i === 0
-        ? ("" as unknown as ExpressionSpecification)
-        : (["case", hasPrev, ",", ""] as ExpressionSpecification);
-
-    parts.push([
-      "case",
-      [">", ["coalesce", ["get", prop], 0], 0],
-      ["concat", prefix, key, ":", ["to-string", ["get", prop]]],
-      "",
-    ] as ExpressionSpecification);
-  }
-
-  return [
-    "concat",
-    "cluster-pie-",
-    ["to-string", ["get", "point_count"]],
-    "|",
-    ["concat", ...parts],
-  ] as ExpressionSpecification;
-}
-
-function createClusterPieImage(
+function createClusterPieElement(
   counts: Array<{ key: string; count: number }>,
   total: number
-): ImageData {
-  const size = 148; // 2x Retina -> 74x74 logical px
-  const canvas = document.createElement("canvas");
-  canvas.width = size;
-  canvas.height = size;
-  const ctx = canvas.getContext("2d");
-  if (!ctx) return new ImageData(size, size);
-
+): HTMLDivElement {
+  const size = total >= 20 ? 64 : total >= 6 ? 58 : 52;
   const cx = size / 2;
   const cy = size / 2;
-  const outerR = 64;
-  const safeTotal = Math.max(
-    1,
-    counts.reduce((sum, item) => sum + item.count, 0) || total
-  );
+  const r = size / 2 - 3;
 
-  // 外阴影
-  ctx.save();
-  ctx.beginPath();
-  ctx.arc(cx, cy + 2, outerR, 0, Math.PI * 2);
-  ctx.fillStyle = "rgba(15, 23, 42, 0.25)";
-  ctx.fill();
-  ctx.restore();
+  const sorted = [...counts].sort((a, b) => b.count - a.count);
+  const sum = Math.max(1, sorted.reduce((acc, item) => acc + item.count, 0));
 
-  // 扇面绘制按数量降序，使主品牌更醒目
-  const drawList = [...counts].sort((a, b) => b.count - a.count);
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("width", String(size));
+  svg.setAttribute("height", String(size));
+  svg.setAttribute("viewBox", `0 0 ${size} ${size}`);
+  svg.style.display = "block";
+  svg.style.filter = "drop-shadow(0 2px 5px rgba(15, 23, 42, 0.28))";
 
   let startAngle = -Math.PI / 2;
-  for (const item of drawList) {
+  for (const item of sorted) {
     if (item.count <= 0) continue;
     const theme = BRAND_THEMES[item.key] || BRAND_THEMES.default;
-    const sliceAngle = (item.count / safeTotal) * Math.PI * 2;
-    const endAngle = startAngle + sliceAngle;
+    const slice = (item.count / sum) * Math.PI * 2;
+    const endAngle = startAngle + slice;
 
-    ctx.beginPath();
-    ctx.moveTo(cx, cy);
-    ctx.arc(cx, cy, outerR, startAngle, endAngle);
-    ctx.closePath();
-    ctx.fillStyle = theme.bg;
-    ctx.fill();
+    if (sorted.length === 1) {
+      const circle = document.createElementNS(ns, "circle");
+      circle.setAttribute("cx", String(cx));
+      circle.setAttribute("cy", String(cy));
+      circle.setAttribute("r", String(r));
+      circle.setAttribute("fill", theme.bg);
+      circle.setAttribute("stroke", "#ffffff");
+      circle.setAttribute("stroke-width", "2.5");
+      svg.appendChild(circle);
+    } else {
+      const p1 = polarToCartesian(cx, cy, r, startAngle);
+      const p2 = polarToCartesian(cx, cy, r, endAngle);
+      const largeArc = slice > Math.PI ? 1 : 0;
+      const d = [
+        `M ${cx} ${cy}`,
+        `L ${p1.x} ${p1.y}`,
+        `A ${r} ${r} 0 ${largeArc} 1 ${p2.x} ${p2.y}`,
+        "Z",
+      ].join(" ");
 
-    if (drawList.length > 1) {
-      ctx.lineWidth = 2.5;
-      ctx.strokeStyle = "#ffffff";
-      ctx.stroke();
+      const path = document.createElementNS(ns, "path");
+      path.setAttribute("d", d);
+      path.setAttribute("fill", theme.bg);
+      path.setAttribute("stroke", "#ffffff");
+      path.setAttribute("stroke-width", "1.6");
+      svg.appendChild(path);
     }
 
-    // 扇面足够宽时绘制品牌徽标，避免多品牌拥挤重叠
-    if (sliceAngle >= 0.42 || drawList.length <= 4) {
-      const midAngle = startAngle + sliceAngle / 2;
-      const badgeR = outerR * 0.69;
-      const bx = cx + Math.cos(midAngle) * badgeR;
-      const by = cy + Math.sin(midAngle) * badgeR;
-      const miniR = sliceAngle < 0.7 ? 11 : 15;
+    if (slice >= 0.55 || sorted.length <= 3) {
+      const mid = startAngle + slice / 2;
+      const badgePos = polarToCartesian(cx, cy, r * 0.68, mid);
+      const badgeR = slice < 0.75 ? 7.5 : 9.5;
 
-      ctx.beginPath();
-      ctx.arc(bx, by, miniR, 0, Math.PI * 2);
-      ctx.fillStyle = theme.bg;
-      ctx.fill();
-      ctx.lineWidth = 2;
-      ctx.strokeStyle = theme.ring;
-      ctx.stroke();
+      const badge = document.createElementNS(ns, "circle");
+      badge.setAttribute("cx", String(badgePos.x));
+      badge.setAttribute("cy", String(badgePos.y));
+      badge.setAttribute("r", String(badgeR));
+      badge.setAttribute("fill", theme.bg);
+      badge.setAttribute("stroke", theme.ring);
+      badge.setAttribute("stroke-width", "1.4");
+      svg.appendChild(badge);
 
-      ctx.fillStyle = theme.fg;
-      const miniFont =
-        theme.label.length > 4 ? 7 : theme.label.length > 2 ? 9 : 12;
-      ctx.font = `800 ${miniFont}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`;
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.fillText(theme.label, bx, by + 0.5);
+      const label = document.createElementNS(ns, "text");
+      label.setAttribute("x", String(badgePos.x));
+      label.setAttribute("y", String(badgePos.y + 0.5));
+      label.setAttribute("text-anchor", "middle");
+      label.setAttribute("dominant-baseline", "central");
+      label.setAttribute("fill", theme.fg);
+      label.setAttribute("font-size", theme.label.length > 3 ? "5.5" : "7");
+      label.setAttribute("font-weight", "800");
+      label.textContent = theme.label;
+      svg.appendChild(label);
     }
 
     startAngle = endAngle;
   }
 
-  // 外圈白边
-  ctx.beginPath();
-  ctx.arc(cx, cy, outerR, 0, Math.PI * 2);
-  ctx.lineWidth = 4;
-  ctx.strokeStyle = "#ffffff";
-  ctx.stroke();
+  const centerR = size * 0.24;
+  const centerCircle = document.createElementNS(ns, "circle");
+  centerCircle.setAttribute("cx", String(cx));
+  centerCircle.setAttribute("cy", String(cy));
+  centerCircle.setAttribute("r", String(centerR));
+  centerCircle.setAttribute("fill", "#0f172a");
+  centerCircle.setAttribute("stroke", "#ffffff");
+  centerCircle.setAttribute("stroke-width", "2");
+  svg.appendChild(centerCircle);
 
-  // 中心总数圆章
-  const centerR = 23;
-  ctx.beginPath();
-  ctx.arc(cx, cy, centerR, 0, Math.PI * 2);
-  ctx.fillStyle = "#0f172a";
-  ctx.fill();
-  ctx.lineWidth = 3;
-  ctx.strokeStyle = "#ffffff";
-  ctx.stroke();
+  const countText = document.createElementNS(ns, "text");
+  countText.setAttribute("x", String(cx));
+  countText.setAttribute("y", String(cy + 0.5));
+  countText.setAttribute("text-anchor", "middle");
+  countText.setAttribute("dominant-baseline", "central");
+  countText.setAttribute("fill", "#ffffff");
+  countText.setAttribute("font-size", total >= 100 ? "10" : "12");
+  countText.setAttribute("font-weight", "800");
+  countText.textContent = total >= 1000 ? `${Math.round(total / 1000)}k` : String(total);
+  svg.appendChild(countText);
 
-  const countText = total >= 1000 ? `${Math.round(total / 1000)}k` : String(total);
-  ctx.fillStyle = "#ffffff";
-  ctx.font = `800 ${countText.length >= 3 ? 15 : 19}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`;
-  ctx.textAlign = "center";
-  ctx.textBaseline = "middle";
-  ctx.fillText(countText, cx, cy + 1);
-
-  return ctx.getImageData(0, 0, size, size);
+  const wrapper = document.createElement("div");
+  wrapper.style.width = `${size}px`;
+  wrapper.style.height = `${size}px`;
+  wrapper.style.cursor = "pointer";
+  wrapper.style.userSelect = "none";
+  wrapper.appendChild(svg);
+  return wrapper;
 }
 
 class PopupErrorBoundary extends React.Component<
@@ -463,17 +515,14 @@ function toGeoJson(
             lat: s.lat,
             lng: s.lng,
             brandKey,
-            iconId: `brand-badge-${brandKey}`,
+            iconId: getStationIconId(s),
           },
         };
       }),
   };
 }
 
-function syncUserLocationLayer(
-  map: LibreMap,
-  coords: [number, number] | null
-) {
+function syncUserLocationLayer(map: LibreMap, coords: [number, number] | null) {
   const valid = isValidCoords(coords);
 
   const data: GeoJSON.FeatureCollection<GeoJSON.Point> = {
@@ -545,20 +594,34 @@ export default function StationMap({
   const userMarkerRef = useRef<LibreMarker | null>(null);
   const popupRef = useRef<LibrePopup | null>(null);
   const popupRootRef = useRef<Root | null>(null);
-  const loadedRef = useRef(false);
-  const pieExprAppliedRef = useRef(false);
 
-  const stationsRef = useRef<Station[]>(stations);
-  const onSelectStationRef = useRef(onSelectStation);
-  const userLocationRef = useRef<[number, number] | null>(userLocation);
+  const internalRef = useRef<{
+    loaded: boolean;
+    clusterMarkers: Map<string, LibreMarker>;
+    stations: Station[];
+    onSelectStation?: (station: Station) => void;
+    userLocation: [number, number] | null;
+    stationById: Map<string, Station>;
+  }>({
+    loaded: false,
+    clusterMarkers: new Map<string, LibreMarker>(),
+    stations,
+    onSelectStation,
+    userLocation: isValidCoords(userLocation) ? userLocation : null,
+    stationById: new Map<string, Station>(),
+  });
 
   const stationById = useMemo(() => {
-    const map = new Map<string, Station>();
-    for (const s of stations) map.set(String(s.id), s);
-    return map;
+    const lookup = new Map<string, Station>();
+    for (const s of stations) lookup.set(String(s.id), s);
+    return lookup;
   }, [stations]);
 
-  const stationByIdRef = useRef(stationById);
+  const clearClusterMarkers = () => {
+    const markers = internalRef.current.clusterMarkers;
+    markers.forEach((marker) => marker.remove());
+    markers.clear();
+  };
 
   const syncUserMarker = (coords: [number, number] | null) => {
     const map = mapRef.current;
@@ -589,37 +652,23 @@ export default function StationMap({
     }
   };
 
-  const syncClusterPieIcons = (map: LibreMap) => {
-    if (!map.getLayer("clusters") || !map.getLayer("cluster-pie")) return;
-
-    if (!pieExprAppliedRef.current) {
-      map.setLayoutProperty(
-        "cluster-pie",
-        "icon-image",
-        buildClusterPieExpression()
-      );
-      pieExprAppliedRef.current = true;
-    }
-
+  const syncClusterPieMarkers = (map: LibreMap) => {
+    if (!map.getLayer("clusters")) return;
     const features = map.queryRenderedFeatures(undefined, {
       layers: ["clusters"],
     });
-    if (!features || features.length === 0) return;
 
-    const seen = new Set<string>();
-    const limit = Math.min(features.length, 80);
+    const clusterMarkers = internalRef.current.clusterMarkers;
+    const nextKeys = new Set<string>();
+    const source = map.getSource("stations") as GeoJSONSource | undefined;
 
-    for (let i = 0; i < limit; i++) {
-      const props = features[i].properties || {};
-      const pointCount = Number(props.point_count || 0);
-      if (pointCount <= 0) continue;
-
-      const sig = buildCanonicalClusterSig(props, pointCount);
-      if (seen.has(sig)) continue;
-      seen.add(sig);
-
-      const iconId = `cluster-pie-${sig}`;
-      if (map.hasImage(iconId)) continue;
+    for (const feat of features || []) {
+      if (feat.geometry?.type !== "Point") continue;
+      const [lng, lat] = feat.geometry.coordinates as [number, number];
+      const props = feat.properties || {};
+      const clusterId = Number(props.cluster_id);
+      const total = Number(props.point_count || 0);
+      if (!Number.isFinite(clusterId) || total <= 0) continue;
 
       const counts: Array<{ key: string; count: number }> = [];
       for (const key of BRAND_KEYS) {
@@ -627,27 +676,57 @@ export default function StationMap({
         if (c > 0) counts.push({ key, count: c });
       }
 
-      const imgData = createClusterPieImage(counts, pointCount);
-      map.addImage(iconId, imgData, { pixelRatio: 2 });
+      const sig = `${clusterId}:${total}:${counts.map((x) => `${x.key}:${x.count}`).join(",")}`;
+      const keyId = String(clusterId);
+      nextKeys.add(keyId);
+
+      const existing = clusterMarkers.get(keyId);
+      if (existing && existing.getElement().dataset.sig === sig) {
+        existing.setLngLat([lng, lat]);
+        continue;
+      }
+      existing?.remove();
+
+      const el = createClusterPieElement(counts, total);
+      el.dataset.sig = sig;
+      el.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        if (!source) return;
+        source.getClusterExpansionZoom(clusterId).then((expansionZoom) => {
+          map.easeTo({ center: [lng, lat], zoom: expansionZoom });
+        });
+      });
+
+      const marker = new maplibregl.Marker({ element: el })
+        .setLngLat([lng, lat])
+        .addTo(map);
+      clusterMarkers.set(keyId, marker);
     }
+
+    clusterMarkers.forEach((marker, keyId) => {
+      if (!nextKeys.has(keyId)) {
+        marker.remove();
+        clusterMarkers.delete(keyId);
+      }
+    });
   };
 
   useEffect(() => {
-    stationsRef.current = stations;
-    stationByIdRef.current = stationById;
+    internalRef.current.stations = stations;
+    internalRef.current.stationById = stationById;
   }, [stations, stationById]);
 
   useEffect(() => {
-    onSelectStationRef.current = onSelectStation;
+    internalRef.current.onSelectStation = onSelectStation;
   }, [onSelectStation]);
 
   useEffect(() => {
     const next = isValidCoords(userLocation) ? userLocation : null;
-    userLocationRef.current = next;
+    internalRef.current.userLocation = next;
     syncUserMarker(next);
 
     const map = mapRef.current;
-    if (!map || !loadedRef.current) return;
+    if (!map || !internalRef.current.loaded) return;
     syncUserLocationLayer(map, next);
   }, [userLocation]);
 
@@ -656,11 +735,15 @@ export default function StationMap({
     const map = mapRef.current;
     if (!map) return;
 
-    if (userLocationRef.current) {
-      map.easeTo({ center: userLocationRef.current, zoom: 13, duration: 500 });
-      syncUserMarker(userLocationRef.current);
-      if (loadedRef.current) {
-        syncUserLocationLayer(map, userLocationRef.current);
+    if (internalRef.current.userLocation) {
+      map.easeTo({
+        center: internalRef.current.userLocation,
+        zoom: 13,
+        duration: 500,
+      });
+      syncUserMarker(internalRef.current.userLocation);
+      if (internalRef.current.loaded) {
+        syncUserLocationLayer(map, internalRef.current.userLocation);
       }
       return;
     }
@@ -715,7 +798,7 @@ export default function StationMap({
     });
 
     popupRef.current = popup;
-    onSelectStationRef.current?.(station);
+    internalRef.current.onSelectStation?.(station);
   };
 
   useEffect(() => {
@@ -749,9 +832,9 @@ export default function StationMap({
 
     geolocate.on("geolocate", (e) => {
       const coords: [number, number] = [e.coords.longitude, e.coords.latitude];
-      userLocationRef.current = coords;
+      internalRef.current.userLocation = coords;
       syncUserMarker(coords);
-      if (loadedRef.current) {
+      if (internalRef.current.loaded) {
         syncUserLocationLayer(map, coords);
       }
     });
@@ -766,56 +849,19 @@ export default function StationMap({
     const handleStyleImageMissing = (e: { id: string }) => {
       if (e.id.startsWith("brand-badge-")) {
         ensureBrandIcon(map, e.id.replace("brand-badge-", ""));
-        return;
+      } else if (e.id.startsWith("brand-dyn-")) {
+        ensureDynamicBrandIcon(map, e.id);
       }
-      if (e.id.startsWith("cluster-pie-")) {
-        const rest = e.id.replace("cluster-pie-", "");
-        const [countPart, listPart = ""] = rest.split("|");
-        const total = Number(countPart) || 1;
-        const counts = listPart
-          .split(",")
-          .map((s) => s.trim())
-          .filter(Boolean)
-          .map((pair) => {
-            const [key, num] = pair.split(":");
-            return { key: key || "default", count: Number(num) || 1 };
-          });
-        if (!map.hasImage(e.id)) {
-          map.addImage(e.id, createClusterPieImage(counts, total), {
-            pixelRatio: 2,
-          });
-        }
-      }
-    };
-
-    const handleClusterClick = (e: maplibregl.MapLayerMouseEvent) => {
-      const features = map.queryRenderedFeatures(e.point, {
-        layers: ["clusters", "cluster-pie"],
-      });
-      const clusterId = features[0]?.properties?.cluster_id;
-      const source = map.getSource("stations") as GeoJSONSource | undefined;
-      if (!source || clusterId == null) return;
-
-      source.getClusterExpansionZoom(clusterId).then((expansionZoom) => {
-        const geom = features[0]?.geometry;
-        if (geom?.type === "Point") {
-          map.easeTo({
-            center: geom.coordinates as [number, number],
-            zoom: expansionZoom,
-          });
-        }
-      });
     };
 
     const syncLayers = () => {
-      pieExprAppliedRef.current = false;
       stripPoliticalLayers(map);
       registerAllBrandIcons(map);
 
       if (!map.getSource("stations")) {
         const sourceSpec: GeoJSONSourceSpecification = {
           type: "geojson",
-          data: toGeoJson(stationsRef.current),
+          data: toGeoJson(internalRef.current.stations),
           cluster: true,
           clusterMaxZoom: 13,
           clusterRadius: 52,
@@ -824,7 +870,6 @@ export default function StationMap({
         };
         map.addSource("stations", sourceSpec);
 
-        // 极低透明度兜底圆圈（避免遮挡扇面边缘）
         map.addLayer({
           id: "clusters",
           type: "circle",
@@ -832,38 +877,11 @@ export default function StationMap({
           filter: ["has", "point_count"],
           paint: {
             "circle-color": "#0f766e",
-            "circle-radius": 24,
-            "circle-opacity": 0.14,
-            "circle-stroke-width": 1.5,
-            "circle-stroke-color": "#ffffff",
+            "circle-radius": 18,
+            "circle-opacity": 0,
           },
         });
 
-        // 按品牌占比分割的扇面饼图 + 中心总数
-        map.addLayer({
-          id: "cluster-pie",
-          type: "symbol",
-          source: "stations",
-          filter: ["has", "point_count"],
-          layout: {
-            "icon-image": "brand-badge-default",
-            "icon-size": [
-              "interpolate",
-              ["linear"],
-              ["zoom"],
-              6,
-              0.72,
-              10,
-              0.92,
-              13,
-              1.05,
-            ],
-            "icon-allow-overlap": true,
-            "icon-ignore-placement": true,
-          },
-        });
-
-        // 单个未聚合站点：圆形品牌 Logo
         map.addLayer({
           id: "unclustered-point",
           type: "symbol",
@@ -887,19 +905,16 @@ export default function StationMap({
           },
         });
 
-        map.on("click", "clusters", handleClusterClick);
-        map.on("click", "cluster-pie", handleClusterClick);
-
         map.on("click", "unclustered-point", (e) => {
           const feat = e.features?.[0];
           if (!feat) return;
 
           const id = String(feat.properties?.id ?? feat.id ?? "");
-          let match = stationByIdRef.current.get(id);
+          let match = internalRef.current.stationById.get(id);
 
           if (!match && feat.geometry?.type === "Point") {
             const [lng, lat] = feat.geometry.coordinates as [number, number];
-            match = stationsRef.current.find(
+            match = internalRef.current.stations.find(
               (s) => Math.abs(s.lng - lng) < 1e-5 && Math.abs(s.lat - lat) < 1e-5
             );
           }
@@ -909,38 +924,30 @@ export default function StationMap({
           }
         });
 
-        for (const layerId of ["clusters", "cluster-pie", "unclustered-point"]) {
-          map.on("mouseenter", layerId, () => {
-            map.getCanvas().style.cursor = "pointer";
-          });
-          map.on("mouseleave", layerId, () => {
-            map.getCanvas().style.cursor = "";
-          });
-        }
+        map.on("mouseenter", "unclustered-point", () => {
+          map.getCanvas().style.cursor = "pointer";
+        });
+        map.on("mouseleave", "unclustered-point", () => {
+          map.getCanvas().style.cursor = "";
+        });
       }
 
-      loadedRef.current = true;
+      internalRef.current.loaded = true;
       const source = map.getSource("stations") as GeoJSONSource | undefined;
-      source?.setData(toGeoJson(stationsRef.current));
-      syncUserLocationLayer(map, userLocationRef.current);
-      syncUserMarker(userLocationRef.current);
-      requestAnimationFrame(() => syncClusterPieIcons(map));
+      source?.setData(toGeoJson(internalRef.current.stations));
+      syncUserLocationLayer(map, internalRef.current.userLocation);
+      syncUserMarker(internalRef.current.userLocation);
+      requestAnimationFrame(() => syncClusterPieMarkers(map));
     };
 
-    const handleMoveEnd = () => {
-      if (loadedRef.current) {
-        syncClusterPieIcons(map);
-      }
-    };
-
-    const handleIdle = () => {
-      if (loadedRef.current) {
-        syncClusterPieIcons(map);
+    const handleViewportSync = () => {
+      if (internalRef.current.loaded) {
+        syncClusterPieMarkers(map);
       }
     };
 
     const handleStyleData = () => {
-      if (loadedRef.current) stripPoliticalLayers(map);
+      if (internalRef.current.loaded) stripPoliticalLayers(map);
     };
 
     let cancelled = false;
@@ -962,13 +969,13 @@ export default function StationMap({
     map.on("styleimagemissing", handleStyleImageMissing);
     map.on("load", syncLayers);
     map.on("style.load", syncLayers);
-    map.on("moveend", handleMoveEnd);
-    map.on("idle", handleIdle);
+    map.on("moveend", handleViewportSync);
+    map.on("idle", handleViewportSync);
     map.on("styledata", handleStyleData);
 
     mapRef.current = map;
-    if (userLocationRef.current) {
-      syncUserMarker(userLocationRef.current);
+    if (internalRef.current.userLocation) {
+      syncUserMarker(internalRef.current.userLocation);
     }
 
     return () => {
@@ -976,9 +983,10 @@ export default function StationMap({
       map.off("styleimagemissing", handleStyleImageMissing);
       map.off("load", syncLayers);
       map.off("style.load", syncLayers);
-      map.off("moveend", handleMoveEnd);
-      map.off("idle", handleIdle);
+      map.off("moveend", handleViewportSync);
+      map.off("idle", handleViewportSync);
       map.off("styledata", handleStyleData);
+      clearClusterMarkers();
       geolocateRef.current = null;
       userMarkerRef.current?.remove();
       userMarkerRef.current = null;
@@ -987,18 +995,17 @@ export default function StationMap({
       popupRef.current = null;
       map.remove();
       mapRef.current = null;
-      loadedRef.current = false;
-      pieExprAppliedRef.current = false;
+      internalRef.current.loaded = false;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
     const map = mapRef.current;
-    if (!map || !loadedRef.current) return;
+    if (!map || !internalRef.current.loaded) return;
     const source = map.getSource("stations") as GeoJSONSource | undefined;
     source?.setData(toGeoJson(stations));
-    requestAnimationFrame(() => syncClusterPieIcons(map));
+    requestAnimationFrame(() => syncClusterPieMarkers(map));
   }, [stations]);
 
   useEffect(() => {
@@ -1009,7 +1016,7 @@ export default function StationMap({
 
   useEffect(() => {
     if (!selectedStationId) return;
-    const station = stationByIdRef.current.get(String(selectedStationId));
+    const station = internalRef.current.stationById.get(String(selectedStationId));
     if (!station) return;
     mapRef.current?.easeTo({
       center: [station.lng, station.lat],
